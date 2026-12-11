@@ -1,0 +1,2820 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#100C0D">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>VIP GYM – Permanentka</title>
+<!-- QR Code Generator (c) Kazuhiko Arase, MIT licencia – vložené priamo, aby fungovalo aj offline -->
+<script>// Copyright (c) 2009 Kazuhiko Arase
+// Licensed under the MIT license:
+var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],f={},c=function(t,r){o=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(i=4*e+17),l(0,0),l(i-7,0),l(0,i-7),s(),h(),d(t,r),e>=7&&v(t),null==a&&(a=p(e,n,u)),w(a,r)},l=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||i<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||i<=r+n||(o[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},h=function(){for(var t=8;t<i-8;t+=1)null==o[t][6]&&(o[t][6]=t%2==0);for(var r=8;r<i-8;r+=1)null==o[6][r]&&(o[6][r]=r%2==0)},s=function(){for(var t=B.getPatternPosition(e),r=0;r<t.length;r+=1)for(var n=0;n<t.length;n+=1){var i=t[r],a=t[n];if(null==o[i][a])for(var u=-2;u<=2;u+=1)for(var f=-2;f<=2;f+=1)o[i+u][a+f]=-2==u||2==u||-2==f||2==f||0==u&&0==f}},v=function(t){for(var r=B.getBCHTypeNumber(e),n=0;n<18;n+=1){var a=!t&&1==(r>>n&1);o[Math.floor(n/3)][n%3+i-8-3]=a}for(n=0;n<18;n+=1){a=!t&&1==(r>>n&1);o[n%3+i-8-3][Math.floor(n/3)]=a}},d=function(t,r){for(var e=n<<3|r,a=B.getBCHTypeInfo(e),u=0;u<15;u+=1){var f=!t&&1==(a>>u&1);u<6?o[u][8]=f:u<8?o[u+1][8]=f:o[i-15+u][8]=f}for(u=0;u<15;u+=1){f=!t&&1==(a>>u&1);u<8?o[8][i-u-1]=f:u<9?o[8][15-u-1+1]=f:o[8][15-u-1]=f}o[i-8][8]=!t},w=function(t,r){for(var e=-1,n=i-1,a=7,u=0,f=B.getMaskFunction(r),c=i-1;c>0;c-=2)for(6==c&&(c-=1);;){for(var g=0;g<2;g+=1)if(null==o[n][c-g]){var l=!1;u<t.length&&(l=1==(t[u]>>>a&1)),f(n,c-g)&&(l=!l),o[n][c-g]=l,-1==(a-=1)&&(u+=1,a=7)}if((n+=e)<0||i<=n){n-=e,e=-e;break}}},p=function(t,r,e){for(var n=A.getRSBlocks(t,r),o=b(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=k(i[u],l.getLength()-1).mod(l);for(a[u]=new Array(l.getLength()-1),g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=s>=0?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};f.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=M(t);break;case"Alphanumeric":e=x(t);break;case"Byte":e=m(t);break;case"Kanji":e=L(t);break;default:throw"mode:"+r}u.push(e),a=null},f.isDark=function(t,r){if(t<0||i<=t||r<0||i<=r)throw t+","+r;return o[t][r]},f.getModuleCount=function(){return i},f.make=function(){if(e<1){for(var t=1;t<40;t++){for(var r=A.getRSBlocks(t,n),o=b(),i=0;i<u.length;i++){var a=u[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var g=0;for(i=0;i<r.length;i++)g+=r[i].dataCount;if(o.getLengthInBits()<=8*g)break}e=t}c(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){c(!0,e);var n=B.getLostPoint(f);(0==e||t>n)&&(t=n,r=e)}return r}())},f.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<f.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<f.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=f.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},f.createSvgTag=function(t,r,e,n){var o={};"object"==typeof arguments[0]&&(t=(o=arguments[0]).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,c,g=f.getModuleCount()*t+2*r,l="";for(c="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",l+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',l+=o.scalable?"":' width="'+g+'px" height="'+g+'px"',l+=' viewBox="0 0 '+g+" "+g+'" ',l+=' preserveAspectRatio="xMinYMin meet"',l+=n.text||e.text?' role="img" aria-labelledby="'+y([n.id,e.id].join(" ").trim())+'"':"",l+=">",l+=n.text?'<title id="'+y(n.id)+'">'+y(n.text)+"</title>":"",l+=e.text?'<description id="'+y(e.id)+'">'+y(e.text)+"</description>":"",l+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',l+='<path d="',a=0;a<f.getModuleCount();a+=1)for(u=a*t+r,i=0;i<f.getModuleCount();i+=1)f.isDark(a,i)&&(l+="M"+(i*t+r)+","+u+c);return l+='" stroke="transparent" fill="black"/>',l+="</svg>"},f.createDataURL=function(t,r){t=t||2,r=void 0===r?4*t:r;var e=f.getModuleCount()*t+2*r,n=r,o=e-r;return I(e,e,function(r,e){if(n<=r&&r<o&&n<=e&&e<o){var i=Math.floor((r-n)/t),a=Math.floor((e-n)/t);return f.isDark(a,i)?0:1}return 1})},f.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=f.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=f.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=y(e),o+='"'),o+="/>"};var y=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return f.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*f.getModuleCount()+2*t,u=t,c=a-t,g={"██":"█","█ ":"▀"," █":"▄","  ":" "},l={"██":"▀","█ ":"▀"," █":" ","  ":" "},h="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<c&&u<=r&&r<c&&f.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<c&&u<=r+1&&r+1<c&&f.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",h+=t<1&&r+1>=c?l[i]:g[i];h+="\n"}return a%2&&t>0?h.substring(0,h.length-a-1)+Array(a+1).join("▀"):h.substring(0,h.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=f.getModuleCount()*t+2*r,u=r,c=a-r,g=Array(t+1).join("██"),l=Array(t+1).join("  "),h="",s="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),s="",n=0;n<a;n+=1)i=1,u<=n&&n<c&&u<=e&&e<c&&f.isDark(o,Math.floor((n-u)/t))&&(i=0),s+=i?g:l;for(o=0;o<t;o+=1)h+=s+"\n"}return h.substring(0,h.length-1)},f.renderTo2dContext=function(t,r){r=r||2;for(var e=f.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=f.isDark(n,o)?"black":"white",t.fillRect(n*r,o*r,r,r)},f};t.stringToBytes=(t.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,t.createStringToBytes=function(t,r){var e=function(){for(var e=S(t),n=function(){var t=e.read();if(-1==t)throw"eof";return t},o=0,i={};;){var a=e.read();if(-1==a)break;var u=n(),f=n()<<8|n();i[String.fromCharCode(a<<8|u)]=f,o+=1}if(o!=r)throw o+" != "+r;return i}(),n="?".charCodeAt(0);return function(t){for(var r=[],o=0;o<t.length;o+=1){var i=t.charCodeAt(o);if(i<128)r.push(i);else{var a=e[t.charAt(o)];"number"==typeof a?(255&a)==a?r.push(a):(r.push(a>>>8),r.push(255&a)):r.push(n)}}return r}};var r,e,n,o,i,a=1,u=2,f=4,c=8,g={L:1,M:0,Q:3,H:2},l=0,h=1,s=2,v=3,d=4,w=5,p=6,y=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],e=1335,n=7973,i=function(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r},(o={}).getBCHTypeInfo=function(t){for(var r=t<<10;i(r)-i(e)>=0;)r^=e<<i(r)-i(e);return 21522^(t<<10|r)},o.getBCHTypeNumber=function(t){for(var r=t<<12;i(r)-i(n)>=0;)r^=n<<i(r)-i(n);return t<<12|r},o.getPatternPosition=function(t){return r[t-1]},o.getMaskFunction=function(t){switch(t){case l:return function(t,r){return(t+r)%2==0};case h:return function(t,r){return t%2==0};case s:return function(t,r){return r%3==0};case v:return function(t,r){return(t+r)%3==0};case d:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case w:return function(t,r){return t*r%2+t*r%3==0};case p:return function(t,r){return(t*r%2+t*r%3)%2==0};case y:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},o.getErrorCorrectPolynomial=function(t){for(var r=k([1],0),e=0;e<t;e+=1)r=r.multiply(k([1,C.gexp(e)],0));return r},o.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case f:case c:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case f:return 16;case c:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case f:return 16;case c:return 12;default:throw"mode:"+t}}},o.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);i>5&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},o),C=function(){for(var t=new Array(256),r=new Array(256),e=0;e<8;e+=1)t[e]=1<<e;for(e=8;e<256;e+=1)t[e]=t[e-4]^t[e-5]^t[e-6]^t[e-8];for(e=0;e<255;e+=1)r[t[e]]=e;var n={glog:function(t){if(t<1)throw"glog("+t+")";return r[t]},gexp:function(r){for(;r<0;)r+=255;for(;r>=256;)r-=255;return t[r]}};return n}();function k(t,r){if(void 0===t.length)throw t.length+"/"+r;var e=function(){for(var e=0;e<t.length&&0==t[e];)e+=1;for(var n=new Array(t.length-e+r),o=0;o<t.length-e;o+=1)n[o]=t[o+e];return n}(),n={getAt:function(t){return e[t]},getLength:function(){return e.length},multiply:function(t){for(var r=new Array(n.getLength()+t.getLength()-1),e=0;e<n.getLength();e+=1)for(var o=0;o<t.getLength();o+=1)r[e+o]^=C.gexp(C.glog(n.getAt(e))+C.glog(t.getAt(o)));return k(r,0)},mod:function(t){if(n.getLength()-t.getLength()<0)return n;for(var r=C.glog(n.getAt(0))-C.glog(t.getAt(0)),e=new Array(n.getLength()),o=0;o<n.getLength();o+=1)e[o]=n.getAt(o);for(o=0;o<t.getLength();o+=1)e[o]^=C.gexp(C.glog(t.getAt(o))+r);return k(e,0).mod(t)}};return n}var A=function(){var t=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],r=function(t,r){var e={};return e.totalCount=t,e.dataCount=r,e},e={};return e.getRSBlocks=function(e,n){var o=function(r,e){switch(e){case g.L:return t[4*(r-1)+0];case g.M:return t[4*(r-1)+1];case g.Q:return t[4*(r-1)+2];case g.H:return t[4*(r-1)+3];default:return}}(e,n);if(void 0===o)throw"bad rs block @ typeNumber:"+e+"/errorCorrectionLevel:"+n;for(var i=o.length/3,a=[],u=0;u<i;u+=1)for(var f=o[3*u+0],c=o[3*u+1],l=o[3*u+2],h=0;h<f;h+=1)a.push(r(c,l));return a},e}(),b=function(){var t=[],r=0,e={getBuffer:function(){return t},getAt:function(r){var e=Math.floor(r/8);return 1==(t[e]>>>7-r%8&1)},put:function(t,r){for(var n=0;n<r;n+=1)e.putBit(1==(t>>>r-n-1&1))},getLengthInBits:function(){return r},putBit:function(e){var n=Math.floor(r/8);t.length<=n&&t.push(0),e&&(t[n]|=128>>>r%8),r+=1}};return e},M=function(t){var r=a,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+2<r.length;)t.put(o(r.substring(n,n+3)),10),n+=3;n<r.length&&(r.length-n==1?t.put(o(r.substring(n,n+1)),4):r.length-n==2&&t.put(o(r.substring(n,n+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return n},x=function(t){var r=u,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+1<r.length;)t.put(45*o(r.charAt(n))+o(r.charAt(n+1)),11),n+=2;n<r.length&&t.put(o(r.charAt(n)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return n},m=function(r){var e=f,n=t.stringToBytes(r),o={getMode:function(){return e},getLength:function(t){return n.length},write:function(t){for(var r=0;r<n.length;r+=1)t.put(n[r],8)}};return o},L=function(r){var e=c,n=t.stringToBytesFuncs.SJIS;if(!n)throw"sjis not supported.";!function(){var t=n("友");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=n(r),i={getMode:function(){return e},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return i},D=function(){var t=[],r={writeByte:function(r){t.push(255&r)},writeShort:function(t){r.writeByte(t),r.writeByte(t>>>8)},writeBytes:function(t,e,n){e=e||0,n=n||t.length;for(var o=0;o<n;o+=1)r.writeByte(t[o+e])},writeString:function(t){for(var e=0;e<t.length;e+=1)r.writeByte(t.charCodeAt(e))},toByteArray:function(){return t},toString:function(){var r="";r+="[";for(var e=0;e<t.length;e+=1)e>0&&(r+=","),r+=t[e];return r+="]"}};return r},S=function(t){var r=t,e=0,n=0,o=0,i={read:function(){for(;o<8;){if(e>=r.length){if(0==o)return-1;throw"unexpected end of file./"+o}var t=r.charAt(e);if(e+=1,"="==t)return o=0,-1;t.match(/^\s$/)||(n=n<<6|a(t.charCodeAt(0)),o+=6)}var i=n>>>o-8&255;return o-=8,i}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return i},I=function(t,r,e){for(var n=function(t,r){var e=t,n=r,o=new Array(t*r),i={setPixel:function(t,r,n){o[r*e+t]=n},write:function(t){t.writeString("GIF87a"),t.writeShort(e),t.writeShort(n),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(e),t.writeShort(n),t.writeByte(0);var r=a(2);t.writeByte(2);for(var o=0;r.length-o>255;)t.writeByte(255),t.writeBytes(r,o,255),o+=255;t.writeByte(r.length-o),t.writeBytes(r,o,r.length-o),t.writeByte(0),t.writeString(";")}},a=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,i=u(),a=0;a<r;a+=1)i.add(String.fromCharCode(a));i.add(String.fromCharCode(r)),i.add(String.fromCharCode(e));var f,c,g,l=D(),h=(f=l,c=0,g=0,{write:function(t,r){if(t>>>r!=0)throw"length over";for(;c+r>=8;)f.writeByte(255&(t<<c|g)),r-=8-c,t>>>=8-c,g=0,c=0;g|=t<<c,c+=r},flush:function(){c>0&&f.writeByte(g)}});h.write(r,n);var s=0,v=String.fromCharCode(o[s]);for(s+=1;s<o.length;){var d=String.fromCharCode(o[s]);s+=1,i.contains(v+d)?v+=d:(h.write(i.indexOf(v),n),i.size()<4095&&(i.size()==1<<n&&(n+=1),i.add(v+d)),v=d)}return h.write(i.indexOf(v),n),h.write(e,n),h.flush(),l.toByteArray()},u=function(){var t={},r=0,e={add:function(n){if(e.contains(n))throw"dup key:"+n;t[n]=r,r+=1},size:function(){return r},indexOf:function(r){return t[r]},contains:function(r){return void 0!==t[r]}};return e};return i}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=D();n.write(a);for(var u=function(){var t=0,r=0,e=0,n="",o={},i=function(t){n+=String.fromCharCode(a(63&t))},a=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return o.writeByte=function(n){for(t=t<<8|255&n,r+=8,e+=1;r>=6;)i(t>>>r-6),r-=6},o.flush=function(){if(r>0&&(i(t<<6-r),t=0,r=0),e%3!=0)for(var o=3-e%3,a=0;a<o;a+=1)n+="="},o.toString=function(){return n},o}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return t}();qrcode.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||n>=57344?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)},function(t){"function"==typeof define&&define.amd?define([],t):"object"==typeof exports&&(module.exports=t())}(function(){return qrcode});</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,500;0,700;1,800;1,900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #100C0D;
+    --text: #F0E4D6;
+    --copper: #B5652E;
+    --copper-light: #E09A5F;
+    --copper-dark: #7E3F17;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Barlow Semi Condensed", system-ui, sans-serif;
+    overflow: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* ---------- INTRO ---------- */
+  #intro {
+    position: fixed; inset: 0;
+    display: flex; flex-direction: column; align-items: center;
+    padding-top: 26vh;               /* logo vyššie v strede */
+    background: radial-gradient(ellipse at 50% 32%, #1E1617 0%, var(--bg) 60%);
+  }
+
+  /* jemná žiara za logom, ktorá blikne pri "náraze" */
+  .brand {
+    position: relative;
+    display: flex; flex-direction: column; align-items: center;
+    transform-origin: 50% 0;
+  }
+  .glow {
+    position: absolute; left: 50%; top: 95px;
+    width: 420px; height: 420px; transform: translate(-50%, -50%) scale(.4);
+    background: radial-gradient(circle, rgba(224,154,95,.45) 0%, rgba(181,101,46,.12) 35%, transparent 65%);
+    opacity: 0; pointer-events: none;
+  }
+
+  .logo-stage {
+    position: relative;
+    width: 280px; height: 190px;
+  }
+
+  /* jedno logo = VIP hore, GYM menšie pod ním */
+  .logo {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-style: italic; font-weight: 900; text-transform: uppercase;
+    line-height: .82; user-select: none;
+  }
+  .logo .vip {
+    font-size: 150px; letter-spacing: -2px;
+    background: linear-gradient(170deg, var(--copper-light) 0%, var(--copper) 45%, var(--copper-dark) 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    padding-right: 10px;             /* aby italic "P" nebolo orezané */
+  }
+  .logo .gym {
+    font-size: 54px; letter-spacing: 10px;
+    color: var(--text);
+    margin-top: 4px; padding-left: 10px;
+  }
+
+  /* črepy – každý je kópia loga orezaná na trojuholník */
+  .shard {
+    position: absolute; inset: 0;
+    will-change: transform, opacity;
+    opacity: 0;
+  }
+
+  /* praskliny, ktoré po poskladaní zmiznú */
+  .cracks {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    pointer-events: none; opacity: 0;
+  }
+  .cracks polygon { fill: none; stroke: rgba(255,230,205,.55); stroke-width: .35; }
+
+  /* lesk, ktorý prebehne cez hotové logo */
+  .shine {
+    position: absolute; inset: -10px;
+    background: linear-gradient(105deg, transparent 35%, rgba(255,240,225,.55) 50%, transparent 65%);
+    mix-blend-mode: overlay;
+    transform: translateX(-120%);
+    pointer-events: none;
+    -webkit-mask: linear-gradient(#000,#000); /* ponechané pre Safari */
+  }
+  .logo-final { opacity: 0; }
+  .logo-fx { pointer-events: none; }
+  .logo-fx span { color: transparent !important; -webkit-text-fill-color: transparent; background: none;
+                  -webkit-background-clip: text !important; background-clip: text !important; }
+  .shine-wrap { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+
+  .tagline {
+    margin-top: 28px;
+    font-weight: 700; font-size: 14px; letter-spacing: 6px;
+    color: var(--copper);
+    opacity: 0; transform: translateY(8px);
+  }
+  .line { display: inline-block; width: 26px; height: 1px; background: var(--copper); vertical-align: middle; margin: 0 10px 3px; }
+
+  .replay {
+    position: fixed; bottom: calc(28px + env(safe-area-inset-bottom)); left: 50%;
+    transform: translateX(-50%);
+    font: 700 13px "Barlow Semi Condensed", sans-serif; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--text); background: transparent;
+    border: 1px solid rgba(240,228,214,.25); border-radius: 999px;
+    padding: 12px 22px; cursor: pointer; white-space: nowrap; opacity: 0; transition: opacity .4s;
+  }
+  .replay.show { opacity: 1; }
+
+
+  /* ---------- AUTH ---------- */
+  #auth {
+    position: fixed; left: 0; right: 0; bottom: 0;
+    max-height: 100%;
+    padding: 0 24px calc(28px + env(safe-area-inset-bottom));
+    display: flex; justify-content: center;
+    opacity: 0; pointer-events: none;
+    transform: translateY(30px);
+    transition: opacity .6s ease, transform .6s cubic-bezier(.2,.8,.2,1);
+  }
+  #auth.show { opacity: 1; pointer-events: auto; transform: none; }
+
+  .view {
+    display: none; flex-direction: column; gap: 14px;
+    width: 100%; max-width: 420px;
+  }
+  .view.active { display: flex; animation: viewIn .45s cubic-bezier(.2,.8,.2,1); }
+  @keyframes viewIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+  form.view {
+    max-height: calc(100vh - 150px - env(safe-area-inset-top));
+    overflow-y: auto; padding: 4px 2px 2px;
+    scrollbar-width: none;
+  }
+  form.view::-webkit-scrollbar { display: none; }
+
+  .eyebrow {
+    font-weight: 700; font-size: 13px; letter-spacing: 5px; color: var(--copper);
+    text-align: center;
+  }
+  .title {
+    font-style: italic; font-weight: 900; text-transform: uppercase;
+    font-size: 34px; line-height: 1; text-align: center; margin-bottom: 10px;
+  }
+  form .title { text-align: left; font-size: 30px; margin-bottom: 4px; }
+
+  .btn {
+    font: italic 900 18px "Barlow Semi Condensed", sans-serif;
+    text-transform: uppercase; letter-spacing: 2px;
+    width: 100%; padding: 17px; border-radius: 999px; cursor: pointer;
+    transition: transform .15s, filter .2s, background .2s;
+  }
+  .btn:active { transform: scale(.97); }
+  .btn-primary {
+    color: #1a0f08; border: 0;
+    background: linear-gradient(170deg, var(--copper-light), var(--copper) 55%, var(--copper-dark));
+    box-shadow: 0 8px 28px rgba(181,101,46,.35);
+  }
+  .btn-primary:hover { filter: brightness(1.08); }
+  .btn-outline {
+    color: var(--text); background: transparent;
+    border: 1px solid rgba(240,228,214,.3);
+  }
+  .btn-outline:hover { background: rgba(240,228,214,.06); }
+
+  .back {
+    align-self: flex-start;
+    background: none; border: 0; color: rgba(240,228,214,.7); cursor: pointer;
+    font: 700 14px "Barlow Semi Condensed", sans-serif; letter-spacing: 2px; text-transform: uppercase;
+    padding: 4px 0;
+  }
+
+  .row { display: flex; gap: 12px; }
+  .row .field { flex: 1; min-width: 0; }
+
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field > span {
+    font-weight: 700; font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+    color: rgba(240,228,214,.6);
+  }
+  .field em { font-style: normal; text-transform: none; letter-spacing: 0; opacity: .7; }
+  .field input {
+    width: 100%;
+    font: 500 17px "Barlow Semi Condensed", sans-serif; color: var(--text);
+    background: #1A1415; border: 1px solid rgba(240,228,214,.12);
+    border-radius: 14px; padding: 14px 16px; outline: none;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .field input::placeholder { color: rgba(240,228,214,.28); }
+  .field input:focus { border-color: var(--copper); box-shadow: 0 0 0 3px rgba(181,101,46,.18); }
+  .field input.invalid { border-color: #D9534F; }
+
+  .pw { position: relative; }
+  .pw input { padding-right: 90px; }
+  .pw-toggle {
+    position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+    background: none; border: 0; color: var(--copper); cursor: pointer;
+    font: 700 12px "Barlow Semi Condensed", sans-serif; letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 8px;
+  }
+
+  .check { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.35; color: rgba(240,228,214,.75); }
+  .check input { accent-color: var(--copper); width: 20px; height: 20px; margin-top: 1px; flex-shrink: 0; }
+
+  .link { color: var(--copper-light); text-decoration: none; font-weight: 700; }
+  .small { font-size: 14px; }
+  .right { align-self: flex-end; margin-top: -4px; }
+  .switch { text-align: center; font-size: 15px; color: rgba(240,228,214,.6); }
+  .error { color: #F08A85; font-size: 14px; min-height: 0; }
+  .error:empty { display: none; }
+
+  .toast {
+    position: fixed; left: 50%; bottom: calc(100px + env(safe-area-inset-bottom)); z-index: 30;
+    transform: translate(-50%, 20px);
+    background: #241B1C; border: 1px solid rgba(181,101,46,.5); border-radius: 14px;
+    padding: 12px 18px; font-size: 15px; max-width: 90vw; text-align: center;
+    opacity: 0; pointer-events: none; transition: opacity .3s, transform .3s;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+
+  /* ---------- APP (po prihlásení) ---------- */
+  #intro, #auth { transition: opacity .5s ease; }
+  body.in-app #intro, body.in-app #auth { opacity: 0 !important; pointer-events: none !important; }
+
+  #app {
+    position: fixed; inset: 0;
+    display: flex; flex-direction: column;
+    opacity: 0; pointer-events: none;
+    transition: opacity .6s ease .2s;
+  }
+  body.in-app #app { opacity: 1; pointer-events: auto; }
+
+  .app-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: calc(14px + env(safe-area-inset-top)) 20px 10px;
+  }
+  .mini-logo {
+    display: flex; flex-direction: column; align-items: center;
+    font-style: italic; font-weight: 900; text-transform: uppercase; line-height: .82;
+  }
+  .mini-logo .vip {
+    font-size: 30px;
+    background: linear-gradient(170deg, var(--copper-light), var(--copper) 45%, var(--copper-dark));
+    -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: 3px;
+  }
+  .mini-logo .gym { font-size: 11px; letter-spacing: 3px; padding-left: 3px; }
+  .avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    display: grid; place-items: center;
+    font: italic 900 17px "Barlow Semi Condensed", sans-serif;
+    background: #241B1C; border: 1px solid rgba(181,101,46,.5); color: var(--copper-light);
+    cursor: pointer;
+  }
+
+  .app-main {
+    flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch;
+    padding: 6px 20px calc(110px + env(safe-area-inset-bottom));
+  }
+  .tab { display: none; flex-direction: column; gap: 16px; max-width: 480px; margin: 0 auto; }
+  .tab.active { display: flex; animation: viewIn .4s cubic-bezier(.2,.8,.2,1); }
+
+  .h-greet { font-size: 16px; color: rgba(240,228,214,.6); font-weight: 500; }
+  .h-name {
+    font-style: italic; font-weight: 900; text-transform: uppercase; font-size: 34px; line-height: 1;
+  }
+  .h-section {
+    font-weight: 700; font-size: 12px; letter-spacing: 3px; text-transform: uppercase;
+    color: rgba(240,228,214,.5); margin: 6px 0 -6px;
+  }
+
+  .card {
+    background: #1A1415; border: 1px solid rgba(240,228,214,.08);
+    border-radius: 20px; padding: 18px;
+  }
+  .card-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .muted { color: rgba(240,228,214,.55); font-size: 14px; }
+  .big { font-style: italic; font-weight: 900; font-size: 26px; text-transform: uppercase; line-height: 1.05; }
+  .copper { color: var(--copper-light); }
+
+  .bar { height: 8px; border-radius: 99px; background: rgba(240,228,214,.08); overflow: hidden; margin-top: 12px; }
+  .bar > i {
+    display: block; height: 100%; border-radius: inherit;
+    background: linear-gradient(90deg, var(--copper-dark), var(--copper-light));
+    transition: width .8s cubic-bezier(.2,.8,.2,1);
+  }
+
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-weight: 700; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 6px 10px; border-radius: 99px;
+    background: rgba(181,101,46,.15); color: var(--copper-light);
+  }
+  .pill.green { background: rgba(92,184,92,.14); color: #8FD98F; }
+  .pill.red   { background: rgba(217,83,79,.14); color: #F08A85; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+  .pulse .dot { animation: pulse 1.6s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .25; } }
+
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .stat { text-align: center; padding: 14px 8px; }
+  .stat b { display: block; font-style: italic; font-weight: 900; font-size: 26px; color: var(--copper-light); }
+  .stat span { font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(240,228,214,.5); }
+
+  .week { display: flex; align-items: flex-end; gap: 8px; height: 70px; margin-top: 14px; }
+  .week div { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; }
+  .week i { width: 100%; border-radius: 6px; background: rgba(240,228,214,.08); min-height: 6px; }
+  .week i.on { background: linear-gradient(180deg, var(--copper-light), var(--copper-dark)); }
+  .week span { font-size: 11px; color: rgba(240,228,214,.45); font-weight: 700; }
+
+  .list { display: flex; flex-direction: column; }
+  .list-item {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    padding: 12px 0; border-bottom: 1px solid rgba(240,228,214,.06); font-size: 15px;
+  }
+  .list-item:last-child { border-bottom: 0; }
+
+  /* členská karta */
+  .member-card {
+    position: relative; overflow: hidden;
+    aspect-ratio: 1.6; border-radius: 22px; padding: 20px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    background: linear-gradient(135deg, #E3A066 0%, var(--copper) 40%, #5E2D10 100%);
+    color: #1a0f08;
+    box-shadow: 0 18px 50px rgba(181,101,46,.3);
+  }
+  .member-card.inactive { background: linear-gradient(135deg, #3A3031, #1F1819); color: var(--text); box-shadow: none; }
+  .member-card .cracks-bg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .18; pointer-events: none; }
+  .member-card .cracks-bg path { fill: none; stroke: #fff; stroke-width: .4; }
+  .member-card .mini-logo { align-items: flex-start; }
+  .member-card .mini-logo .vip { background: none; color: #1a0f08; -webkit-text-fill-color: #1a0f08; font-size: 34px; }
+  .member-card.inactive .mini-logo .vip { color: var(--text); -webkit-text-fill-color: var(--text); }
+  .mc-type { font-style: italic; font-weight: 900; font-size: 22px; text-transform: uppercase; line-height: 1; }
+  .mc-meta { display: flex; justify-content: space-between; align-items: flex-end; font-weight: 700; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; }
+  .mc-meta small { display: block; font-size: 10px; opacity: .65; letter-spacing: 1.5px; }
+
+  .qr-box {
+    background: #fff; border-radius: 22px; padding: 22px;
+    display: flex; flex-direction: column; align-items: center; gap: 12px;
+  }
+  .qr { width: 210px; height: 210px; display: grid; place-items: center; }
+  .qr svg { width: 100%; height: 100%; }
+  .qr-fallback { color: #1a0f08; font: 700 20px monospace; text-align: center; word-break: break-all; }
+  .qr-note { color: #5a4a40; font-size: 14px; text-align: center; }
+  .qr-timer { display: flex; align-items: center; gap: 8px; color: #8a5a3a; font-weight: 700; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; }
+  .qr-timer svg { width: 18px; height: 18px; transform: rotate(-90deg); }
+  .qr-timer circle { fill: none; stroke-width: 3; }
+
+  /* cenník */
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .plan { position: relative; cursor: pointer; transition: border-color .2s, transform .15s; }
+  .plan:active { transform: scale(.98); }
+  .plan:hover { border-color: rgba(181,101,46,.5); }
+  .plan.tip { border-color: rgba(181,101,46,.7); background: linear-gradient(160deg, #2A1D17, #1A1415 60%); }
+  .plan-name { font-style: italic; font-weight: 900; font-size: 20px; text-transform: uppercase; }
+  .plan-price { text-align: right; white-space: nowrap; }
+  .plan-price b { font-style: italic; font-weight: 900; font-size: 30px; color: var(--copper-light); }
+  .plan-price span { display: block; font-size: 12px; color: rgba(240,228,214,.5); }
+
+  /* spodné okno (kúpa) */
+  .sheet-bg {
+    position: fixed; inset: 0; background: rgba(0,0,0,.6);
+    opacity: 0; pointer-events: none; transition: opacity .3s;
+    display: flex; align-items: flex-end; justify-content: center; z-index: 20;
+  }
+  .sheet-bg.show { opacity: 1; pointer-events: auto; }
+  .sheet {
+    width: 100%; max-width: 480px;
+    background: #1A1415; border-top: 1px solid rgba(181,101,46,.4);
+    border-radius: 26px 26px 0 0;
+    padding: 12px 22px calc(26px + env(safe-area-inset-bottom));
+    display: flex; flex-direction: column; gap: 14px;
+    transform: translateY(100%); transition: transform .4s cubic-bezier(.2,.8,.2,1);
+  }
+  .sheet-bg.show .sheet { transform: none; }
+  .sheet.tall { max-height: 90vh; overflow-y: auto; scrollbar-width: none; }
+  .sheet.tall::-webkit-scrollbar { display: none; }
+
+  /* ---------- obsadenosť ---------- */
+  .occ-card { cursor: pointer; transition: border-color .2s; }
+  .occ-card:hover, .occ-card:active { border-color: rgba(181,101,46,.45); }
+  .occ-more { margin-top: 12px; font-weight: 700; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--copper-light); }
+  .occ-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+  .occ-day {
+    display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 0; cursor: pointer;
+    border-radius: 14px; border: 1px solid rgba(240,228,214,.1); background: rgba(240,228,214,.04); color: var(--text);
+    font-family: "Barlow Semi Condensed", sans-serif;
+  }
+  .occ-day b { font-size: 15px; font-weight: 700; }
+  .occ-day span { font-size: 12px; color: rgba(240,228,214,.5); }
+  .occ-day.active { background: var(--copper); border-color: var(--copper); color: #1a0f08; }
+  .occ-day.active span { color: rgba(26,15,8,.7); }
+  .occ-chart { display: flex; align-items: flex-end; gap: 3px; height: 130px; margin-top: 14px; }
+  .occ-bar { flex: 1; height: 100%; display: flex; align-items: flex-end; background: none; border: 0; padding: 0; cursor: pointer; position: relative; }
+  .occ-bar i { display: block; width: 100%; border-radius: 5px 5px 2px 2px; opacity: .55; transition: opacity .2s, height .4s cubic-bezier(.2,.8,.2,1); min-height: 4px; }
+  .occ-bar.sel i { opacity: 1; box-shadow: 0 0 0 1.5px #fff; }
+  .occ-bar.now::after { content: '▲'; position: absolute; bottom: -15px; left: 50%; transform: translateX(-50%); font-size: 9px; color: var(--copper-light); }
+  .occ-axis { display: flex; gap: 3px; margin-top: 16px; }
+  .occ-axis span { flex: 1; text-align: center; font-size: 11px; font-weight: 700; color: rgba(240,228,214,.45); }
+  .occ-heat { display: grid; gap: 3px; align-items: center; }
+  .occ-heat .hx { font-size: 9px; font-weight: 700; color: rgba(240,228,214,.4); text-align: center; }
+  .occ-heat .hy { font-size: 12px; font-weight: 700; color: rgba(240,228,214,.55); }
+  .occ-heat .hy.on { color: var(--copper-light); }
+  .occ-heat .hc { display: block; aspect-ratio: 1; border-radius: 3px; border: 0; padding: 0; cursor: pointer; }
+  .occ-heat .hc.off { background: rgba(240,228,214,.04); cursor: default; }
+  .occ-heat .hc.sel { outline: 2px solid #fff; outline-offset: 1px; opacity: 1 !important; }
+  .occ-legend { display: flex; justify-content: center; gap: 14px; font-size: 12px; color: rgba(240,228,214,.6); }
+  .occ-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+  .grabber { width: 42px; height: 5px; border-radius: 9px; background: rgba(240,228,214,.2); align-self: center; }
+
+  /* spodná lišta */
+  .tabbar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+    background: rgba(16,12,13,.88);
+    -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+    border-top: 1px solid rgba(240,228,214,.07);
+  }
+  .tabbar button {
+    background: none; border: 0; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    padding: 6px 0; color: rgba(240,228,214,.45);
+    font: 700 11px "Barlow Semi Condensed", sans-serif; letter-spacing: 1.5px; text-transform: uppercase;
+    transition: color .2s;
+  }
+  .tabbar svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .tabbar button.active { color: var(--copper-light); }
+  .tabbar .pass-btn span.ico {
+    width: 52px; height: 52px; margin-top: -24px; border-radius: 50%;
+    display: grid; place-items: center; color: #1a0f08;
+    background: linear-gradient(170deg, var(--copper-light), var(--copper) 55%, var(--copper-dark));
+    box-shadow: 0 8px 24px rgba(181,101,46,.45);
+  }
+  .tabbar .pass-btn { grid-column: auto; }
+
+
+  /* ---------- GLASS KARTA (štýl iPhone) ---------- */
+  .gcard-wrap { position: relative; isolation: isolate; }
+  .blob {
+    position: absolute; z-index: 0; border-radius: 50%; aspect-ratio: 1;
+    filter: blur(26px); opacity: .9; pointer-events: none;
+    animation: floaty 10s ease-in-out infinite alternate;
+  }
+  .b1 { width: 58%; left: -8%; top: -14%; background: radial-gradient(circle, #E9A066 0%, rgba(233,160,102,0) 68%); }
+  .b2 { width: 54%; right: -10%; bottom: -20%; background: radial-gradient(circle, #B5652E 0%, rgba(181,101,46,0) 68%); animation-delay: -4s; }
+  .b3 { width: 36%; right: 24%; top: 0; background: radial-gradient(circle, rgba(255,214,170,.8) 0%, rgba(255,214,170,0) 68%); animation-duration: 13s; }
+  .gcard-wrap.ticket .b1 { background: radial-gradient(circle, #F2C078 0%, rgba(242,192,120,0) 68%); }
+  .gcard-wrap.ticket .b2 { background: radial-gradient(circle, #5FBF7F 0%, rgba(95,191,127,0) 68%); }
+  .gcard-wrap.inactive .blob { filter: blur(26px) grayscale(1); opacity: .45; }
+  @keyframes floaty {
+    0%   { transform: translate(0, 0) scale(1); }
+    50%  { transform: translate(14px, 10px) scale(1.08); }
+    100% { transform: translate(-10px, 6px) scale(.95); }
+  }
+
+  .gcard {
+    position: relative; z-index: 1;
+    aspect-ratio: 1.6; border-radius: 26px; overflow: hidden; cursor: pointer;
+    color: var(--text);
+    background: linear-gradient(135deg, rgba(255,255,255,.17) 0%, rgba(255,255,255,.05) 55%, rgba(255,255,255,.09) 100%);
+    -webkit-backdrop-filter: blur(24px) saturate(170%);
+    backdrop-filter: blur(24px) saturate(170%);
+    border: 1px solid rgba(255,255,255,.22);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.5),
+      inset 0 -1px 1px rgba(255,255,255,.08),
+      inset 0 0 30px rgba(255,255,255,.04),
+      0 24px 60px rgba(0,0,0,.5);
+    -webkit-tap-highlight-color: transparent;
+  }
+  /* odlesk skla */
+  .gcard::before {
+    content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+    background: linear-gradient(118deg, rgba(255,255,255,.3) 0%, rgba(255,255,255,.06) 26%, transparent 40%, transparent 72%, rgba(255,255,255,.08) 100%);
+  }
+  /* prebiehajúci lesk */
+  .gcard::after {
+    content: ''; position: absolute; inset: -20%; pointer-events: none;
+    background: linear-gradient(105deg, transparent 42%, rgba(255,255,255,.22) 50%, transparent 58%);
+    transform: translateX(-70%); animation: glint 7s ease-in-out infinite;
+  }
+  @keyframes glint { 0%, 70% { transform: translateX(-70%); } 100% { transform: translateX(70%); } }
+
+  .face { position: absolute; inset: 0; padding: 18px 20px; z-index: 1; display: flex; flex-direction: column; justify-content: space-between; }
+  .gcard .back { display: none; flex-direction: row; align-items: stretch; justify-content: flex-start; gap: 16px; }
+  .gcard.flipped .front { display: none; }
+  .gcard.flipped .back { display: flex; }
+
+  .gcard .mc-type { font-style: italic; font-weight: 900; font-size: 22px; text-transform: uppercase; line-height: 1; }
+  .gcard .mc-sub { margin-top: 6px; font-weight: 500; font-size: 15px; color: rgba(240,228,214,.75); }
+  .gcard .mc-meta small { opacity: .55; }
+  .glass-pill { background: rgba(255,255,255,.14); color: var(--text); border: 1px solid rgba(255,255,255,.18); }
+  .glass-pill .dot { color: #8FD98F; }
+
+  .tap-hint {
+    position: absolute; right: 18px; bottom: 16px;
+    display: flex; align-items: center; gap: 5px;
+    font-weight: 700; font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(240,228,214,.55);
+  }
+  .tap-hint svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .gcard .mc-meta { width: 100%; gap: 16px; }
+  .gcard .front .tap-hint { top: 58px; bottom: auto; }
+
+  .qr-tile {
+    flex-shrink: 0; align-self: center;
+    width: 46%; aspect-ratio: 1;
+    background: #fff; border-radius: 16px; padding: 9px;
+    box-shadow: 0 6px 18px rgba(0,0,0,.25);
+  }
+  .qr-tile .qr { width: 100%; height: 100%; }
+  .back-info { flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0; padding-bottom: 18px; }
+  .back-info .mc-type { font-size: 16px !important; letter-spacing: .5px; }
+  .back-info .mc-sub { font-size: 15px; line-height: 1.2; margin-top: 3px; text-transform: none; letter-spacing: .2px; }   /* pri 13 px sa bodka nad „i“ zlievala s čiarkou a vyzeralo ako „I“ */
+  .qr-count { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: rgba(240,228,214,.7); }
+  .qr-count .dot { color: #8FD98F; animation: pulse 1.6s infinite; }
+  .back-empty { display: flex; flex-direction: column; justify-content: center; gap: 8px; width: 100%; }
+  .small-btn { padding: 11px; font-size: 15px; margin-top: 4px; }
+
+  .ticket-big { display: block; font-style: italic; font-weight: 900; font-size: 28px; letter-spacing: 1px; color: #fff; text-transform: none; }
+  .ticket-bar { height: 5px; border-radius: 9px; background: rgba(255,255,255,.12); overflow: hidden; margin-top: 6px; }
+  .ticket-bar i { display: block; height: 100%; background: linear-gradient(90deg, #5FBF7F, #F2C078); border-radius: inherit; transition: width 1s linear; }
+
+
+  /* ---------- SVALOVÉ PARTIE ---------- */
+  .bodies { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 14px 0 10px; }
+  .bodies > div { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .bodies span { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: rgba(240,228,214,.45); }
+  .body-wrap {
+    width: 100%; display: flex; justify-content: center;
+    background: radial-gradient(ellipse at 50% 45%, rgba(181,101,46,.12), transparent 65%);
+    border-radius: 16px;
+  }
+  svg.body { width: 100%; max-width: 150px; height: auto; overflow: visible; }
+  svg.body .b-base * { fill: rgba(240,228,214,.07); stroke: rgba(240,228,214,.16); stroke-width: .5; }
+  svg.body .b-lines path { fill: none; stroke: rgba(16,12,13,.7); stroke-width: .6; pointer-events: none; }
+  svg.body .m {
+    fill: rgba(240,228,214,.09); stroke: rgba(240,228,214,.22); stroke-width: .5;
+    cursor: pointer; transition: fill .35s ease, filter .35s ease;
+  }
+  svg.body .m:hover { fill: rgba(240,228,214,.18); }
+  svg.body .m.on {
+    fill: rgba(224,122,58, var(--i, 1)); stroke: rgba(255,200,160,.6);
+    filter: drop-shadow(0 0 3px rgba(224,122,58,.75));
+  }
+
+  .seg { display: flex; background: rgba(240,228,214,.06); border-radius: 99px; padding: 3px; }
+  .seg button {
+    background: none; border: 0; cursor: pointer; border-radius: 99px; padding: 7px 12px;
+    font: 700 12px "Barlow Semi Condensed", sans-serif; letter-spacing: 1.5px; text-transform: uppercase;
+    color: rgba(240,228,214,.55); transition: background .2s, color .2s;
+  }
+  .seg button.active { background: var(--copper); color: #1a0f08; }
+
+  .chip {
+    flex-shrink: 0; cursor: pointer;
+    font: 700 13px "Barlow Semi Condensed", sans-serif; letter-spacing: 1px; text-transform: uppercase;
+    padding: 9px 14px; border-radius: 99px;
+    background: rgba(240,228,214,.05); color: rgba(240,228,214,.75);
+    border: 1px solid rgba(240,228,214,.12); transition: all .2s;
+  }
+  .chip.active { background: rgba(181,101,46,.2); border-color: var(--copper); color: var(--copper-light); }
+  .scroll-x { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -18px; padding: 0 18px; }
+  .scroll-x::-webkit-scrollbar { display: none; }
+
+  .ex { display: flex; align-items: center; gap: 10px; }
+  .ex-n {
+    width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0;
+    display: grid; place-items: center; font-weight: 700; font-size: 12px;
+    background: rgba(181,101,46,.18); color: var(--copper-light);
+  }
+  .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+  .tags span { font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 3px 8px; border-radius: 99px; background: rgba(240,228,214,.07); color: rgba(240,228,214,.6); }
+
+
+  /* ---------- PREHRÁVAČ CVIKU ---------- */
+  #player {
+    position: fixed; inset: 0; z-index: 50;
+    background: var(--bg);
+    display: flex; flex-direction: column;
+    overflow-y: auto;
+    opacity: 0; pointer-events: none; transform: translateY(24px);
+    transition: opacity .35s ease, transform .45s cubic-bezier(.2,.8,.2,1);
+  }
+  #player.show { opacity: 1; pointer-events: auto; transform: none; }
+  .pl-head {
+    display: flex; align-items: center; gap: 12px;
+    padding: calc(12px + env(safe-area-inset-top)) 16px 12px;
+  }
+  .pl-x {
+    width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0; cursor: pointer;
+    background: rgba(240,228,214,.08); border: 1px solid rgba(240,228,214,.14); color: var(--text); font-size: 16px;
+  }
+  .pl-titles { flex: 1; min-width: 0; }
+  .pl-part { font-weight: 700; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--copper); }
+  .pl-title { font-style: italic; font-weight: 900; font-size: 22px; text-transform: uppercase; line-height: 1.05; }
+
+  .pl-stage {
+    position: relative; overflow: hidden; cursor: pointer;
+    width: 100%; max-width: 520px; margin: 0 auto; aspect-ratio: 1;
+    background: #0d0a0b;
+  }
+  @media (min-width: 540px) { .pl-stage { border-radius: 22px; } }
+  .pl-bg { position: absolute; inset: -6%; background-size: cover; background-position: center; will-change: filter, transform; }
+  .pl-bg svg { width: 100%; height: 100%; display: block; }
+  .pl-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 55%, transparent 35%, rgba(8,6,6,.85) 100%); pointer-events: none; }
+  .pl-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .pl-svg .bo { stroke: rgba(240,228,214,.55); stroke-linecap: round; fill: rgba(240,228,214,.55); }
+  .pl-svg .bi { stroke: #2b2223; stroke-linecap: round; fill: #2b2223; }
+  .pl-svg .far.bo { stroke: rgba(240,228,214,.25); }
+  .pl-svg .far.bi { stroke: #1d1718; }
+  .pl-svg .eq { fill: #3a302f; stroke: #5a4a45; stroke-width: 1.5; stroke-linecap: round; }
+  .pl-svg line.eq { stroke: #4a3d39; }
+  .pl-svg .cable { stroke: rgba(240,228,214,.45); stroke-width: .8; stroke-dasharray: 2 1.5; }
+  .pl-svg .plate { fill: #1a1415; stroke: var(--copper); stroke-width: 2; }
+  .pl-svg .plate-in { fill: var(--copper); }
+  .pl-svg .handle { fill: var(--copper); stroke: #1a0f08; stroke-width: 1; }
+  .pl-svg .floor { stroke: rgba(240,228,214,.12); stroke-width: 1; }
+  .pl-svg .badge { fill: #fff; stroke: #1a0f08; stroke-width: .4; }
+  .pl-svg .badge-ln { stroke: #fff; stroke-opacity: .85; }
+  .pl-svg .t-bench { fill: #241c1d; stroke: #4a3d39; stroke-width: 1.5; }
+  .pl-svg .t-pad { fill: #2f2526; }
+  .pl-svg .t-rack { fill: #3a302f; stroke: #B5652E; stroke-width: 1; }
+  .pl-svg .t-skin { fill: #e6dcc4; }
+  .pl-svg .t-head { fill: #e9d5bf; }
+  .pl-svg .tm { transition: none; }
+  .pl-svg .t-fib path { fill: none; stroke: rgba(255,255,255,.22); stroke-width: .35; }
+  .pl-svg .t-lab text { font: 700 6px "Barlow Semi Condensed", sans-serif; fill: #fff; fill-opacity: .8; text-anchor: middle; paint-order: stroke; stroke: rgba(0,0,0,.2); stroke-width: .6; }
+  #player.topview .pl-tag { background: rgba(181,101,46,.9); }
+  .pl-svg .mu { stroke: rgba(70,45,45,.35); stroke-width: .3; stroke-linejoin: round; }
+  .pl-svg .mu-sh { fill: url(#mshade); pointer-events: none; }
+  .pl-svg .mu-ln { fill: none; stroke: rgba(255,255,255,.28); stroke-width: .3; stroke-linecap: round; }
+  .pl-svg .mu-scm { stroke: #a8b7cf; stroke-width: 2.4; stroke-linecap: round; }
+  .pl-svg .badge-t { fill: #1a0f08; font-family: "Barlow Semi Condensed", sans-serif; font-weight: 900; }
+
+  .pl-phase {
+    position: absolute; left: 14px; bottom: 22px;
+    display: flex; align-items: center; gap: 8px;
+    padding: 8px 14px 8px 10px; border-radius: 99px;
+    background: rgba(16,12,13,.6); border: 1px solid rgba(92,184,92,.5);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    font-weight: 700; font-size: 13px; letter-spacing: 1px; text-transform: uppercase;
+    transition: border-color .3s;
+  }
+  .pl-phase.down { border-color: rgba(224,154,95,.6); }
+  .pl-arrow {
+    width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center;
+    background: #5CB85C; color: #0d1a0d; font-size: 14px; font-weight: 900; transition: background .3s;
+  }
+  .pl-phase.down .pl-arrow { background: var(--copper-light); color: #1a0f08; }
+  .pl-tag {
+    position: absolute; right: 14px; top: 14px;
+    padding: 6px 12px; border-radius: 99px;
+    background: rgba(217,83,79,.85); color: #fff;
+    font-weight: 700; font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    opacity: 0; transform: translateY(-6px); transition: opacity .4s, transform .4s;
+  }
+  #player.zoomed .pl-tag { opacity: 1; transform: none; }
+  .pl-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(240,228,214,.12); }
+  .pl-progress i { display: block; height: 100%; background: var(--copper); }
+
+  .pl-controls {
+    display: flex; align-items: center; gap: 10px;
+    width: 100%; max-width: 520px; margin: 0 auto; padding: 12px 16px 4px;
+  }
+  .pl-btn {
+    width: 42px; height: 42px; border-radius: 50%; cursor: pointer; display: grid; place-items: center;
+    background: rgba(240,228,214,.08); border: 1px solid rgba(240,228,214,.14); color: var(--text);
+  }
+  .pl-btn svg { width: 18px; height: 18px; fill: currentColor; }
+  .pl-time { font-weight: 700; font-size: 13px; color: rgba(240,228,214,.7); letter-spacing: .5px; }
+  .pl-hint { margin-left: auto; font-size: 12px; color: rgba(240,228,214,.4); }
+
+  .pl-panel { width: 100%; max-width: 520px; margin: 0 auto; padding: 12px 16px calc(26px + env(safe-area-inset-bottom)); }
+  .pl-row { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid rgba(240,228,214,.06); }
+  .pl-num {
+    width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0; display: grid; place-items: center;
+    font-weight: 900; font-size: 13px; color: #1a0f08; transition: background .2s;
+  }
+  .pl-mid { flex: 1; min-width: 0; }
+  .pl-name { font-weight: 700; font-size: 15px; margin-bottom: 6px; }
+  .pl-bar { height: 6px; border-radius: 9px; background: rgba(240,228,214,.08); overflow: hidden; }
+  .pl-bar i { display: block; height: 100%; border-radius: inherit; }
+  .pl-pct { font-style: italic; font-weight: 900; font-size: 22px; width: 56px; text-align: right; font-variant-numeric: tabular-nums; }
+  .pl-note { font-size: 12px; margin-top: 12px; line-height: 1.4; }
+
+  /* položka cviku v zozname */
+  .ex-item { cursor: pointer; }
+  .ex-item:active { opacity: .7; }
+  .ex-play {
+    width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0; display: grid; place-items: center;
+    background: var(--copper); color: #1a0f08;
+  }
+  .ex-play svg { width: 11px; height: 11px; fill: currentColor; margin-left: 2px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .shard { opacity: 1 !important; transform: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<section id="intro">
+  <div class="brand" id="brand">
+  <div class="glow" id="glow"></div>
+  <div class="logo-stage" id="stage">
+    <!-- črepy a praskliny sa doplnia JavaScriptom -->
+  </div>
+  <p class="tagline" id="tagline"><span class="line"></span>FITNESS POWER<span class="line"></span></p>
+  </div>
+</section>
+
+<!-- ---------- PRIHLÁSENIE / REGISTRÁCIA ---------- -->
+<section id="auth" aria-hidden="true">
+
+  <!-- 1) výber -->
+  <div class="view active" data-view="choice">
+    <p class="eyebrow"><span class="line"></span>VITAJ<span class="line"></span></p>
+    <h1 class="title">Tvoja permanentka<br>vždy po ruke</h1>
+    <button class="btn btn-primary" data-go="login">Prihlásiť sa</button>
+    <button class="btn btn-outline" data-go="register">Registrovať sa</button>
+  </div>
+
+  <!-- 2) prihlásenie -->
+  <form class="view" data-view="login" novalidate>
+    <button type="button" class="back" data-go="choice" aria-label="Späť">&larr; Späť</button>
+    <h2 class="title">Prihlásenie</h2>
+    <label class="field">
+      <span>E-mail</span>
+      <input type="email" name="email" autocomplete="email" placeholder="meno@email.sk" required>
+    </label>
+    <label class="field">
+      <span>Heslo</span>
+      <div class="pw">
+        <input type="password" name="password" autocomplete="current-password" placeholder="••••••••" required>
+        <button type="button" class="pw-toggle">Zobraziť</button>
+      </div>
+    </label>
+    <a href="#" class="link small right" id="forgot">Zabudnuté heslo?</a>
+    <p class="error" aria-live="polite"></p>
+    <button type="button" class="btn btn-primary" data-submit>Prihlásiť sa</button>
+    <p class="switch">Nemáš účet? <a href="#" class="link" data-go="register">Registruj sa</a></p>
+  </form>
+
+  <!-- 3) registrácia -->
+  <form class="view" data-view="register" novalidate>
+    <button type="button" class="back" data-go="choice" aria-label="Späť">&larr; Späť</button>
+    <h2 class="title">Registrácia</h2>
+    <div class="row">
+      <label class="field">
+        <span>Meno</span>
+        <input type="text" name="firstName" autocomplete="given-name" required>
+      </label>
+      <label class="field">
+        <span>Priezvisko</span>
+        <input type="text" name="lastName" autocomplete="family-name" required>
+      </label>
+    </div>
+    <label class="field">
+      <span>E-mail</span>
+      <input type="email" name="email" autocomplete="email" placeholder="meno@email.sk" required>
+    </label>
+    <label class="field">
+      <span>Telefón</span>
+      <input type="tel" name="phone" autocomplete="tel" placeholder="+421 9xx xxx xxx" required>
+    </label>
+    <label class="field">
+      <span>Heslo <em>(min. 8 znakov)</em></span>
+      <div class="pw">
+        <input type="password" name="password" autocomplete="new-password" minlength="8" required>
+        <button type="button" class="pw-toggle">Zobraziť</button>
+      </div>
+    </label>
+    <label class="field">
+      <span>Zopakuj heslo</span>
+      <input type="password" name="password2" autocomplete="new-password" required>
+    </label>
+    <label class="check">
+      <input type="checkbox" name="terms" required>
+      <span>Súhlasím s <a href="#" class="link">obchodnými podmienkami</a> a spracovaním osobných údajov</span>
+    </label>
+    <p class="error" aria-live="polite"></p>
+    <button type="button" class="btn btn-primary" data-submit>Vytvoriť účet</button>
+    <p class="switch">Už máš účet? <a href="#" class="link" data-go="login">Prihlás sa</a></p>
+  </form>
+</section>
+
+
+<!-- ---------- APP (po prihlásení) ---------- -->
+<section id="app" aria-hidden="true">
+  <header class="app-head">
+    <div class="mini-logo"><span class="vip">VIP</span><span class="gym">GYM</span></div>
+    <div class="avatar" id="avatar" data-tab-go="profile">?</div>
+  </header>
+
+  <main class="app-main" id="appMain">
+    <div class="tab active" data-tab="home"></div>
+    <div class="tab" data-tab="shop"></div>
+    <div class="tab" data-tab="pass"></div>
+    <div class="tab" data-tab="history"></div>
+    <div class="tab" data-tab="profile"></div>
+  </main>
+
+  <nav class="tabbar">
+    <button data-tab-go="home" class="active">
+      <svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Domov
+    </button>
+    <button data-tab-go="shop">
+      <svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12a2 2 0 0 1-2 1.8h-9A2 2 0 0 1 5.5 19z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>Cenník
+    </button>
+    <button data-tab-go="pass" class="pass-btn">
+      <span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg></span>Vstup
+    </button>
+    <button data-tab-go="history">
+      <svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Tréningy
+    </button>
+    <button data-tab-go="profile">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profil
+    </button>
+  </nav>
+
+  <div class="sheet-bg" id="sheetBg">
+    <div class="sheet" id="sheet"></div>
+  </div>
+</section>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const stage   = document.getElementById('stage');
+  const glow    = document.getElementById('glow');
+  const tagline = document.getElementById('tagline');
+  const brand   = document.getElementById('brand');
+  const auth    = document.getElementById('auth');
+  const toastEl = document.getElementById('toast');
+
+  const LOGO_HTML = '<div class="logo"><span class="vip">VIP</span><span class="gym">GYM</span></div>';
+
+  const COLS = 7, ROWS = 5;   // mriežka -> 7*5*2 = 70 trojuholníkových črepov
+  const rand = (a, b) => a + Math.random() * (b - a);
+
+  // 1) body mriežky s náhodným posunom (okraje ostávajú rovné)
+  function makePoints() {
+    const pts = [];
+    for (let r = 0; r <= ROWS; r++) {
+      const row = [];
+      for (let c = 0; c <= COLS; c++) {
+        let x = (c / COLS) * 100, y = (r / ROWS) * 100;
+        if (c > 0 && c < COLS) x += rand(-5, 5);
+        if (r > 0 && r < ROWS) y += rand(-7, 7);
+        row.push([x, y]);
+      }
+      pts.push(row);
+    }
+    return pts;
+  }
+
+  // 2) každú bunku rozdelíme na 2 trojuholníky (náhodná uhlopriečka)
+  function makeTriangles(pts) {
+    const tris = [];
+    for (let r = 0; r < ROWS; r++) {
+      for (let c = 0; c < COLS; c++) {
+        const a = pts[r][c], b = pts[r][c + 1], d = pts[r + 1][c], e = pts[r + 1][c + 1];
+        if (Math.random() < .5) { tris.push([a, b, e], [a, e, d]); }
+        else                    { tris.push([a, b, d], [b, e, d]); }
+      }
+    }
+    return tris;
+  }
+
+  let running = [];
+
+  function build() {
+    stage.querySelectorAll('.shard, .logo-final, .logo-fx').forEach(el => el.remove());
+    const tris = makeTriangles(makePoints());
+
+    const shards = tris.map(tri => {
+      const el = document.createElement('div');
+      el.className = 'shard';
+      el.innerHTML = LOGO_HTML;
+      el.style.clipPath = el.style.webkitClipPath =
+        `polygon(${tri.map(p => `${p[0]}% ${p[1]}%`).join(',')})`;
+      stage.insertBefore(el, stage.firstChild);
+      // ťažisko črepu -> podľa neho smer odletu
+      const cx = (tri[0][0] + tri[1][0] + tri[2][0]) / 3;
+      const cy = (tri[0][1] + tri[1][1] + tri[2][1]) / 3;
+      return { el, cx, cy };
+    });
+
+    // praskliny: len vnútorné hrany črepov (bez okraja = bez obdĺžnika)
+    const onEdge = p => p[0] <= 0.01 || p[0] >= 99.99 || p[1] <= 0.01 || p[1] >= 99.99;
+    const seen = new Set(); let lines = '';
+    tris.forEach(t => [[t[0], t[1]], [t[1], t[2]], [t[2], t[0]]].forEach(([a, b]) => {
+      const key = [a, b].map(p => p.map(v => v.toFixed(2)).join(',')).sort().join('|');
+      if (seen.has(key)) return; seen.add(key);
+      const sameBorder = onEdge(a) && onEdge(b) && (Math.abs(a[0] - b[0]) < .02 || Math.abs(a[1] - b[1]) < .02);
+      if (sameBorder) return;
+      lines += `M${a[0].toFixed(2)} ${a[1].toFixed(2)}L${b[0].toFixed(2)} ${b[1].toFixed(2)}`;
+    }));
+    const crackSvg = col => `url("data:image/svg+xml,${encodeURIComponent(
+      `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'><path d='${lines}' fill='none' stroke='${col}' stroke-width='.6' vector-effect='non-scaling-stroke'/></svg>`)}")`;
+    const crackImg = crackSvg('rgba(255,255,255,.95)'), crackImgDark = crackSvg('rgba(110,60,30,.75)');   // svetlé na VIP, tmavé na GYM
+
+    // celé logo bez škár – prekryje črepy hneď po poskladaní
+    const finalLogo = document.createElement('div');
+    finalLogo.className = 'logo-final';
+    finalLogo.innerHTML = LOGO_HTML;
+    stage.appendChild(finalLogo);
+
+    // efekty, ktoré sú viditeľné IBA v písmenách (background-clip: text)
+    const makeFx = () => { const d = document.createElement('div'); d.className = 'logo logo-fx'; d.innerHTML = LOGO_HTML.replace(/^<div class="logo">|<\/div>$/g, ''); stage.appendChild(d); return d; };
+    const crackFx = makeFx(), shineFx = makeFx();
+    const W = stage.offsetWidth, H = stage.offsetHeight, sr = stage.getBoundingClientRect();
+    const shineSpans = [];
+    [[crackFx, 'crack'], [shineFx, 'shine']].forEach(([fx, kind]) => fx.querySelectorAll('span').forEach(sp => {
+      const r = sp.getBoundingClientRect(), x = r.left - sr.left, y = r.top - sr.top;
+      sp.style.backgroundRepeat = 'no-repeat';
+      sp.style.backgroundSize = `${W}px ${H}px`;
+      if (kind === 'crack') {
+        sp.style.backgroundImage = sp.classList.contains('gym') ? crackImgDark : crackImg;
+        sp.style.backgroundPosition = `${-x}px ${-y}px`;
+      } else {
+        sp.style.backgroundImage = 'linear-gradient(105deg, transparent 38%, rgba(255,245,235,.9) 50%, transparent 62%)';
+        sp.style.backgroundPosition = `${-x - W}px ${-y}px`;
+        shineSpans.push({ sp, x, y, W });
+      }
+    }));
+
+    return { shards, crackFx, shineSpans, finalLogo };
+  }
+
+  function play() {
+    running.forEach(a => a.cancel());
+    running = [];
+
+    const { shards, crackFx, shineSpans, finalLogo } = build();
+    const ASSEMBLE = 1300;   // dĺžka letu jedného črepu
+    const SPREAD   = 550;    // rozptyl štartov
+
+    let lastEnd = 0;
+    shards.forEach(({ el, cx, cy }) => {
+      // vektor od stredu "nárazu" (stred loga)
+      const dx = cx - 50, dy = cy - 50;
+      const dist = Math.min(1, Math.hypot(dx, dy) / 60);
+      const angle = Math.atan2(dy, dx);
+      const fly = rand(260, 520) * (0.6 + dist);   // ako ďaleko črep začína
+
+      const fromX = Math.cos(angle) * fly + rand(-40, 40);
+      const fromY = Math.sin(angle) * fly + rand(-40, 40);
+      const rot   = rand(-260, 260);
+      const tiltX = rand(-70, 70), tiltY = rand(-70, 70);
+
+      // reverse rozbitia: vonkajšie črepy dorazia skôr, stred posledný
+      const delay = 250 + (1 - dist) * SPREAD + rand(0, 120);
+      lastEnd = Math.max(lastEnd, delay + ASSEMBLE);
+
+      running.push(el.animate([
+        { opacity: 0, transform: `perspective(600px) translate(${fromX}px, ${fromY}px) rotate(${rot}deg) rotateX(${tiltX}deg) rotateY(${tiltY}deg) scale(${rand(.6, 1.3)})` },
+        { opacity: 1, offset: .35 },
+        { opacity: 1, transform: 'perspective(600px) translate(0,0) rotate(0) rotateX(0) rotateY(0) scale(1)' }
+      ], { duration: ASSEMBLE, delay, easing: 'cubic-bezier(.16,.84,.24,1)', fill: 'both' }));
+    });
+
+    // po dolete vymeníme črepy za celé logo (zmiznú tenké škáry medzi črepmi)
+    running.push(finalLogo.animate([{ opacity: 0 }, { opacity: 1 }],
+      { duration: 150, delay: lastEnd - 60, fill: 'both' }));
+
+    // "náraz" pri poskladaní: praskliny bliknú a zmiznú, žiara pulzne, logo sa jemne otrasie
+    running.push(crackFx.animate(
+      [{ opacity: 0 }, { opacity: 1, offset: .15 }, { opacity: 0 }],
+      { duration: 1000, delay: lastEnd - 250, fill: 'both', easing: 'ease-out' }));
+
+    running.push(glow.animate([
+      { opacity: 0, transform: 'translate(-50%,-50%) scale(.4)' },
+      { opacity: 1, transform: 'translate(-50%,-50%) scale(1)', offset: .25 },
+      { opacity: .35, transform: 'translate(-50%,-50%) scale(1.1)' }
+    ], { duration: 1400, delay: lastEnd - 200, fill: 'both', easing: 'ease-out' }));
+
+    running.push(stage.animate([
+      { transform: 'scale(1)' }, { transform: 'scale(1.045)', offset: .3 }, { transform: 'scale(1)' }
+    ], { duration: 500, delay: lastEnd - 120, easing: 'ease-out' }));
+
+    // lesk prebehne len cez písmená
+    shineSpans.forEach(({ sp, x, y, W }) => running.push(sp.animate(
+      [{ backgroundPosition: `${-x - W}px ${-y}px` }, { backgroundPosition: `${-x + W}px ${-y}px` }],
+      { duration: 1100, delay: lastEnd + 350, fill: 'both', easing: 'ease-in-out' })));
+
+    running.push(tagline.animate(
+      [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'translateY(0)' }],
+      { duration: 700, delay: lastEnd + 500, fill: 'both', easing: 'ease-out' }));
+
+    setTimeout(() => (state && state.loggedIn) ? enterApp() : showAuth(), lastEnd + 1500);
+  }
+
+  /* ---------- po intre: logo sa posunie hore, zobrazí sa výber ---------- */
+  // pozície loga: 'choice' = menšie nad tlačidlami, 'form' = malé úplne hore
+  function moveBrand(mode) {
+    const target = mode === 'form'
+      ? 'translateY(-21vh) scale(.42)'
+      : 'translateY(-11vh) scale(.68)';
+    const from = getComputedStyle(brand).transform;
+    brand.animate([{ transform: from === 'none' ? 'none' : from }, { transform: target }],
+      { duration: 700, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards' });
+    tagline.style.transition = 'opacity .4s';
+    tagline.style.visibility = mode === 'form' ? 'hidden' : 'visible';
+  }
+
+  function showAuth() {
+    moveBrand('choice');
+    setTimeout(() => { auth.classList.add('show'); auth.setAttribute('aria-hidden', 'false'); }, 250);
+  }
+
+  function go(name) {
+    auth.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.dataset.view === name));
+    auth.querySelectorAll('.error').forEach(e => e.textContent = '');
+    moveBrand(name === 'choice' ? 'choice' : 'form');
+  }
+  auth.addEventListener('click', e => {
+    const t = e.target.closest('[data-go]');
+    if (t) { e.preventDefault(); go(t.dataset.go); }
+  });
+
+  // zobraziť / skryť heslo
+  auth.querySelectorAll('.pw-toggle').forEach(btn => btn.addEventListener('click', () => {
+    const input = btn.previousElementSibling;
+    const show = input.type === 'password';
+    input.type = show ? 'text' : 'password';
+    btn.textContent = show ? 'Skryť' : 'Zobraziť';
+  }));
+
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toast.t);
+    toast.t = setTimeout(() => toastEl.classList.remove('show'), 2800);
+  }
+
+  document.getElementById('forgot').addEventListener('click', e => {
+    e.preventDefault();
+    toast('Obnova hesla zatiaľ nie je napojená');
+  });
+
+  /* ---------- validácia formulárov (zatiaľ bez servera) ---------- */
+  function validate(form) {
+    const err = [];
+    form.querySelectorAll('input').forEach(i => i.classList.remove('invalid'));
+    const bad = (input, msg) => { input.classList.add('invalid'); err.push(msg); };
+
+    form.querySelectorAll('input[required]').forEach(i => {
+      if (i.type === 'checkbox') { if (!i.checked) err.push('Musíš súhlasiť s podmienkami.'); }
+      else if (!i.value.trim()) bad(i, 'Vyplň všetky polia.');
+    });
+    const email = form.elements.email;
+    if (email.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) bad(email, 'Zadaj platný e-mail.');
+
+    if (form.dataset.view === 'register') {
+      const pw = form.elements.password, pw2 = form.elements.password2;
+      if (pw.value && pw.value.length < 8) bad(pw, 'Heslo musí mať aspoň 8 znakov.');
+      if (pw2.value && pw.value !== pw2.value) bad(pw2, 'Heslá sa nezhodujú.');
+    }
+    return [...new Set(err)];
+  }
+
+  // Formulár neodosielame cez "submit" – v náhľade (sandbox iframe) by ho prehliadač zablokoval.
+  // Spracujeme klik na tlačidlo a Enter v políčku.
+  auth.querySelectorAll('form').forEach(form => {
+    form.addEventListener('submit', e => { e.preventDefault(); handleAuth(form); });
+    form.querySelector('[data-submit]').addEventListener('click', () => handleAuth(form));
+    form.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && e.target.tagName === 'INPUT' && e.target.type !== 'checkbox') { e.preventDefault(); handleAuth(form); }
+    });
+  });
+
+  function handleAuth(form) {
+    const errors = validate(form);
+    form.querySelector('.error').textContent = errors[0] || '';
+    if (errors.length) return;
+    const f = form.elements;
+    if (form.dataset.view === 'login') {
+      // demo: ak už účet v tomto prehliadači existuje, načíta sa; inak sa vytvorí ukážkový
+      const saved = load();
+      const email = f.email.value.trim().toLowerCase();
+      state = (saved && saved.user.email === email) ? saved : demoState(email);
+      state.loggedIn = true;
+    } else {
+      state = newUser({ first: f.firstName.value.trim(), last: f.lastName.value.trim(),
+                        email: f.email.value.trim().toLowerCase(), phone: f.phone.value.trim() });
+    }
+    save();
+    enterApp();
+    toast(form.dataset.view === 'login' ? `Vitaj späť, ${state.user.first}!` : 'Účet vytvorený ✓');
+  }
+  // počkáme na font, aby sa črepy nepreskladali po jeho načítaní
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(play);
+
+  /* =====================================================================
+     APP PO PRIHLÁSENÍ (demo – dáta sa ukladajú len v tomto prehliadači)
+     ===================================================================== */
+  const DAY = 864e5;
+  const MAX_SESSION = 3 * 3600e3;               // max. 3 hodiny denne
+  const STORE_KEY = 'vipgym_demo_v1';
+
+  // otváracie hodiny (0 = nedeľa)
+  const HOURS = { 0: [7, 22], 1: [5, 22], 2: [5, 22], 3: [5, 22], 4: [5, 22], 5: [5, 22], 6: [7, 22] };
+  const DAY_NAMES = ['Nedeľa', 'Pondelok', 'Utorok', 'Streda', 'Štvrtok', 'Piatok', 'Sobota'];
+
+  // cenník podľa vipgyms.sk
+  const PLANS = [
+    { id: 'year',    name: 'Ročná permanentka',   price: 600, unit: '€ / rok',    desc: 'Neobmedzený tréning každý deň · 2 mesiace zdarma', months: 12, tip: true },
+    { id: 'month',   name: 'Mesačná permanentka', price: 65,  unit: '€ / mesiac', desc: 'Tréning celý mesiac · pri 3× týždenne ušetríš 29 €', months: 1 },
+    { id: 'offpeak', name: 'Mesačná OFF-PEAK',    price: 55,  unit: '€ / mesiac', desc: 'Celý mesiac v čase 10:00 – 15:00', months: 1, window: [10, 15] },
+    { id: 'student', name: 'Mesačná ŠTUDENT',     price: 55,  unit: '€ / mesiac', desc: 'Celý mesiac v čase 10:00 – 15:00', months: 1, window: [10, 15] },
+    { id: 'ten',     name: '10 vstupov',          price: 65,  unit: '€',          desc: 'Platí 12 mesiacov od zakúpenia', months: 12, entries: 10 },
+    { id: 'single',  name: 'Jednorázový vstup',   price: 9,   unit: '€',          desc: 'Kúp v appke · QR kód platí 10 minút', days: 1, entries: 1 },
+    { id: 'single_student', name: 'Jednorázový ŠTUDENT', price: 7, unit: '€',     desc: 'Pre študentov · QR kód platí 10 minút', days: 1, entries: 1 },
+  ];
+  const planById = id => PLANS.find(p => p.id === id);
+
+  /* ---------- ukladanie ---------- */
+  let state = null;
+  function load() { try { return JSON.parse(localStorage.getItem(STORE_KEY)); } catch { return null; } }
+  function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch {} }
+  state = load();
+
+  /* ---------- pomocné ---------- */
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const fmtDate = t => new Date(t).toLocaleDateString('sk-SK', { day: 'numeric', month: 'numeric', year: 'numeric' });
+  const fmtTime = t => new Date(t).toLocaleTimeString('sk-SK', { hour: '2-digit', minute: '2-digit' });
+  const fmtDur  = ms => { const m = Math.round(ms / 60000); return m >= 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m} min`; };
+  const pad = n => String(n).padStart(2, '0');
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const addMonths = (t, m) => { const d = new Date(t); d.setMonth(d.getMonth() + m); return d.getTime(); };
+  const startOfDay = t => { const d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime(); };
+
+  function computeEnd(plan, start) {
+    if (plan.days) return startOfDay(start) + plan.days * DAY - 1;
+    return addMonths(start, plan.months);
+  }
+  function isActive(m) {
+    return !!m && Date.now() >= m.start && Date.now() < m.end && (m.entriesLeft == null || m.entriesLeft > 0);
+  }
+  function memberId() { return state.user.id; }
+
+  /* ---------- demo používateľ pri prihlásení ---------- */
+  function newUser({ first, last, email, phone }) {
+    return {
+      user: { first, last, email, phone, id: 'VIP' + Math.floor(100000 + Math.random() * 900000), since: Date.now() },
+      membership: null, visits: [], session: null, loggedIn: true,
+    };
+  }
+  function demoState(email) {
+    const raw = email.split('@')[0].replace(/[._\-0-9]+/g, ' ').trim() || 'Člen';
+    const first = raw.charAt(0).toUpperCase() + raw.slice(1).split(' ')[0];
+    const s = newUser({ first, last: '', email, phone: '' });
+    s.user.since = Date.now() - 120 * DAY;
+    const start = startOfDay(Date.now() - 12 * DAY) + 8 * 3600e3;
+    s.membership = { plan: 'month', start, end: computeEnd(planById('month'), start) };
+    // pár ukážkových tréningov za posledný mesiac
+    for (let d = 28; d >= 1; d--) {
+      if (Math.random() < .38) {
+        const tin = startOfDay(Date.now() - d * DAY) + (16 + Math.random() * 3) * 3600e3;
+        const splits = [['chest', 'shoulders', 'triceps'], ['back', 'biceps'], ['legs', 'glutes', 'calves'], ['abs', 'chest'], ['back', 'abs']];
+        s.visits.push({ in: tin, out: tin + (60 + Math.random() * 60) * 60000, parts: splits[s.visits.length % splits.length] });
+      }
+    }
+    return s;
+  }
+
+  /* ---------- obsadenosť (simulácia podľa hodiny) ---------- */
+  // typická obsadenosť podľa dňa a hodiny (0 = nedeľa); h môže byť desatinné
+  const DAY_FACTOR = { 1: 1.08, 2: 1, 3: 1.04, 4: 1, 5: .84 };
+  function occCurve(day, h) {
+    const [o, c] = HOURS[day];
+    if (h < o || h >= c) return null;
+    const g = (mu, s2, a) => Math.exp(-((h - mu) ** 2) / s2) * a;
+    let v;
+    if (day === 0 || day === 6) v = 8 + g(11, 6, 44) + g(17, 6, 24);                       // víkend: špička doobeda
+    else v = (10 + g(6.5, 1.2, 22) + g(12.5, 2, 12) + g(18.8, 5, 66)) * DAY_FACTOR[day];    // ráno, obed, večer
+    return Math.max(4, Math.min(96, Math.round(v)));
+  }
+  function occupancy(now = new Date()) {
+    return occCurve(now.getDay(), now.getHours() + now.getMinutes() / 60);
+  }
+  // "namerané" hodnoty za minulý týždeň (demo: krivka + stabilný šum podľa dátumu)
+  function lastWeek() {
+    const d = new Date(); d.setHours(0, 0, 0, 0);
+    const mon = new Date(d); mon.setDate(d.getDate() - ((d.getDay() + 6) % 7) - 7);   // pondelok minulého týždňa
+    return [...Array(7)].map((_, i) => {
+      const date = new Date(mon); date.setDate(mon.getDate() + i);
+      const day = date.getDay(), [o, c] = HOURS[day];
+      const hours = [];
+      for (let h = o; h < c; h++) {
+        const seed = Math.sin(date.getDate() * 97.13 + h * 12.9898 + date.getMonth() * 7.7) * 43758.5453;
+        const noise = (seed - Math.floor(seed) - .5) * .28;
+        hours.push({ h, v: Math.max(3, Math.min(98, Math.round(occCurve(day, h + .5) * (1 + noise)))) });
+      }
+      return { date, day, hours };
+    });
+  }
+  let occSel = null;      // { di: index dňa, h: hodina }
+  const occLabel = p => p < 30 ? ['Voľno', 'green'] : p < 60 ? ['Mierne plné', ''] : ['Veľa ľudí', 'red'];
+
+  /* ---------- prepnutie z prihlásenia do appky ---------- */
+  const app = $('#app');
+  function enterApp() {
+    document.body.classList.add('in-app');
+    app.setAttribute('aria-hidden', 'false');
+    auth.setAttribute('aria-hidden', 'true');
+    renderAll();
+    showTab('home');
+  }
+  function logout() {
+    state.loggedIn = false; save();
+    document.body.classList.remove('in-app');
+    app.setAttribute('aria-hidden', 'true');
+    auth.querySelectorAll('form').forEach(f => f.reset());
+    auth.classList.add('show');
+    go('choice');
+  }
+
+  /* ---------- záložky ---------- */
+  function showTab(name) {
+    app.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === name));
+    app.querySelectorAll('.tabbar button').forEach(b => b.classList.toggle('active', b.dataset.tabGo === name));
+    $('#appMain').scrollTop = 0;
+    refreshQR(true);
+  }
+  app.addEventListener('click', e => {
+    const t = e.target.closest('[data-tab-go]');
+    if (t) { e.preventDefault(); showTab(t.dataset.tabGo); return; }
+    const a = e.target.closest('[data-action]');
+    if (a) { e.preventDefault(); actions[a.dataset.action]?.(a.dataset.arg, a); }
+  });
+
+  /* ---------- vykreslenie ---------- */
+  function renderAll() {
+    $('#avatar').textContent = (state.user.first[0] || '?').toUpperCase();
+    renderHome(); renderShop(); renderPass(); renderHistory(); renderProfile();
+  }
+
+  /* ---------- sklenená karta (glass) – ťuknutím sa otočí na QR ---------- */
+  const TICKET_MS = 10 * 60e3;                       // QR vstupenky platí 10 minút
+  const ticketValid = () => !!state.ticket && Date.now() < state.ticket.expires;
+  const mmss = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return `${pad(Math.floor(s / 60))}:${pad(s % 60)}`; };
+  const TAP_HINT = `<span class="tap-hint"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/></svg>Ťukni pre QR</span>`;
+  const BACK_HINT = `<span class="tap-hint"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/></svg>Otočiť</span>`;
+
+  function glassWrap(variant, flipped, front, back) {
+    return `<div class="gcard-wrap ${variant}">
+      <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+      <div class="gcard ${flipped ? 'flipped' : ''}" data-action="flip" role="button" aria-label="Otočiť kartu">
+        <div class="face front">${front}</div>
+        <div class="face back">${back}</div>
+      </div>
+    </div>`;
+  }
+
+  function membershipCardHTML(flipped = false) {
+    const m = state.membership, plan = m && planById(m.plan), active = isActive(m);
+    const name = esc((state.user.first + ' ' + state.user.last).trim());
+    const logo = `<div class="mini-logo"><span class="vip">VIP</span><span class="gym">GYM</span></div>`;
+    const meta = `<div class="mc-meta"><div><small>Člen</small>${name}</div><div style="text-align:right"><small>ID</small>${memberId()}</div></div>`;
+
+    if (!active) {
+      const front = `<div class="card-row">${logo}<span class="pill red">Neaktívna</span></div>
+        <div><div class="mc-type">Bez permanentky</div><div class="mc-sub">${m ? 'Platnosť skončila ' + fmtDate(m.end) : 'Vyber si permanentku v cenníku'}</div></div>
+        <div class="card-row">${meta}</div>`;
+      const back = `<div class="back-empty">
+          <div class="mc-type" style="font-size:20px">Žiadny platný vstup</div>
+          <div class="mc-sub">Kúp si permanentku alebo jednorázový vstup priamo v appke.</div>
+          <button class="btn btn-primary small-btn" data-action="buy" data-arg="single">Kúpiť vstup · 9 €</button>
+        </div>`;
+      return glassWrap('inactive', flipped, front, back);
+    }
+
+    const sub = m.entriesLeft != null
+      ? `Zostáva ${m.entriesLeft} ${m.entriesLeft === 1 ? 'vstup' : m.entriesLeft < 5 ? 'vstupy' : 'vstupov'}`
+      : `Platí do ${fmtDate(m.end)}`;
+    const front = `<div class="card-row">${logo}<span class="pill glass-pill"><span class="dot"></span>Aktívna</span></div>
+      <div><div class="mc-type">${plan.name}</div><div class="mc-sub">${sub}</div></div>
+      <div class="card-row" style="align-items:flex-end">${meta}</div>
+      ${TAP_HINT}`;
+    const back = `<div class="qr-tile"><div class="qr" data-qr="membership"></div></div>
+      <div class="back-info">
+        <div class="mc-type">Permanentka</div>
+        <div class="mc-sub">Prilož k čítačke pri vstupe</div>
+        <div class="qr-count"><span class="dot"></span><span data-qrcount>Obnoví sa o 30 s</span></div>
+        <div class="mc-meta" style="margin-top:auto"><div><small>ID</small>${memberId()}</div></div>
+      </div>
+      ${BACK_HINT}`;
+    return glassWrap('', flipped, front, back);
+  }
+
+  function ticketCardHTML(flipped = true) {
+    const t = state.ticket, plan = planById(t.plan);
+    const front = `<div class="card-row"><div class="mini-logo"><span class="vip">VIP</span><span class="gym">GYM</span></div><span class="pill green pulse"><span class="dot"></span>Vstupenka</span></div>
+      <div><div class="mc-type">${plan.name}</div><div class="mc-sub">Kúpené o ${fmtTime(t.bought)}</div></div>
+      <div class="card-row" style="align-items:flex-end"><div class="mc-meta"><div><small>QR platí ešte</small><span class="ticket-big" data-ticket-left>${mmss(t.expires - Date.now())}</span></div></div></div>
+      ${TAP_HINT}`;
+    const back = `<div class="qr-tile"><div class="qr" data-qr="ticket"></div></div>
+      <div class="back-info">
+        <div class="mc-type">Vstupenka</div>
+        <div class="mc-sub">${plan.name.replace('Jednorázový ', 'Jednorázový vstup ').replace('vstup vstup', 'vstup')} · max. 3 h</div>
+        <div class="mc-meta" style="margin-top:auto"><div><small>Platí ešte</small><span class="ticket-big" data-ticket-left>${mmss(t.expires - Date.now())}</span></div></div>
+        <div class="ticket-bar"><i data-ticket-bar style="width:${(t.expires - Date.now()) / TICKET_MS * 100}%"></i></div>
+      </div>
+      ${BACK_HINT}`;
+    return glassWrap('ticket', flipped, front, back);
+  }
+
+  // otočenie: karta sa "zúži" na nulu, vymení stranu a roztiahne späť
+  // (2D animácia, lebo backdrop-filter v Safari nefunguje spolu s 3D otáčaním)
+  function flipCard(card) {
+    if (card._flipping) return;
+    card._flipping = true;
+    card.animate([{ transform: 'scaleX(1)' }, { transform: 'scaleX(0)' }], { duration: 160, easing: 'ease-in' }).onfinish = () => {
+      card.classList.toggle('flipped');
+      refreshQR(true);
+      card.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 220, easing: 'cubic-bezier(.2,.9,.3,1.2)' })
+        .onfinish = () => { card._flipping = false; };
+    };
+  }
+
+  function renderHome() {
+    const h = new Date().getHours();
+    const greet = h < 10 ? 'Dobré ráno' : h < 18 ? 'Ahoj' : 'Dobrý večer';
+    const m = state.membership, active = isActive(m);
+    const now = Date.now();
+
+    // zostávajúce dni
+    let progress = '';
+    if (active) {
+      if (m.entriesLeft != null) {
+        const total = planById(m.plan).entries;
+        progress = `<div class="card"><div class="card-row"><span class="muted">Vstupy</span><b>${m.entriesLeft} / ${total}</b></div><div class="bar"><i style="width:${m.entriesLeft / total * 100}%"></i></div></div>`;
+      } else {
+        const left = Math.max(0, Math.ceil((m.end - now) / DAY));
+        const pct = Math.max(0, Math.min(100, (m.end - now) / (m.end - m.start) * 100));
+        progress = `<div class="card"><div class="card-row"><span class="muted">Do konca permanentky</span><b class="copper">${left} ${left === 1 ? 'deň' : left < 5 ? 'dni' : 'dní'}</b></div><div class="bar"><i style="width:${pct}%"></i></div>
+          ${left <= 5 ? `<button class="btn btn-outline" style="margin-top:14px;padding:12px" data-tab-go="shop">Predĺžiť</button>` : ''}</div>`;
+      }
+    }
+
+    // prebiehajúci tréning
+    const session = state.session ? `<div class="card" style="border-color:rgba(92,184,92,.35)">
+        <div class="card-row"><span class="pill green pulse"><span class="dot"></span>Práve trénuješ</span><span class="muted">od ${fmtTime(state.session.in)}</span></div>
+        <div class="big" style="margin-top:12px" id="sessionLeft">–</div><div class="muted">zostáva z limitu 3 hodín</div>
+        <button class="btn btn-outline" style="margin-top:14px;padding:12px" data-action="checkout">Ukončiť tréning</button></div>` : '';
+
+    // obsadenosť
+    const occ = occupancy();
+    const today = HOURS[new Date().getDay()];
+    const occHTML = occ == null
+      ? `<div class="card occ-card" data-action="occWeek"><div class="card-row"><span class="muted">Obsadenosť gymu</span><span class="pill red">Zatvorené</span></div><div class="muted" style="margin-top:8px">Dnes otvorené ${pad(today[0])}:00 – ${today[1]}:00</div><div class="occ-more">Minulý týždeň ›</div></div>`
+      : (() => { const [lab, cls] = occLabel(occ); return `<div class="card occ-card" data-action="occWeek">
+          <div class="card-row"><span class="muted">Obsadenosť práve teraz</span><span class="pill ${cls}"><span class="dot"></span>${lab}</span></div>
+          <div class="card-row" style="margin-top:10px"><span class="big">${occ}%</span><span class="muted">Otvorené do ${today[1]}:00</span></div>
+          <div class="bar"><i style="width:${occ}%"></i></div>
+          <div class="occ-more">Ako to bolo minulý týždeň ›</div></div>`; })();
+
+    // štatistiky za tento mesiac
+    const mv = state.visits.filter(v => v.in >= Date.now() - 30 * DAY);
+    const totalMs = mv.reduce((s, v) => s + (v.out - v.in), 0);
+
+    $('[data-tab="home"]').innerHTML = `
+      <div><div class="h-greet">${greet},</div><div class="h-name">${esc(state.user.first)}</div></div>
+      ${session}
+      ${ticketValid() ? ticketCardHTML(false) : ''}
+      ${membershipCardHTML(false)}
+      ${active ? progress : `<button class="btn btn-primary" data-tab-go="shop">Vybrať permanentku</button>`}
+      ${occHTML}
+      <div class="h-section">Posledných 30 dní</div>
+      <div class="stats">
+        <div class="card stat"><b>${mv.length}</b><span>Tréningov</span></div>
+        <div class="card stat"><b>${Math.round(totalMs / 3600e3)}</b><span>Hodín</span></div>
+        <div class="card stat"><b>${mv.length ? Math.round(totalMs / mv.length / 60000) : 0}</b><span>Min / tréning</span></div>
+      </div>`;
+    updateTimers();
+  }
+
+  function renderShop() {
+    const m = state.membership;
+    $('[data-tab="shop"]').innerHTML = `
+      <div class="h-name">Cenník</div>
+      <div class="muted" style="margin-top:-8px">Každý si nájde to svoje. Max. 3 hodiny denne.</div>
+      <div class="chips"><span class="pill green">MultiSport karta</span><span class="pill green">Balance karta</span></div>
+      ${isActive(m) ? `<div class="card muted">Máš aktívnu <b class="copper">${planById(m.plan).name}</b> do ${fmtDate(m.end)}. Nová permanentka začne platiť po jej skončení.</div>` : ''}
+      ${PLANS.map(p => `
+        <div class="card plan ${p.tip ? 'tip' : ''}" data-action="buy" data-arg="${p.id}">
+          ${p.tip ? '<span class="pill" style="margin-bottom:10px">Náš tip · Najvýhodnejšia</span>' : ''}
+          <div class="card-row">
+            <div><div class="plan-name">${p.name}</div><div class="muted" style="margin-top:4px">${p.desc}</div></div>
+            <div class="plan-price"><b>${p.price}</b><span>${p.unit}</span></div>
+          </div>
+        </div>`).join('')}`;
+  }
+
+  function renderPass() {
+    const t = ticketValid(), active = isActive(state.membership);
+    $('[data-tab="pass"]').innerHTML = `
+      <div class="h-name">Vstup</div>
+      ${t ? `<div class="h-section">Vstupenka</div>${ticketCardHTML(true)}` : ''}
+      ${t ? '<div class="h-section">Permanentka</div>' : ''}
+      ${membershipCardHTML(!t && active)}
+      <button class="btn ${state.session ? 'btn-outline' : 'btn-primary'}" data-action="${state.session ? 'checkout' : 'checkin'}">
+        ${state.session ? 'Simulovať odchod' : 'Simulovať pípnutie pri vstupe'}
+      </button>
+      ${!t ? `<button class="btn btn-outline" data-action="buy" data-arg="single">Kúpiť jednorázový vstup · 9 €</button>` : ''}
+      <div class="muted" style="text-align:center">Ťukni na kartu pre otočenie. Demo: tlačidlo nahrádza čítačku pri turnikete.</div>`;
+    refreshQR(true);
+  }
+
+  /* =====================================================================
+     SVALOVÉ PARTIE – vlastná SVG postava (spredu / zozadu)
+     ===================================================================== */
+  const PARTS = [
+    { id: 'chest',     name: 'Hrudník', muscles: ['pecs'],                       ex: ['bench', 'chestMachine', 'fly', 'inclineDB'] },
+    { id: 'back',      name: 'Chrbát',  muscles: ['lats', 'traps', 'lowerback'], ex: ['pulldown', 'rowMachine', 'dbRow', 'hyper'] },
+    { id: 'shoulders', name: 'Ramená',  muscles: ['delts', 'reardelts'],         ex: ['ohp', 'lateral', 'revfly', 'facepull'] },
+    { id: 'biceps',    name: 'Biceps',  muscles: ['biceps', 'forearms'],         ex: ['curl', 'scott', 'hammer'] },
+    { id: 'triceps',   name: 'Triceps', muscles: ['triceps'],                    ex: ['pushdown', 'french', 'dips'] },
+    { id: 'abs',       name: 'Brucho',  muscles: ['abs', 'obliques'],            ex: ['crunch', 'declineSitup', 'legraise', 'plank', 'twist'] },
+    { id: 'legs',      name: 'Stehná',  muscles: ['quads', 'hamstrings'],        ex: ['legpress', 'legext', 'legcurl', 'squat'] },
+    { id: 'glutes',    name: 'Zadok',   muscles: ['glutes'],                     ex: ['hipthrust', 'kickback', 'bulgarian', 'rdl'] },
+    { id: 'calves',    name: 'Lýtka',   muscles: ['calves', 'shins'],            ex: ['calfStand', 'calfSeat'] },
+  ];
+  const partById = id => PARTS.find(p => p.id === id);
+  const partOfMuscle = m => PARTS.find(p => p.muscles.includes(m));
+
+  // farby pre postavu vo videách cvikov
+  const AC = {
+    salmon: '#eba89a', pink: '#e9a1a4', rose: '#df8e9c', mauve: '#d197b9', purple: '#b89bd2',
+    lav: '#9fa8d8', blue: '#a5b7df', green: '#a9d69d', mint: '#a5dbc7', sage: '#cde4b0',
+    cream: '#ebe0c6', grey: '#a8b7cf', skin: '#e9d5bf',
+  };
+  function mixHex(a, b, t) {
+    const pa = parseInt(a.slice(1), 16), pb = parseInt(b.slice(1), 16);
+    const ch = sh => Math.round(((pa >> sh) & 255) * (1 - t) + ((pb >> sh) & 255) * t);
+    return `rgb(${ch(16)},${ch(8)},${ch(0)})`;
+  }
+
+  // ľavá polovica postavy (pravá sa vytvorí zrkadlením), viewBox 0 0 100 210
+  const BODY = {
+    front: {
+      base: `<ellipse cx="50" cy="15" rx="8" ry="10"/><path d="M45.5 24 L54.5 24 L55.5 32 L44.5 32 Z"/>
+             <path d="M37 95 L63 95 L61 104 L39 104 Z"/><ellipse cx="42" cy="154" rx="4.5" ry="3.5"/><ellipse cx="58" cy="154" rx="4.5" ry="3.5"/>
+             <ellipse cx="21" cy="107" rx="3.5" ry="4.5"/><ellipse cx="79" cy="107" rx="3.5" ry="4.5"/>
+             <ellipse cx="41.5" cy="199" rx="4.5" ry="3"/><ellipse cx="58.5" cy="199" rx="4.5" ry="3"/>`,
+      muscles: [
+        ['delts',    'M34 35 Q25 36 22.5 46 Q24 51 29 50.5 Q31 43 36.5 39.5 Z'],
+        ['pecs',     'M37.5 38.5 Q44 36.5 49.4 38.5 L49.4 55 Q43 58 37.5 54 Q34.5 47 37.5 38.5 Z'],
+        ['biceps',   'M22.5 52.5 Q20.5 62 22.5 72 Q26 74 29 71 Q30 61 29.3 52.5 Q25.5 51 22.5 52.5 Z'],
+        ['forearms', 'M21.5 75.5 Q18.5 88 19.3 101.5 Q22 103.5 24.5 101.5 Q27.5 89 28.3 75.5 Q24.5 73.5 21.5 75.5 Z'],
+        ['obliques', 'M36.3 58 Q34.3 72 37.3 90 L41 92 L41 60.5 Z'],
+        ['abs',      'M42.6 59.8 Q45.8 58.6 49.1 59.6 Q49.5 64.4 49.1 69 Q45.8 70 42.9 69 Q42.2 64.4 42.6 59.8 Z'],
+        ['abs',      'M42.9 71 Q45.8 70.2 49.1 71 Q49.5 75.4 49.1 79.8 Q45.8 80.8 43.1 79.8 Q42.5 75.4 42.9 71 Z'],
+        ['abs',      'M43.1 81.8 Q45.8 81 49.1 81.8 Q49.5 86.6 49.1 91 Q46.2 92.4 43.6 90.6 Q42.8 86.4 43.1 81.8 Z'],
+        ['quads',    'M37.5 106 Q33.5 126 37.5 149 Q42 151.5 47 149 Q50 128 49 107.5 Q43 102.5 37.5 106 Z'],
+        ['shins',    'M38.3 159 Q36.3 176 39.3 194 L44 194 Q46.8 176 45.8 159 Q42 156 38.3 159 Z'],
+      ],
+      lines: ``,
+    },
+    back: {
+      base: `<ellipse cx="50" cy="15" rx="8" ry="10"/><path d="M45.5 24 L54.5 24 L55.5 30 L44.5 30 Z"/>
+             <ellipse cx="42" cy="155" rx="4.5" ry="3"/><ellipse cx="58" cy="155" rx="4.5" ry="3"/>
+             <ellipse cx="21" cy="107" rx="3.5" ry="4.5"/><ellipse cx="79" cy="107" rx="3.5" ry="4.5"/>
+             <ellipse cx="41.5" cy="199" rx="4.5" ry="3"/><ellipse cx="58.5" cy="199" rx="4.5" ry="3"/>`,
+      muscles: [
+        ['traps',     'M49.4 26 L43 32.5 Q39 36.5 36.5 39.5 L44 45.5 L49.4 50 Z'],
+        ['reardelts', 'M34 35 Q25 36 22.5 46 Q24 51 29 50.5 Q31 43 35.5 40.5 Z'],
+        ['lats',      'M37 43.5 Q33.5 58 37.8 76 Q43.5 81.5 49.4 83.5 L49.4 52.5 L43.8 47.5 Z'],
+        ['lowerback', 'M40.8 80.5 Q45 86 49.4 88 L49.4 97 L41.8 96 Z'],
+        ['triceps',   'M22.5 52.5 Q20.5 62 22.5 72 Q26 74 29 71 Q30 61 29.3 52.5 Q25.5 51 22.5 52.5 Z'],
+        ['forearms',  'M21.5 75.5 Q18.5 88 19.3 101.5 Q22 103.5 24.5 101.5 Q27.5 89 28.3 75.5 Q24.5 73.5 21.5 75.5 Z'],
+        ['glutes',    'M38 99.5 Q35.5 110 38.8 120 Q44.5 124 49.4 121 L49.4 100.5 Q44 97.5 38 99.5 Z'],
+        ['hamstrings','M37.3 124 Q34 138 38 151 Q43 153.5 47 150.5 Q50 138 49 124.5 Q43 121.5 37.3 124 Z'],
+        ['calves',    'M38.3 159 Q35.3 170 38.8 183 Q42 187 45.8 183 Q48 170 45.8 159 Q42 156 38.3 159 Z'],
+      ],
+      lines: ``,
+    },
+  };
+
+  function bodySVG(side) {
+    const b = BODY[side];
+    const half = b.muscles.map(([m, d]) => `<path class="m" data-m="${m}" data-action="pickMuscle" data-arg="${m}" d="${d}"/>`).join('');
+    return `<svg class="body" viewBox="12 2 76 204" aria-label="Postava ${side === 'front' ? 'spredu' : 'zozadu'}">
+      <g class="b-base">${b.base}</g>
+      <g>${half}</g>
+      <g transform="translate(100 0) scale(-1 1)">${half}</g>
+      <g class="b-lines">${b.lines}</g>
+    </svg>`;
+  }
+
+  // zafarbí svaly: map { muscleId: intenzita 0..1 }
+  function paintBody(root, map) {
+    root.querySelectorAll('.m').forEach(el => {
+      const i = map[el.dataset.m] || 0;
+      el.classList.toggle('on', i > 0);
+      el.style.setProperty('--i', (0.35 + 0.65 * i).toFixed(2));
+    });
+  }
+
+  let bodyMode = 'demo';     // 'demo' = ukážky cvikov, 'map' = čo si trénoval za 7 dní
+  let selectedPart = 'chest';
+
+  function weekPartCounts() {
+    const counts = {};
+    state.visits.filter(v => v.in >= Date.now() - 7 * DAY).forEach(v => (v.parts || []).forEach(p => counts[p] = (counts[p] || 0) + 1));
+    return counts;
+  }
+
+  function updateBody() {
+    const box = $('#bodyBox'); if (!box) return;
+    box.querySelectorAll('.seg button').forEach(b => b.classList.toggle('active', b.dataset.arg === bodyMode));
+    box.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', bodyMode === 'demo' && c.dataset.arg === selectedPart));
+    const map = {};
+    const info = $('#bodyInfo');
+
+    if (bodyMode === 'demo') {
+      const p = partById(selectedPart);
+      p.muscles.forEach(m => map[m] = 1);
+      info.innerHTML = `
+        <div class="card-row"><div class="plan-name">${p.name}</div><span class="pill">${p.ex.length} cviky</span></div>
+        <div class="list">${p.ex.map((id, i) => `
+          <div class="list-item ex-item" data-action="openEx" data-arg="${id}">
+            <div class="ex"><span class="ex-n">${i + 1}</span>${EX[id].name}</div>
+            <div class="ex" style="gap:8px"><span class="muted">${EX[id].sets}</span><span class="ex-play"><svg viewBox="0 0 10 10"><path d="M1 0l9 5-9 5z"/></svg></span></div>
+          </div>`).join('')}
+        </div>
+        <div class="muted" style="font-size:13px;margin-top:8px">Ťukni na cvik pre ukážku s detailom svalov.</div>`;
+    } else {
+      const counts = weekPartCounts();
+      const max = Math.max(1, ...Object.values(counts));
+      PARTS.forEach(p => { if (counts[p.id]) p.muscles.forEach(m => map[m] = counts[p.id] / max); });
+      const trained = PARTS.filter(p => counts[p.id]);
+      const missing = PARTS.filter(p => !counts[p.id]);
+      info.innerHTML = trained.length ? `
+        <div class="muted" style="margin-bottom:10px">Čím tmavšia farba, tým viackrát za posledných 7 dní.</div>
+        <div class="chips">${trained.map(p => `<span class="pill">${p.name} · ${counts[p.id]}×</span>`).join('')}</div>
+        ${missing.length ? `<div class="muted" style="margin-top:12px">Tento týždeň si vynechal: <b style="color:var(--text)">${missing.map(p => p.name).join(', ')}</b></div>` : ''}`
+        : `<div class="muted">Za posledných 7 dní nemáš zapísané žiadne partie. Po ukončení tréningu si ich vyberieš.</div>`;
+    }
+    box.querySelectorAll('svg.body').forEach(svg => paintBody(svg, map));
+  }
+
+  function bodyCardHTML() {
+    return `<div class="card" id="bodyBox">
+      <div class="card-row">
+        <div class="plan-name">Svalové partie</div>
+        <div class="seg"><button data-action="bodyMode" data-arg="demo">Cviky</button><button data-action="bodyMode" data-arg="map">Moja mapa</button></div>
+      </div>
+      <div class="bodies">
+        <div><div class="body-wrap">${bodySVG('front')}</div><span>Spredu</span></div>
+        <div><div class="body-wrap">${bodySVG('back')}</div><span>Zozadu</span></div>
+      </div>
+      <div class="chips scroll-x">${PARTS.map(p => `<button class="chip" data-action="selectPart" data-arg="${p.id}">${p.name}</button>`).join('')}</div>
+      <div id="bodyInfo" style="margin-top:14px"></div>
+    </div>`;
+  }
+
+  /* ---------- po tréningu: čo si trénoval? ---------- */
+  function askParts(visitIndex) {
+    $('#sheet').innerHTML = `
+      <div class="grabber"></div>
+      <div class="plan-name" style="font-size:26px">Čo si dnes trénoval?</div>
+      <div class="muted">Vyber partie – uvidíš ich potom v mape svalov.</div>
+      <div class="chips" id="pickParts">${PARTS.map(p => `<button class="chip" data-action="togglePart" data-arg="${p.id}">${p.name}</button>`).join('')}</div>
+      <button class="btn btn-primary" data-action="saveParts" data-arg="${visitIndex}">Uložiť</button>
+      <button class="btn btn-outline" data-action="closeSheet">Preskočiť</button>`;
+    $('#sheetBg').classList.add('show');
+  }
+
+  /* =====================================================================
+     ILUSTRAČNÉ "VIDEO" CVIKU
+     – animovaná postava (SVG) v rozmazanej miestnosti gymu
+     – po ~2 s kamera zazoomuje na pracujúce svaly
+     – percentá zaťaženia sa menia podľa fázy (hore / dole)
+     ===================================================================== */
+
+  // Sem môžeš neskôr dať URL skutočnej fotky miestnosti z VIP GYM (napr. 'img/gym.jpg').
+  // Keď je prázdne, použije sa nakreslená miestnosť.
+  const BG_PHOTO = '';
+
+  const L = { torso: 44, ua: 22, fa: 21, th: 27, sh: 26 };
+  const W = { torso: 14, ua: 8, fa: 7, th: 11, sh: 9 };
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const rad = d => d * Math.PI / 180;
+  const fromAng = (p, deg, len) => [p[0] + Math.cos(rad(deg)) * len, p[1] + Math.sin(rad(deg)) * len];
+  const angOf = (a, b) => Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI;
+
+  // dvojkĺbová inverzná kinematika (rameno→lakeť→ruka, bedro→koleno→členok)
+  function ik(a, target, l1, l2, bend) {
+    const dx = target[0] - a[0], dy = target[1] - a[1];
+    const d = Math.max(1, Math.min(Math.hypot(dx, dy), l1 + l2 - .01));
+    const base = Math.atan2(dy, dx);
+    const k = Math.acos(Math.max(-1, Math.min(1, (l1 * l1 + d * d - l2 * l2) / (2 * l1 * d))));
+    const ang = base + bend * k;
+    const mid = [a[0] + Math.cos(ang) * l1, a[1] + Math.sin(ang) * l1];
+    const end = [a[0] + Math.cos(base) * d, a[1] + Math.sin(base) * d];
+    return [mid, end];
+  }
+
+  /* ---------- vybavenie (jednoduché tvary) ---------- */
+  const EQ = 'class="eq"';
+  const rect = (x, y, w, h, r = 2) => `<rect ${EQ} x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"/>`;
+  const line = (a, b, w = 1.5) => `<line ${EQ} x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke-width="${w}"/>`;
+  const cable = (a, b) => `<line class="cable" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`;
+  const plate = (p, r = 11) => `<circle class="plate" cx="${p[0]}" cy="${p[1]}" r="${r}"/><circle class="plate-in" cx="${p[0]}" cy="${p[1]}" r="${r * .3}"/>`;
+  const db = p => `<rect class="plate" x="${p[0] - 7}" y="${p[1] - 4}" width="14" height="8" rx="3"/>`;
+  const handle = p => `<circle class="handle" cx="${p[0]}" cy="${p[1]}" r="3"/>`;
+  const seatUpright = (hipX = 88) => rect(hipX - 14, 141, 30, 6) + line([hipX - 6, 147], [hipX - 6, 168], 3) + line([hipX - 10, 140], [hipX - 13, 92], 4);
+  const benchFlat = (x1 = 62, x2 = 140, y = 133) => rect(x1, y, x2 - x1, 6) + line([x1 + 8, y + 6], [x1 + 8, 182], 3) + line([x2 - 8, y + 6], [x2 - 8, 182], 3);
+  const floor = () => `<line class="floor" x1="0" y1="182" x2="200" y2="182"/>`;
+
+  /* ---------- pohybové šablóny (p: 0 = začiatok, 1 = plná kontrakcia) ---------- */
+  const T = {
+    bench: { lab: ['Tlak hore', 'Spúšťanie dole'],
+      pose: p => ({ hip: [124, 130], torso: 180, arm: { hand: [88, lerp(116, 88, p)], bend: 1 }, legs: [{ foot: [144, 178], bend: -1 }] }),
+      eq: (f) => benchFlat(60, 142, 135) + line([70, 60], [70, 182], 2) + plate(f.hand) },
+    machinePress: { lab: ['Tlak vpred', 'Návrat späť'],
+      dy: 14, pose: p => ({ hip: [88, 138], torso: -95, arm: { hand: [lerp(100, 128, p), 99], bend: 1 }, legs: [{ th: 4, sh: 92 }] }),
+      eq: f => seatUpright() + handle(f.hand) + line([f.hand[0], f.hand[1]], [f.hand[0] + 6, 70], 2) + line([150, 40], [150, 168], 3) },
+    fly: { lab: ['Spájanie rúk', 'Otváranie'],
+      dy: 14, pose: p => ({ hip: [88, 138], torso: -95, arm: { hand: [lerp(78, 124, p), 93], bend: 1 }, legs: [{ th: 4, sh: 92 }] }),
+      eq: f => seatUpright() + handle(f.hand) + line([f.elbow[0], f.elbow[1] - 4], [f.elbow[0], f.elbow[1] + 4], 4) },
+    incline: { lab: ['Tlak hore', 'Spúšťanie dole'],
+      pose: p => ({ hip: [126, 138], torso: -148, arm: { hand: [lerp(98, 112, p), lerp(98, 70, p)], bend: 1 }, legs: [{ foot: [150, 180], bend: -1 }] }),
+      eq: f => line([132, 144], [80, 112], 6) + line([120, 148], [120, 182], 3) + line([92, 122], [92, 182], 3) + db(f.hand) },
+    pulldown: { lab: ['Ťah dole', 'Návrat hore'],
+      dy: 14, pose: p => ({ hip: [92, 138], torso: lerp(-96, -104, p), arm: { hand: [lerp(94, 102, p), lerp(54, 92, p)], bend: -1 }, legs: [{ th: 4, sh: 92 }] }),
+      eq: f => rect(78, 141, 30, 6) + line([92, 147], [92, 168], 3) + rect(110, 128, 14, 6, 3) + cable([100, -6], f.hand) + `<circle class="handle" cx="100" cy="-6" r="4"/>` + line([f.hand[0] - 14, f.hand[1]], [f.hand[0] + 14, f.hand[1]], 2.5) },
+    row: { lab: ['Príťah k telu', 'Uvoľnenie'],
+      pose: p => ({ hip: [80, 140], torso: lerp(-82, -94, p), arm: { hand: [lerp(126, 102, p), 104], bend: 1 }, legs: [{ foot: [128, 166], bend: -1 }] }),
+      eq: f => rect(64, 143, 32, 6) + line([80, 149], [80, 182], 3) + rect(110, 108, 8, 22, 3) + cable(f.hand, [182, 104]) + handle(f.hand) + line([132, 150], [132, 182], 3) + rect(126, 150, 8, 20, 2) },
+    dbRow: { lab: ['Príťah hore', 'Spúšťanie dole'],
+      pose: p => ({ hip: [78, 112], torso: -18, arm: { hand: [lerp(122, 110, p), lerp(146, 112, p)], bend: -1 }, legs: [{ foot: [86, 180], bend: -1 }] }),
+      eq: f => db(f.hand) },
+    hyper: { lab: ['Vzpriamenie', 'Predklon'],
+      pose: p => ({ hip: [100, 118], torso: lerp(72, -6, p), arm: { toTorso: .82, fwd: 7, bend: 1 }, legs: [{ th: 172, sh: 174 }] }),
+      eq: f => line([86, 126], [112, 120], 7) + line([96, 124], [70, 182], 3) + rect(42, 118, 8, 10, 3) + line([46, 128], [52, 182], 3) },
+    ohp: { lab: ['Tlak hore', 'Spúšťanie dole'],
+      dy: 14, pose: p => ({ hip: [90, 138], torso: -92, arm: { hand: [97, lerp(92, 52, p)], bend: 1 }, legs: [{ th: 4, sh: 92 }] }),
+      eq: f => seatUpright(90) + handle(f.hand) + line([f.hand[0], f.hand[1]], [f.hand[0] + 18, f.hand[1]], 2) + line([118, 20], [118, 168], 3) },
+    lateral: { lab: ['Upaženie hore', 'Spúšťanie dole'],
+      pose: p => ({ hip: [95, 104], torso: -90, arm: { ua: lerp(84, 4, p), fa: lerp(86, 0, p) }, legs: [{ foot: [99, 180], bend: -1 }] }),
+      eq: f => db(f.hand) },
+    revfly: { lab: ['Roztiahnutie', 'Návrat'],
+      dy: 14, pose: p => ({ hip: [86, 138], torso: -78, arm: { hand: [lerp(134, 100, p), lerp(96, 90, p)], bend: 1 }, legs: [{ th: 4, sh: 92 }] }),
+      eq: f => seatUpright(86) + rect(108, 96, 7, 26, 3) + handle(f.hand) },
+    facepull: { lab: ['Ťah k tvári', 'Uvoľnenie'],
+      pose: p => ({ hip: [92, 104], torso: -96, arm: { hand: [lerp(138, 104, p), lerp(68, 56, p)], bend: -1 }, legs: [{ foot: [100, 180], bend: -1 }] }),
+      eq: f => cable(f.hand, [186, 62]) + line([186, 30], [186, 182], 3) + handle(f.hand) },
+    curl: { lab: ['Zdvih hore', 'Spúšťanie dole'],
+      pose: p => ({ hip: [95, 104], torso: -90, arm: { ua: 93, fa: lerp(88, -58, p) }, legs: [{ foot: [99, 180], bend: -1 }] }),
+      eq: f => db(f.hand) },
+    scott: { lab: ['Zdvih hore', 'Spúšťanie dole'],
+      dy: 14, pose: p => ({ hip: [90, 138], torso: -84, arm: { ua: 52, fa: lerp(46, -76, p) }, legs: [{ th: 4, sh: 92 }] }),
+      eq: f => rect(76, 141, 28, 6) + line([90, 147], [90, 168], 3) + line([f.shoulder[0] + 5, f.shoulder[1] + 10], [f.elbow[0] + 4, f.elbow[1] + 6], 5) + line([124, 112], [124, 168], 3) + plate(f.hand, 6) },
+    pushdown: { lab: ['Tlak dole', 'Návrat hore'],
+      pose: p => ({ hip: [90, 104], torso: -84, arm: { ua: 97, fa: lerp(-48, 86, p) }, legs: [{ foot: [100, 180], bend: -1 }] }),
+      eq: f => cable([124, 10], f.hand) + `<circle class="handle" cx="124" cy="10" r="4"/>` + line([f.hand[0] - 5, f.hand[1]], [f.hand[0] + 7, f.hand[1]], 3) },
+    french: { lab: ['Vystretie hore', 'Spúšťanie za hlavu'],
+      pose: p => ({ hip: [124, 130], torso: 180, arm: { ua: -100, fa: lerp(-215, -96, p) }, legs: [{ foot: [144, 178], bend: -1 }] }),
+      eq: f => benchFlat(60, 142, 135) + plate(f.hand, 7) },
+    dips: { lab: ['Tlak dole', 'Návrat hore'],
+      dy: 14, pose: p => ({ hip: [92, 138], torso: -90, arm: { hand: [102, lerp(106, 136, p)], bend: 1 }, legs: [{ th: 4, sh: 92 }] }),
+      eq: f => seatUpright(92) + handle(f.hand) + line([f.hand[0], f.hand[1]], [f.hand[0] + 14, f.hand[1] - 2], 2) },
+    crunch: { lab: ['Skrčenie', 'Návrat'],
+      dy: 12, pose: p => ({ hip: [90, 140], torso: lerp(-96, -56, p), arm: { toTorso: .86, fwd: 8, bend: 1 }, legs: [{ th: 4, sh: 92 }] }),
+      eq: f => rect(74, 143, 30, 6) + line([88, 149], [88, 170], 3) + rect(f.shoulder[0] + 4, f.shoulder[1] - 2, 6, 12, 3) },
+    decline: { lab: ['Sed hore', 'Spúšťanie dole'],
+      pose: p => ({ hip: [118, 110], torso: lerp(161, 258, p), arm: { toTorso: .86, fwd: -9, bend: -1 }, legs: [{ th: -24, sh: 66 }] }),
+      eq: f => line([148, 110], [38, 147], 7) + line([136, 114], [138, 182], 3) + line([60, 140], [58, 182], 3)
+             + line([146, 112], [152, 132], 3) + `<circle class="handle" cx="${(f.ankle[0] + 4).toFixed(1)}" cy="${(f.ankle[1] - 3).toFixed(1)}" r="4"/>` + `<circle class="handle" cx="${(f.knee[0] + 1).toFixed(1)}" cy="${(f.knee[1] + 7).toFixed(1)}" r="3.5"/>` },
+    legraise: { lab: ['Zdvih nôh', 'Spúšťanie'],
+      pose: p => ({ hip: [96, 108], torso: -90, arm: { ua: -90, fa: -90 }, legs: [{ th: lerp(94, -2, p), sh: lerp(94, 8, p) }] }),
+      eq: () => line([70, 22], [130, 22], 3) + line([70, 22], [70, 182], 2) + line([130, 22], [130, 182], 2) },
+    plank: { lab: ['Drž', 'Drž'], hold: true,
+      pose: p => ({ flip: true, hip: [116, 148 + Math.sin(p * Math.PI * 2)], torso: 184, arm: { ua: 92, fa: 178 }, legs: [{ th: 4, sh: 3 }] }),
+      eq: () => '' },
+    twist: { lab: ['Rotácia', 'Rotácia späť'],
+      pose: p => ({ hip: [92, 168], torso: -58, arm: { hand: [lerp(112, 128, p), lerp(130, 124, p)], bend: 1 }, legs: [{ th: -32, sh: 22 }] }),
+      eq: f => plate(f.hand, 7) },
+    legpress: { lab: ['Tlak nohami', 'Návrat'],
+      pose: p => ({ hip: [80, 140], torso: -142, arm: { hand: [90, 138], bend: 1 }, legs: [{ foot: [lerp(104, 134, p), lerp(118, 92, p)], bend: -1 }] }),
+      eq: f => line([86, 146], [44, 112], 6) + line([70, 148], [70, 182], 3) + line([f.foot[0] - 8, f.foot[1] - 12], [f.foot[0] + 8, f.foot[1] + 12], 5) + line([96, 156], [170, 70], 2) },
+    legext: { lab: ['Vystretie', 'Spúšťanie'],
+      dy: 14, pose: p => ({ hip: [86, 138], torso: -96, arm: { hand: [100, 146], bend: 1 }, legs: [{ th: 2, sh: lerp(90, 6, p) }] }),
+      eq: f => seatUpright(86) + rect(f.ankle[0] - 3, f.ankle[1] - 4, 7, 9, 3) },
+    legcurl: { lab: ['Zakopnutie', 'Spúšťanie'],
+      pose: p => ({ flip: true, hip: [112, 126], torso: 180, arm: { hand: [52, 134], bend: -1 }, legs: [{ th: 0, sh: lerp(0, -96, p) }] }),
+      eq: f => benchFlat(46, 140, 132) + rect(f.ankle[0] - 4, f.ankle[1] - 3, 8, 7, 3) },
+    squat: { lab: ['Vstávanie hore', 'Drep dole'],
+      pose: p => ({ hip: [lerp(76, 104, p), lerp(150, 128, p)], torso: lerp(-50, -86, p), arm: { toShoulder: [-6, -2], bend: 1 }, legs: [{ foot: [108, 180], bend: -1 }] }),
+      eq: f => plate([f.shoulder[0] - 3, f.shoulder[1] - 2], 12) },
+    hipthrust: { lab: ['Zdvih bokov', 'Spúšťanie'],
+      pose: p => { const hip = [lerp(96, 104, p), lerp(152, 124, p)], sho = [62, 128]; return { hip, torso: angOf(hip, sho), arm: { hand: [hip[0] - 4, hip[1] - 6], bend: 1 }, legs: [{ foot: [128, 180], bend: -1 }] }; },
+      eq: f => rect(34, 128, 30, 8) + line([40, 136], [40, 182], 3) + plate([f.hip[0], f.hip[1] - 8], 11) },
+    kickback: { lab: ['Kop vzad', 'Návrat'],
+      pose: p => ({ hip: [96, 108], torso: -32, arm: { hand: [140, 94], bend: 1 }, legs: [{ foot: [102, 180], bend: -1 }, { th: lerp(100, 168, p), sh: lerp(130, 175, p) }] }),
+      eq: f => handle([140, 94]) + line([140, 94], [146, 182], 3) },
+    bulgarian: { lab: ['Vstávanie', 'Drep dole'],
+      pose: p => ({ hip: [lerp(84, 98, p), lerp(148, 128, p)], torso: -82, arm: { ua: 92, fa: 92 }, legs: [{ foot: [112, 180], bend: -1 }, { foot: [50, 142], bend: 1 }] }),
+      eq: f => rect(30, 143, 30, 7) + line([45, 150], [45, 182], 3) + db(f.hand) },
+    rdl: { lab: ['Vzpriamenie', 'Predklon'],
+      pose: p => ({ hip: [lerp(80, 95, p), lerp(110, 104, p)], torso: lerp(-16, -88, p), arm: { down: 40, bend: 1 }, legs: [{ foot: [100, 180], bend: -1 }] }),
+      eq: f => plate(f.hand) },
+    calfStand: { lab: ['Výpon hore', 'Spúšťanie'],
+      pose: p => ({ hip: [96, lerp(104, 96, p)], torso: -90, arm: { toShoulder: [4, -4], bend: 1 }, legs: [{ foot: [98, lerp(174, 166, p)], toe: [112, 178], bend: -1 }] }),
+      eq: f => rect(104, 178, 30, 6) + rect(f.shoulder[0] - 2, f.shoulder[1] - 6, 18, 5, 2) + line([132, 10], [132, 182], 3) },
+    calfSeat: { lab: ['Výpon hore', 'Spúšťanie'],
+      pose: p => ({ hip: [80, 140], torso: -94, arm: { hand: [104, 136], bend: 1 }, legs: [{ th: lerp(2, -10, p), sh: lerp(88, 80, p), toe: [118, 178] }] }),
+      eq: f => rect(64, 143, 30, 6) + line([78, 149], [78, 182], 3) + rect(f.knee[0] - 8, f.knee[1] - 8, 16, 5, 2) + rect(108, 178, 20, 5) },
+  };
+
+  /* ---------- cviky: šablóna + svaly s % zaťaženia [hore, dole] ----------
+     s = segment (torso, ua, fa, th, sh, sho = rameno, hip = bedro), a = poloha na segmente,
+     d = strana (+1 / -1 podľa normály segmentu)                                         */
+  const M = (n, s, a, d, up, dn, size) => ({ n, s, a, d, up, dn, size });
+  const EX = {
+    bench:       { name: 'Tlak na rovnej lavici', sets: '4 × 8–10', t: 'bench', top: true, m: [M('Veľký prsný – dolná časť', 'torso', .76, 1, 86, 52), M('Veľký prsný – horná časť', 'torso', .9, 1, 70, 44, .8), M('Predný delt', 'sho', 0, 1, 62, 36), M('Triceps', 'ua', .5, 1, 58, 30)] },
+    chestMachine:{ name: 'Tlaky na hrudník na stroji', sets: '3 × 10–12', t: 'machinePress', m: [M('Veľký prsný – dolná časť', 'torso', .76, 1, 82, 46), M('Veľký prsný – horná časť', 'torso', .9, 1, 66, 40, .8), M('Predný delt', 'sho', 0, 1, 56, 32), M('Triceps', 'ua', .5, 1, 50, 26)] },
+    fly:         { name: 'Butterfly (peck deck)', sets: '3 × 12–15', t: 'fly', m: [M('Veľký prsný – dolná časť', 'torso', .76, 1, 90, 55), M('Veľký prsný – horná časť', 'torso', .9, 1, 76, 46, .8), M('Predný delt', 'sho', 0, 1, 45, 26), M('Biceps (stabilizácia)', 'ua', .5, -1, 22, 16)] },
+    inclineDB:   { name: 'Tlak na šikmej lavici s jednoručkami', sets: '3 × 10', t: 'incline', m: [M('Veľký prsný – horná časť', 'torso', .9, 1, 86, 50, .8), M('Veľký prsný – dolná časť', 'torso', .74, 1, 64, 40), M('Predný delt', 'sho', 0, 1, 70, 42), M('Triceps', 'ua', .5, 1, 46, 26)] },
+    pulldown:    { name: 'Sťahovanie kladky k hrudi', sets: '4 × 10–12', t: 'pulldown', m: [M('Široký chrbtový (lat)', 'torso', .58, -1, 86, 55, 1.2), M('Veľký oblý sval', 'torso', .84, -1, 60, 36, .7), M('Biceps', 'ua', .5, -1, 56, 32), M('Zadný delt', 'sho', 0, -1, 42, 26), M('Trapéz – dolná časť', 'torso', .72, -1, 46, 30, .7)] },
+    rowMachine:  { name: 'Veslovanie na stroji', sets: '3 × 10–12', t: 'row', m: [M('Romboidy', 'torso', .8, -1, 80, 48, .8), M('Široký chrbtový (lat)', 'torso', .58, -1, 72, 45, 1.2), M('Trapéz – stredná časť', 'torso', .92, -1, 70, 44, .7), M('Zadný delt', 'sho', 0, -1, 56, 34), M('Biceps', 'ua', .5, -1, 46, 26)] },
+    dbRow:       { name: 'Príťahy jednoručky v predklone', sets: '3 × 10', t: 'dbRow', m: [M('Široký chrbtový (lat)', 'torso', .58, -1, 82, 50, 1.2), M('Romboidy', 'torso', .82, -1, 70, 44, .8), M('Zadný delt', 'sho', 0, -1, 52, 32), M('Biceps', 'ua', .5, -1, 46, 26)] },
+    hyper:       { name: 'Hyperextenzie', sets: '3 × 15', t: 'hyper', m: [M('Vzpriamovače chrbta', 'torso', .26, -1, 85, 56, 1.1), M('Veľký sedací sval', 'hip', 0, -1, 58, 36), M('Hamstringy', 'th', .5, 1, 52, 32)] },
+    ohp:         { name: 'Tlaky nad hlavu na stroji', sets: '4 × 8–10', t: 'ohp', m: [M('Predný delt', 'sho', 0, 1, 86, 54), M('Stredný delt', 'sho', 0, 0, 66, 40), M('Triceps', 'ua', .5, 1, 62, 36), M('Trapéz – horná časť', 'torso', .96, -1, 42, 30, .6)] },
+    lateral:     { name: 'Upažovanie s jednoručkami', sets: '3 × 12–15', t: 'lateral', m: [M('Stredný delt', 'sho', 0, 0, 90, 55), M('Predný delt', 'sho', 0, 1, 42, 26), M('Trapéz – horná časť', 'torso', .96, -1, 46, 30, .6)] },
+    revfly:      { name: 'Reverse butterfly (zadné delty)', sets: '3 × 15', t: 'revfly', m: [M('Zadný delt', 'sho', 0, -1, 86, 54), M('Romboidy', 'torso', .82, -1, 62, 40, .8), M('Trapéz – stredná časť', 'torso', .92, -1, 56, 36, .7)] },
+    facepull:    { name: 'Face pull na kladke', sets: '3 × 15', t: 'facepull', m: [M('Zadný delt', 'sho', 0, -1, 80, 50), M('Trapéz – stredná časť', 'torso', .92, -1, 66, 44, .7), M('Rotátorová manžeta', 'sho', 0, 0, 62, 40), M('Romboidy', 'torso', .8, -1, 56, 36, .8)] },
+    curl:        { name: 'Bicepsový zdvih s EZ činkou', sets: '3 × 10', t: 'curl', m: [M('Biceps – dlhá hlava', 'ua', .58, -1, 86, 54), M('Biceps – krátka hlava', 'ua', .4, -1, 80, 50, .8), M('Brachialis', 'ua', .78, 1, 62, 40, .7), M('Predlaktie', 'fa', .4, -1, 36, 24)] },
+    scott:       { name: 'Bicepsový stroj (Scott)', sets: '3 × 12', t: 'scott', m: [M('Biceps – krátka hlava', 'ua', .45, -1, 90, 55), M('Biceps – dlhá hlava', 'ua', .62, -1, 70, 44, .8), M('Brachialis', 'ua', .8, 1, 66, 40, .7)] },
+    hammer:      { name: 'Kladivové zdvihy', sets: '3 × 12', t: 'curl', m: [M('Brachioradialis', 'fa', .28, -1, 82, 50), M('Brachialis', 'ua', .78, 1, 76, 46, .7), M('Biceps', 'ua', .5, -1, 56, 34)] },
+    pushdown:    { name: 'Sťahovanie kladky na triceps', sets: '3 × 12–15', t: 'pushdown', m: [M('Triceps – laterálna hlava', 'ua', .5, 1, 86, 54), M('Triceps – mediálna hlava', 'ua', .78, 1, 72, 46, .7), M('Triceps – dlhá hlava', 'ua', .26, 1, 60, 40, .8)] },
+    french:      { name: 'Francúzsky tlak', sets: '3 × 10', t: 'french', m: [M('Triceps – dlhá hlava', 'ua', .3, 1, 90, 60, .9), M('Triceps – laterálna hlava', 'ua', .55, 1, 66, 42), M('Triceps – mediálna hlava', 'ua', .8, 1, 62, 40, .7)] },
+    dips:        { name: 'Dipy na stroji', sets: '3 × 10–12', t: 'dips', m: [M('Triceps', 'ua', .5, 1, 86, 54), M('Veľký prsný – dolná časť', 'torso', .72, 1, 56, 36), M('Predný delt', 'sho', 0, 1, 46, 30)] },
+    declineSitup:{ name: 'Sed-ľahy na negatívnej lavici', sets: '3 × 12–15', t: 'decline', m: [M('Priamy brušný – horná časť', 'torso', .56, 1, 88, 50), M('Priamy brušný – dolná časť', 'torso', .3, 1, 74, 42), M('Šikmé brušné svaly', 'torso', .42, 1, 56, 32, .6), M('Bedrový sval (iliopsoas)', 'hip', 0, 1, 62, 38)] },
+    crunch:      { name: 'Brušný stroj (crunch)', sets: '3 × 15', t: 'crunch', m: [M('Priamy brušný – horná časť', 'torso', .56, 1, 86, 46), M('Priamy brušný – dolná časť', 'torso', .3, 1, 62, 36), M('Šikmé brušné svaly', 'torso', .42, 1, 46, 26, .6)] },
+    legraise:    { name: 'Zdvihy nôh vo vise', sets: '3 × 12', t: 'legraise', m: [M('Priamy brušný – dolná časť', 'torso', .3, 1, 86, 50), M('Bedrový sval (iliopsoas)', 'hip', 0, 1, 76, 46), M('Priamy brušný – horná časť', 'torso', .56, 1, 56, 30), M('Šikmé brušné svaly', 'torso', .42, 1, 50, 30, .6)] },
+    plank:       { name: 'Plank', sets: '3 × 45 s', t: 'plank', m: [M('Priečny brušný sval', 'torso', .38, 1, 72, 72), M('Priamy brušný sval', 'torso', .5, 1, 62, 62), M('Šikmé brušné svaly', 'torso', .3, 1, 46, 46, .6), M('Veľký sedací sval', 'hip', 0, -1, 36, 36)] },
+    twist:       { name: 'Ruská rotácia', sets: '3 × 20', t: 'twist', m: [M('Šikmé brušné svaly', 'torso', .42, 1, 86, 50, .8), M('Priamy brušný sval', 'torso', .56, 1, 56, 36), M('Bedrový sval (iliopsoas)', 'hip', 0, 1, 42, 30)] },
+    legpress:    { name: 'Leg press', sets: '4 × 10–12', t: 'legpress', m: [M('Štvorhlavý – vonkajšia hlava', 'th', .5, -1, 86, 52), M('Štvorhlavý – vnútorná hlava', 'th', .8, -1, 80, 50, .7), M('Veľký sedací sval', 'hip', 0, -1, 62, 36), M('Hamstringy', 'th', .45, 1, 36, 24)] },
+    legext:      { name: 'Predkopávanie na stroji', sets: '3 × 12–15', t: 'legext', m: [M('Štvorhlavý – priama hlava', 'th', .45, -1, 86, 46), M('Štvorhlavý – vonkajšia hlava', 'th', .62, -1, 80, 46, .8), M('Štvorhlavý – vnútorná hlava', 'th', .85, -1, 76, 44, .6)] },
+    legcurl:     { name: 'Zakopávanie na stroji', sets: '3 × 12', t: 'legcurl', m: [M('Hamstringy – dvojhlavý', 'th', .5, 1, 86, 50), M('Hamstringy – semitendinosus', 'th', .72, 1, 76, 46, .7), M('Lýtkový sval', 'sh', .25, 1, 36, 22)] },
+    squat:       { name: 'Drep s činkou', sets: '4 × 8', t: 'squat', m: [M('Štvorhlavý stehenný sval', 'th', .55, -1, 86, 56), M('Veľký sedací sval', 'hip', 0, -1, 76, 46), M('Vzpriamovače chrbta', 'torso', .3, -1, 50, 42, 1), M('Hamstringy', 'th', .45, 1, 40, 30), M('Brucho (stabilizácia)', 'torso', .42, 1, 36, 32, .8)] },
+    hipthrust:   { name: 'Hip thrust', sets: '4 × 10', t: 'hipthrust', m: [M('Veľký sedací sval', 'hip', 0, -1, 90, 55), M('Hamstringy', 'th', .45, 1, 56, 34), M('Štvorhlavý stehenný sval', 'th', .55, -1, 36, 24), M('Vzpriamovače chrbta', 'torso', .3, -1, 30, 24)] },
+    kickback:    { name: 'Kickback na stroji', sets: '3 × 12–15', t: 'kickback', leg: 1, m: [M('Veľký sedací sval', 'hip', 0, -1, 86, 50), M('Hamstringy', 'th', .45, 1, 56, 32), M('Stredný sedací sval', 'hip', 0, 0, 42, 26)] },
+    bulgarian:   { name: 'Bulharský drep', sets: '3 × 10', t: 'bulgarian', m: [M('Štvorhlavý stehenný sval', 'th', .55, -1, 82, 50), M('Veľký sedací sval', 'hip', 0, -1, 80, 50), M('Stredný sedací sval', 'hip', 0, 0, 46, 30), M('Hamstringy', 'th', .45, 1, 40, 26)] },
+    rdl:         { name: 'Rumunský mŕtvy ťah', sets: '3 × 10', t: 'rdl', m: [M('Hamstringy', 'th', .5, 1, 86, 62), M('Veľký sedací sval', 'hip', 0, -1, 76, 46), M('Vzpriamovače chrbta', 'torso', .28, -1, 70, 56, 1.1), M('Široký chrbtový (držanie)', 'torso', .62, -1, 30, 30)] },
+    calfStand:   { name: 'Výpony v stoji na stroji', sets: '4 × 12–15', t: 'calfStand', m: [M('Lýtkový sval (gastrocnemius)', 'sh', .26, 1, 86, 50), M('Šikmý lýtkový sval (soleus)', 'sh', .55, 1, 66, 40, .8)] },
+    calfSeat:    { name: 'Výpony v sede', sets: '3 × 15', t: 'calfSeat', m: [M('Šikmý lýtkový sval (soleus)', 'sh', .55, 1, 86, 50, .8), M('Lýtkový sval (gastrocnemius)', 'sh', .26, 1, 40, 26)] },
+  };
+
+  /* ---------- výpočet kostry pre daný pohyb ---------- */
+  function rig(tplName, p) {
+    const pose = T[tplName].pose(p);
+    const f = { hip: pose.hip };
+    f.shoulder = fromAng(pose.hip, pose.torso, L.torso);
+    f.head = fromAng(pose.hip, pose.torso, L.torso + 11);
+    f.torsoAng = pose.torso;
+    f.flip = pose.flip ? -1 : 1;   // ležanie na bruchu: predná strana tela smeruje dole
+
+    const a = pose.arm;
+    if (a.ua != null) { f.elbow = fromAng(f.shoulder, a.ua, L.ua); f.hand = fromAng(f.elbow, a.fa, L.fa); }
+    else {
+      let target = a.hand;
+      if (a.toTorso != null) { const pt = fromAng(pose.hip, pose.torso, L.torso * a.toTorso); const n = fromAng([0, 0], pose.torso + 90, 1); target = [pt[0] - n[0] * a.fwd, pt[1] - n[1] * a.fwd]; }
+      if (a.toShoulder) target = [f.shoulder[0] + a.toShoulder[0], f.shoulder[1] + a.toShoulder[1]];
+      if (a.down) target = [f.shoulder[0] + 2, f.shoulder[1] + a.down];
+      [f.elbow, f.hand] = ik(f.shoulder, target, L.ua, L.fa, a.bend);
+    }
+
+    f.legs = pose.legs.map(lg => {
+      const o = {};
+      if (lg.th != null) { o.knee = fromAng(pose.hip, lg.th, L.th); o.ankle = fromAng(o.knee, lg.sh, L.sh); }
+      else [o.knee, o.ankle] = ik(pose.hip, lg.foot, L.th, L.sh, lg.bend);
+      o.toe = lg.toe || [o.ankle[0] + 9, o.ankle[1] + 1];
+      return o;
+    });
+    Object.assign(f, f.legs[0]);
+    f.foot = f.ankle;
+    return f;
+  }
+
+  const segPts = (f, s, legIdx = 0) => {
+    const lg = f.legs[legIdx] || f.legs[0];
+    return { torso: [f.hip, f.shoulder], ua: [f.shoulder, f.elbow], fa: [f.elbow, f.hand], th: [f.hip, lg.knee], sh: [lg.knee, lg.ankle] }[s];
+  };
+
+  // časť tela ako "sval": zaoblený tvar s bruškom uprostred, farba podľa anatomickej postavy
+  const RIGC = { torso: AC.salmon, head: AC.skin, ua: AC.purple, fa: AC.green, th: AC.pink, sh: AC.green, foot: AC.cream };
+  function limb(a, b, w1, w2, color, far = false) {
+    const dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy) || 1;
+    const ux = dx / len, uy = dy / len, nx = -uy, ny = ux;
+    const r1 = w1 / 2, r2 = w2 / 2, rb = Math.max(r1, r2) * 1.1;
+    const m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+    const P = (p, k, r) => `${(p[0] + nx * k * r).toFixed(2)} ${(p[1] + ny * k * r).toFixed(2)}`;
+    const d = `M${P(a, 1, r1)} Q${P(m, 1, rb)} ${P(b, 1, r2)} A${r2} ${r2} 0 0 0 ${P(b, -1, r2)}
+               Q${P(m, -1, rb)} ${P(a, -1, r1)} A${r1} ${r1} 0 0 0 ${P(a, 1, r1)} Z`;
+    return `<path class="seg${far ? ' far' : ''}" fill="${far ? mixHex(color, '#3a3335', .45) : color}" filter="url(#clayV)" d="${d}"/>`;
+  }
+
+  /* ---------- DETAILNÁ ANATOMICKÁ POSTAVA PRE VIDEÁ ----------
+     Svaly sú definované v lokálnych súradniciach segmentu:
+     x = 0 … 1 pozdĺž segmentu (od kĺbu ku kĺbu), y = násobok polovice šírky
+     trup: +y = predná strana; končatiny (smer dole): +y = zadná strana          */
+  // šírky segmentov [pri začiatku, pri konci] – štíhla atletická postava
+  const RW = { torso: [17, 17], ua: [7.6, 5.6], fa: [6.2, 4.2], th: [11, 7.2], sh: [8, 4.8] };
+  // obrys trupu (V-tvar: úzky pás, široký hrudník), +y = predná strana
+  const TORSO_SIL = 'M-.02 -.72 Q.16 -.86 .34 -.62 Q.6 -.92 .8 -1.0 Q.97 -.96 1.04 -.42 L1.04 .38 Q.98 .98 .8 1.04 Q.58 .9 .36 .62 Q.18 .78 -.02 .66 Q-.14 -.02 -.02 -.72 Z';
+  const RM = {
+    torso: [
+      ['glute',   AC.pink,   'M-.04 -.16 Q-.12 -.82 .06 -.9 Q.25 -.9 .31 -.6 Q.24 -.22 -.04 -.16 Z'],
+      ['gmed',    AC.green,  'M.2 -.6 Q.3 -.78 .36 -.58 L.34 -.36 Q.27 -.32 .2 -.6 Z'],
+      ['erector', AC.rose,   'M.33 -.58 Q.46 -.7 .62 -.88 L.64 -.55 Q.47 -.42 .34 -.36 Z'],
+      ['lat',     AC.lav,    'M.4 -.34 Q.58 -.5 .66 -.86 Q.78 -1.0 .85 -.88 Q.84 -.38 .66 -.02 Q.5 -.12 .4 -.34 Z'],
+      ['teres',   AC.green,  'M.79 -.88 Q.85 -.98 .87 -.8 L.81 -.6 Q.77 -.72 .79 -.88 Z'],
+      ['rhomb',   AC.rose,   'M.87 -.97 Q.94 -.98 .98 -.82 L.92 -.7 Q.88 -.82 .87 -.97 Z'],
+      ['infra',   AC.purple, 'M.86 -.66 Q.93 -.56 .93 -.36 L.85 -.4 Q.84 -.54 .86 -.66 Z'],
+      ['trap',    AC.pink,   'M.9 -.98 Q1.0 -.92 1.06 -.42 Q1.0 -.28 .95 -.36 Q.93 -.72 .9 -.98 Z'],
+      ['oblique', AC.lav,    'M.1 .02 Q.12 -.36 .34 -.32 Q.5 -.12 .57 .26 Q.48 .44 .33 .5 Q.15 .36 .1 .02 Z'],
+      ['serratus',AC.rose,   'M.58 .26 Q.62 .14 .66 .24 L.64 .44 Q.6 .42 .58 .26 Z'],
+      ['serratus',AC.rose,   'M.66 .16 Q.7 .06 .74 .16 L.72 .38 Q.68 .36 .66 .16 Z'],
+      ['psoas',   AC.sage,   'M-.01 .4 Q.03 .66 .14 .68 L.14 .44 Q.07 .36 -.01 .4 Z'],
+      ['absL',    AC.rose,   'M.16 .46 Q.2 .74 .36 .63 L.44 .66 Q.46 .52 .44 .44 Q.3 .4 .16 .46 Z'],
+      ['absU',    AC.rose,   'M.46 .46 Q.48 .7 .5 .76 Q.58 .84 .64 .86 Q.66 .62 .64 .44 Q.55 .4 .46 .46 Z'],
+      ['pecL',    AC.salmon, 'M.63 .4 Q.69 .9 .74 .98 Q.81 1.04 .87 .96 Q.82 .6 .78 .32 Q.7 .28 .63 .4 Z'],
+      ['pecU',    '#f1b6a8', 'M.8 .32 Q.86 .78 .89 .97 Q.97 .92 1.0 .56 Q.96 .34 .89 .26 Z'],
+    ],
+    ua: [
+      ['triLong', AC.blue,   'M.14 .4 Q.4 1.08 .78 .92 Q.6 .66 .14 .4 Z'],
+      ['triLat',  AC.purple, 'M.24 .06 Q.5 .5 .86 .6 Q.74 .2 .3 .02 Z'],
+      ['triMed',  AC.lav,    'M.7 .5 Q.86 1.02 .98 .6 L.95 .3 Q.82 .3 .7 .5 Z'],
+      ['bicL',    AC.purple, 'M.3 -.08 Q.56 -1.12 .92 -.5 Q.7 -.2 .3 -.08 Z'],
+      ['bicS',    '#c7aee0', 'M.34 -.02 Q.62 -.5 .94 -.24 Q.7 .06 .34 -.02 Z'],
+      ['brachialis', AC.green, 'M.64 -.98 Q.84 -1.06 .97 -.42 L.86 -.36 Q.78 -.78 .64 -.98 Z'],
+      ['deltR',   '#c48fc2', 'M-.16 .16 Q-.04 1.16 .4 .82 Q.32 .4 .1 .04 Z'],
+      ['deltF',   AC.mauve,  'M-.14 -.18 Q-.04 -1.16 .4 -.82 Q.32 -.4 .1 -.04 Z'],
+      ['deltM',   '#dba3c3', 'M-.22 .26 Q-.28 -.26 -.08 -.4 Q.2 -.08 .42 .08 Q.32 .66 .05 .8 Q-.14 .72 -.22 .26 Z'],
+    ],
+    fa: [
+      ['extensors', AC.blue,  'M.0 .3 Q.3 1.08 .88 .55 Q.5 .34 .0 .3 Z'],
+      ['flexors2',  AC.mauve, 'M.08 .06 Q.4 -.14 .92 -.1 Q.62 .34 .08 .32 Z'],
+      ['flexors',   AC.pink,  'M.05 -.3 Q.36 -.62 .92 -.42 Q.6 .02 .05 .04 Z'],
+      ['brachiorad',AC.green, 'M-.04 -.5 Q.2 -1.14 .64 -.62 Q.4 -.36 .0 -.34 Z'],
+    ],
+    th: [
+      ['hamST',  AC.purple, 'M.1 .64 Q.45 .76 .86 .7 Q.76 1.04 .5 1.06 Q.22 1.04 .1 .64 Z'],
+      ['hamBF',  AC.pink,   'M.08 .3 Q.5 .44 .94 .3 Q.9 .62 .8 .66 Q.45 .7 .08 .6 Z'],
+      ['vl',     AC.green,  'M.1 -.34 Q.5 -.48 .92 -.52 Q.95 .04 .9 .26 Q.5 .4 .12 .26 Z'],
+      ['rf',     AC.pink,   'M.08 -.4 Q.42 -1.1 .88 -.62 Q.6 -.38 .08 -.4 Z'],
+      ['vm',     AC.lav,    'M.66 -.82 Q.88 -1.12 .99 -.62 Q.9 -.42 .78 -.46 Z'],
+      ['tfl',    AC.pink,   'M-.02 -.5 Q.05 -1.04 .22 -.84 L.18 -.48 Z'],
+      ['patella',AC.cream,  'M.93 -.92 Q1.04 -1.08 1.08 -.78 Q1.01 -.56 .93 -.66 Z'],
+    ],
+    sh: [
+      ['sol',      AC.green,  'M.34 .3 Q.56 1.0 .9 .36 Q.7 .2 .34 .3 Z'],
+      ['gas',      AC.purple, 'M.02 .1 Q.12 1.28 .58 .78 Q.5 .4 .02 .1 Z'],
+      ['gas2',     AC.mauve,  'M.05 .16 Q.2 .7 .48 .52 Q.35 .26 .05 .16 Z'],
+      ['peroneus', AC.green,  'M.08 -.24 Q.45 -.32 .86 -.34 Q.6 .06 .1 .08 Z'],
+      ['tib',      AC.pink,   'M.06 -.56 Q.4 -1.08 .88 -.5 Q.5 -.36 .06 -.3 Z'],
+    ],
+  };
+  // čiary na svaloch (brušné "kocky", vlákna) – len dekorácia
+  const RL = {
+    torso: 'M.3 .44 L.32 .66 M.17 .56 L.44 .58 M.46 .6 L.64 .62 M.55 .44 L.56 .78 M.66 .52 Q.75 .84 .8 1.0 M.72 .4 Q.8 .74 .86 .96 M.48 -.46 Q.62 -.6 .72 -.92',
+    ua: 'M.42 -.46 Q.62 -.66 .86 -.44 M.3 .46 Q.5 .74 .72 .76',
+    th: 'M.25 -.66 Q.5 -.92 .8 -.7 M.25 .0 Q.5 -.08 .86 -.16 M.3 .5 Q.6 .56 .86 .52',
+    sh: 'M.15 .5 Q.3 .9 .5 .72 M.2 -.56 Q.5 -.74 .8 -.5',
+    fa: 'M.1 -.5 Q.3 -.84 .55 -.6',
+  };
+
+  // pravidlá: názov svalu v cviku → ktoré tvary sa rozsvietia
+  const MUSCLE_RULES = [
+    [/prsný – dolná/, ['pecL']], [/prsný – horná/, ['pecU']], [/prsný/, ['pecL', 'pecU']],
+    [/Predný delt/, ['deltF']], [/Stredný delt/, ['deltM']], [/Zadný delt/, ['deltR']],
+    [/Triceps – dlhá/, ['triLong']], [/Triceps – laterálna/, ['triLat']], [/Triceps – mediálna/, ['triMed']], [/Triceps/, ['triLong', 'triLat', 'triMed']],
+    [/Biceps – dlhá/, ['bicL']], [/Biceps – krátka/, ['bicS']], [/Biceps/, ['bicL', 'bicS']],
+    [/Brachioradialis/, ['brachiorad']], [/Brachialis/, ['brachialis']], [/Predlaktie/, ['flexors', 'flexors2', 'brachiorad']],
+    [/Široký chrbtový/, ['lat']], [/Veľký oblý/, ['teres']], [/Trapéz/, ['trap']], [/Romboidy/, ['rhomb']], [/Rotátorová/, ['infra']],
+    [/Vzpriamovače/, ['erector']], [/Priamy brušný – horná/, ['absU']], [/Priamy brušný – dolná/, ['absL']],
+    [/Priamy brušný|Brucho/, ['absU', 'absL']], [/Priečny/, ['absL', 'oblique']], [/Šikmé/, ['oblique', 'serratus']],
+    [/iliopsoas/, ['psoas']], [/Stredný sedací/, ['gmed']], [/sedací/, ['glute']],
+    [/priama hlava/, ['rf']], [/vonkajšia hlava/, ['vl']], [/vnútorná hlava/, ['vm']], [/Štvorhlavý/, ['rf', 'vl', 'vm']],
+    [/dvojhlavý/, ['hamBF']], [/semitendinosus/, ['hamST']], [/Hamstringy/, ['hamBF', 'hamST']],
+    [/soleus/, ['sol']], [/Lýtkový/, ['gas', 'gas2']],
+  ];
+  const shapesFor = name => (MUSCLE_RULES.find(([re]) => re.test(name)) || [, []])[1];
+
+  // lokálne súradnice → svet
+  function toWorld(a, b, w, d, sy = 1) {
+    const dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy) || 1;
+    const [w1, w2] = Array.isArray(w) ? w : [w, w];
+    const ux = dx / len, uy = dy / len, nx = -uy, ny = ux;
+    const pts = [];
+    const out = d.replace(/(-?\d*\.?\d+)[ ,]+(-?\d*\.?\d+)/g, (m, x, y) => {
+      const hw = (w1 + (w2 - w1) * Math.max(0, Math.min(1, x))) / 2 * sy;
+      const px = a[0] + ux * x * len + nx * y * hw, py = a[1] + uy * x * len + ny * y * hw;
+      pts.push([px, py]);
+      return `${px.toFixed(2)} ${py.toFixed(2)}`;
+    });
+    return { d: out, pts };
+  }
+
+  // farba svalu podľa zaťaženia (0..1): pastelová → oranžovo-červená
+  function heatRGB(a) {   // rovnaké ladenie ako heat()
+    const h = (32 - 28 * a) / 360, s = .95, l = (50 + 6 * a) / 100;
+    const q = l < .5 ? l * (1 + s) : l + s - l * s, p = 2 * l - q;
+    const f = t => { t = (t + 1) % 1; return t < 1 / 6 ? p + (q - p) * 6 * t : t < .5 ? q : t < 2 / 3 ? p + (q - p) * (2 / 3 - t) * 6 : p; };
+    return [f(h + 1 / 3), f(h), f(h - 1 / 3)].map(v => Math.round(v * 255));
+  }
+  function tint(hex, rgb, t) {
+    const n = parseInt(hex.slice(1), 16), c = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+    return `rgb(${c.map((v, i) => Math.round(v * (1 - t) + rgb[i] * t)).join(',')})`;
+  }
+
+  // vykreslí celú postavu; act = { idTvaru: {a, i} }, vis = sila zvýraznenia (0..1)
+  // prirodzené obrysy častí tela (lokálne súradnice ako pri svaloch; +y = zadná strana pri končatinách)
+  const BASE = {
+    ua: 'M-.06 -.92 Q.22 -1.16 .55 -1.02 Q.84 -.84 1.03 -.78 L1.03 .78 Q.8 .88 .5 1.02 Q.16 1.12 -.06 .92 Q-.2 0 -.06 -.92 Z',
+    fa: 'M-.05 -.92 Q.18 -1.22 .48 -.98 Q.82 -.74 1.03 -.72 L1.03 .72 Q.74 .8 .42 1.0 Q.12 1.12 -.05 .92 Q-.16 0 -.05 -.92 Z',
+    th: 'M-.06 -.96 Q.3 -1.14 .7 -1.0 Q.94 -.88 1.04 -.82 L1.04 .82 Q.82 .92 .52 1.06 Q.16 1.12 -.06 .96 Q-.2 0 -.06 -.96 Z',
+    sh: 'M-.04 -.86 Q.32 -.92 .72 -.76 Q.96 -.7 1.03 -.66 L1.03 .7 Q.76 .8 .52 1.06 Q.22 1.38 -.04 .92 Q-.16 0 -.04 -.86 Z',
+  };
+  // profil hlavy (x = smer trupu / hore, y = dopredu); jednotky ~ px
+  const HEAD_P = 'M-7 1.6 Q-7.4 4.7 -5.6 5.4 Q-4.9 5.6 -4.4 5.6 Q-3.8 6.2 -3.2 5.8 Q-2.6 6.3 -2 5.9 L-1.2 6.0 Q-.6 7.7 .3 7.2 L2.2 6.2 Q3 6.6 3.7 6.3 Q6.6 5.6 7.7 2.4 Q8.7 -2 6.1 -5.2 Q3 -7.7 -1 -7.1 Q-4.6 -6.3 -5.8 -3.3 Q-6.3 -1.3 -7.7 -1.5 Q-8.1 .2 -7 1.6 Z';
+  const HEAD_M = [   // svaly tváre ako na anatomickom modeli
+    [AC.lav,   'M2.6 1.6 Q6.6 2.4 6.9 5.2 Q6.6 6.0 3.7 6.2 Q2.8 4.4 2.6 1.6 Z'],               // čelo
+    [AC.green, 'M.8 -5.2 Q5.6 -4.2 5.6 .6 Q3.6 1.2 1.6 .6 Q.4 -2.4 .8 -5.2 Z'],              // spánkový sval
+    [AC.blue,  'M-1.4 -.4 Q-5.4 0 -6.4 2.2 Q-5.4 3.4 -3.8 3.3 Q-2 2.2 -1.4 -.4 Z'],         // žuvací sval
+    [AC.pink,  'M-2.2 4.3 Q-4.0 4.6 -4.3 5.4 Q-3.5 5.8 -2.3 5.7 Q-1.9 5.0 -2.2 4.3 Z'],      // kruhový sval úst
+  ];
+  const HAND = 'M-.1 -1.0 Q.4 -1.3 .9 -.9 Q1.15 -.2 1.0 .5 Q.8 1.1 .2 1.05 Q-.2 .9 -.1 -1.0 Z';
+  const FOOT = 'M-.42 -.55 Q-.55 .35 -.25 .75 L.82 .7 Q1.12 .5 1.08 .1 Q.95 -.35 .45 -.45 Q.1 -.85 -.42 -.55 Z';
+
+  function drawRig(f, act = {}, vis = 1, dimFar = true) {
+    let body = '', glow = '';
+    const centers = {};   // ťažiská tvarov pre čísla svalov
+    const TENDON = '#e2ccb4';   // podklad medzi svalmi (šľachy, fascie)
+    const dim = (c, far) => far && dimFar ? mixHex(c, '#3a3335', .5) : c;
+    const draw = (seg, a, b, far) => {
+      const w = RW[seg];
+      RM[seg].forEach(([id, col, d]) => {
+        const g = toWorld(a, b, w, d, f.flip);
+        const st = act[id];
+        let fill = dim(col, far);
+        if (st && !far) {
+          const k = (.3 + .65 * st.a) * vis;
+          fill = tint(col, heatRGB(st.a), k);
+          glow += `<path d="${g.d}" fill="rgb(${heatRGB(st.a).join(',')})" opacity="${(.55 * st.a * vis).toFixed(2)}" filter="url(#mglow)"/>`;
+          (centers[st.i] = centers[st.i] || []).push(...g.pts);
+        }
+        body += `<path class="mu" d="${g.d}" fill="${fill}"/><path class="mu-sh" d="${g.d}"/>`;
+      });
+      if (RL[seg]) body += `<path class="mu-ln" d="${toWorld(a, b, w, RL[seg], f.flip).d}"/>`;
+    };
+    const base = (seg, a, b, far) => `<path class="seg" fill="${dim(TENDON, far)}" filter="url(#clayV)" d="${toWorld(a, b, RW[seg], BASE[seg], f.flip).d}"/>`;
+    const joint = (p, r, far) => `<circle class="seg" cx="${p[0].toFixed(2)}" cy="${p[1].toFixed(2)}" r="${r}" fill="${dim(TENDON, far)}" filter="url(#clayV)"/>`;
+    const foot = (lg, far) => {
+      const dx = lg.toe[0] - lg.ankle[0], dy = lg.toe[1] - lg.ankle[1], l = Math.hypot(dx, dy) || 1;
+      const tip = [lg.ankle[0] + dx / l * 9, lg.ankle[1] + dy / l * 9];
+      return `<path class="seg" fill="${dim(AC.skin, far)}" filter="url(#clayV)" d="${toWorld(lg.ankle, tip, [5.4, 5.4], FOOT, 1).d}"/>`;
+    };
+    const leg = (lg, far) => {
+      body += base('th', f.hip, lg.knee, far) + joint(lg.knee, RW.th[1] / 2 - .4, far) + base('sh', lg.knee, lg.ankle, far) + foot(lg, far);
+      draw('th', f.hip, lg.knee, far); draw('sh', lg.knee, lg.ankle, far);
+    };
+
+    // vzdialená noha
+    f.legs.slice(1).forEach(lg => leg(lg, true));
+    // trup
+    body += `<path class="seg" fill="${TENDON}" filter="url(#clayV)" d="${toWorld(f.hip, f.shoulder, RW.torso, TORSO_SIL, f.flip).d}"/>`;
+    draw('torso', f.hip, f.shoulder, false);
+
+    // krk: šľachovitý stĺpec + kývač hlavy (SCM)
+    const hd = fromAng([0, 0], f.torsoAng, 1), hn = fromAng([0, 0], f.torsoAng + 90, f.flip);
+    const HS = .92;
+    const H = (x, y) => [f.head[0] + (hd[0] * x + hn[0] * y) * HS, f.head[1] + (hd[1] * x + hn[1] * y) * HS];
+    const Hs = (x, y) => H(x, y).map(v => v.toFixed(2)).join(' ');
+    const mapPath = d => d.replace(/(-?\d*\.?\d+)[ ,]+(-?\d*\.?\d+)/g, (m, x, y) => Hs(+x, +y));
+    const neckTop = H(-5.5, -1), neckBase = fromAng(f.hip, f.torsoAng, L.torso - 1);
+    body += limb(neckBase, neckTop, 7.5, 5.6, TENDON);
+    const scm = toWorld(H(-1.2, -2.4), fromAng(f.hip, f.torsoAng, L.torso - 2), [2.6, 3], 'M0 -1 Q.5 -1.3 1 -.8 L1 .8 Q.5 1.2 0 1 Z', 1);
+    body += `<path class="mu" fill="${AC.grey}" d="${scm.d}"/><path class="mu-sh" d="${scm.d}"/>`;
+
+    // hlava z profilu so svalmi tváre
+    body += `<path class="seg" fill="${AC.skin}" filter="url(#clayV)" d="${mapPath(HEAD_P)}"/>`;
+    const eye = H(2.1, 4.9), ear = H(-.6, -1.6);
+    body += `<ellipse cx="${eye[0].toFixed(2)}" cy="${eye[1].toFixed(2)}" rx="1.25" ry=".7" fill="#2a1d1d" transform="rotate(${f.torsoAng} ${eye[0].toFixed(2)} ${eye[1].toFixed(2)})"/>`;
+    body += `<path d="${mapPath('M1.4 3.6 Q2.6 3.4 3.4 4.2')}" fill="none" stroke="#8c6f68" stroke-width=".55" stroke-linecap="round"/>`;   // obočie
+    body += `<ellipse cx="${ear[0].toFixed(2)}" cy="${ear[1].toFixed(2)}" rx="2.6" ry="1.6" fill="${AC.skin}" stroke="#c4ab93" stroke-width=".5" transform="rotate(${f.torsoAng} ${ear[0].toFixed(2)} ${ear[1].toFixed(2)})"/>`;
+
+    // bližšia noha
+    leg(f.legs[0], false);
+    // ruka
+    body += base('ua', f.shoulder, f.elbow, false) + joint(f.elbow, RW.ua[1] / 2 - .2, false) + base('fa', f.elbow, f.hand, false);
+    draw('fa', f.elbow, f.hand, false); draw('ua', f.shoulder, f.elbow, false);
+    // päsť (natočená v smere predlaktia)
+    const dx = f.hand[0] - f.elbow[0], dy = f.hand[1] - f.elbow[1], l = Math.hypot(dx, dy) || 1;
+    const h0 = [f.hand[0] - dx / l * 1.2, f.hand[1] - dy / l * 1.2], h1 = [f.hand[0] + dx / l * 4.4, f.hand[1] + dy / l * 4.4];
+    const hand = toWorld(h0, h1, [5, 4.6], HAND, f.flip);
+    body += `<path class="seg" fill="${AC.skin}" filter="url(#clayV)" d="${hand.d}"/>`;
+    body += `<path class="mu-ln" style="stroke:rgba(120,90,80,.5)" d="${toWorld(h0, h1, [5, 4.6], 'M.45 -.95 L.6 .9 M.75 -.85 L.85 .8', f.flip).d}"/>`;
+
+    const ctr = {};
+    Object.entries(centers).forEach(([i, pts]) => { ctr[i] = [pts.reduce((s, p) => s + p[0], 0) / pts.length, pts.reduce((s, p) => s + p[1], 0) / pts.length]; });
+    return { svg: body, glow, centers: ctr };
+  }
+
+  // prirodzený rytmus opakovania: rýchly zdvih, krátka výdrž hore, pomalé spúšťanie, krátka pauza dole
+  const PH = { up: 1.0, top: .35, down: 1.5, bottom: .35 };
+  const smooth = x => x * x * (3 - 2 * x);
+  function repPhase(t) {
+    const T = PH.up + PH.top + PH.down + PH.bottom, u = t % T;
+    if (u < PH.up) return { p: smooth(u / PH.up), up: true, stage: 'up', cyc: u / T };
+    if (u < PH.up + PH.top) return { p: 1, up: true, stage: 'top', cyc: u / T };
+    if (u < PH.up + PH.top + PH.down) return { p: 1 - smooth((u - PH.up - PH.top) / PH.down), up: false, stage: 'down', cyc: u / T };
+    return { p: 0, up: false, stage: 'bottom', cyc: u / T };
+  }
+
+  // poloha a tvar svalu na kostre
+  function spotGeom(f, m, legIdx) {
+    const tn = fromAng([0, 0], f.torsoAng + 90, 1);   // normála trupu
+    const base = 8 * (m.size || 1);
+    if (m.s === 'sho' || m.s === 'hip') {
+      const p0 = m.s === 'sho' ? f.shoulder : f.hip;
+      const off = m.s === 'sho' ? 4 : 6;
+      return { c: [p0[0] + tn[0] * m.d * off, p0[1] + tn[1] * m.d * off], rx: base * .8, ry: base * .65, ang: f.torsoAng };
+    }
+    const [A, B] = segPts(f, m.s, legIdx);
+    const dx = B[0] - A[0], dy = B[1] - A[1], len = Math.hypot(dx, dy) || 1;
+    const n = [-dy / len, dx / len];
+    const w = W[m.s];
+    const c = [A[0] + dx * m.a + n[0] * m.d * (w / 2 - 1), A[1] + dy * m.a + n[1] * m.d * (w / 2 - 1)];
+    return { c, rx: len * .17 * (m.size || 1), ry: w * .4, ang: angOf(A, B), n: [n[0] * m.d, n[1] * m.d] };
+  }
+
+  const heat = a => `hsl(${(32 - 28 * a).toFixed(0)}, 95%, ${(50 + 6 * a).toFixed(0)}%)`;
+
+  /* ---------- miestnosť gymu (vlastná ilustrácia, rozmazaná) ---------- */
+  const GYM_ROOM = `<svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d1617"/><stop offset="1" stop-color="#0d0a0b"/></linearGradient>
+      <linearGradient id="flr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#151112"/><stop offset="1" stop-color="#070506"/></linearGradient>
+      <radialGradient id="ringGlow" cx=".5" cy="0" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="400" height="400" fill="url(#wall)"/>
+    <rect width="400" height="160" fill="url(#ringGlow)"/>
+    <ellipse cx="200" cy="4" rx="210" ry="46" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="7"/>
+    <ellipse cx="200" cy="4" rx="210" ry="46" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="22"/>
+    <g stroke="#fff" stroke-opacity=".35" stroke-width="3"><line x1="40" y1="90" x2="120" y2="84"/><line x1="280" y1="84" x2="360" y2="90"/></g>
+    <text x="300" y="215" font-family="Barlow Semi Condensed, sans-serif" font-style="italic" font-weight="900" font-size="96" fill="#B5652E" fill-opacity=".35" text-anchor="middle">VIP</text>
+    <text x="304" y="246" font-family="Barlow Semi Condensed, sans-serif" font-style="italic" font-weight="900" font-size="26" letter-spacing="6" fill="#F0E4D6" fill-opacity=".2" text-anchor="middle">GYM</text>
+    <polygon points="0,270 400,270 400,400 0,400" fill="url(#flr)"/>
+    <polygon points="160,270 240,270 300,400 100,400" fill="#2e5b3c" fill-opacity=".55"/>
+    <g stroke="#fff" stroke-opacity=".25" stroke-width="1.5"><line x1="170" y1="270" x2="118" y2="400"/><line x1="230" y1="270" x2="282" y2="400"/><line x1="152" y1="320" x2="248" y2="320"/></g>
+    <g fill="#0a0708">
+      <rect x="20" y="150" width="14" height="125"/><rect x="70" y="150" width="14" height="125"/><rect x="20" y="150" width="64" height="10"/>
+      <rect x="30" y="200" width="44" height="40" rx="4"/><rect x="110" y="190" width="40" height="80" rx="4"/>
+      <rect x="350" y="160" width="12" height="115"/><rect x="250" y="235" width="80" height="12" rx="3"/><rect x="262" y="247" width="8" height="28"/><rect x="310" y="247" width="8" height="28"/>
+    </g>
+    <g fill="#B5652E" fill-opacity=".5"><rect x="22" y="164" width="10" height="4"/><rect x="72" y="164" width="10" height="4"/><rect x="112" y="196" width="36" height="3"/></g>
+  </svg>`;
+
+  /* ---------- prehrávač ---------- */
+  const REP = 3.2;          // dĺžka jedného opakovania (s)
+  const ZOOM_AT = 2;        // po koľkých sekundách sa zazoomuje
+  let pl = null;
+  /* =====================================================================
+     ANATOMICKÁ POSTAVA (spredu / zozadu) – farebné svaly v "clay" štýle
+     každý sval: [skupina, farba, path, skratka, [x, y] pozícia skratky]
+     kreslí sa ľavá polovica, pravá sa zrkadlí
+     ===================================================================== */
+
+  // obrys tela (ľavá polovica) – spoločný pre obe strany; medzery medzi svalmi pôsobia ako šľachy
+  const SIL = `M101 60 L90 60 Q88 66 84 68 Q72 70 62 74 Q50 78 47 92 Q44 106 44 120 Q42 140 40 152 Q37 164 36 172
+    Q33 190 30 210 Q27 230 26 248 Q22 254 19 262 Q16 274 18 284 Q20 290 24 292 Q27 290 27 286 L29 288 Q32 286 31 280
+    Q33 272 33 262 Q35 256 36 250 Q38 232 42 214 Q46 196 50 180 Q53 172 54 166 Q57 150 59 136 Q61 124 63 116
+    Q65 130 67 146 Q70 166 72 180 Q72 192 69 202 Q65 214 64 232 Q63 256 65 276 Q67 294 70 306 Q66 320 66 336
+    Q67 356 72 374 Q75 388 76 398 Q72 406 70 416 Q70 424 76 426 L92 426 Q94 418 90 410 Q88 402 88 396
+    Q90 378 92 360 Q93 340 91 322 Q91 312 92 304 Q95 286 97 264 Q99 244 99 226 L101 222 Z`;
+  const HEAD = `M101 8 Q85 8 83.5 28 Q83 42 87 51 Q93 60 101 61 Z`;
+
+  const ANAT = {
+    front: [
+      ['traps',     AC.pink,   'M89 58 Q80 66 66 72 L73 76 Q85 72 93 69 Z'],
+      [null,        AC.grey,   'M91.5 47 L95.5 47 Q95 58 98.5 68.5 L94.5 69.5 Q90 58 91.5 47 Z'],
+      ['delts',     AC.mauve,  'M65 73 Q52 76 48 92 Q46 104 49.5 116 Q56 112 60 104 Q64 92 76 82 Q72 76 65 73 Z', 'Del', [55, 92]],
+      ['pecs',      AC.salmon, 'M77 79.5 Q88 77.5 99.4 80 L99.4 112 Q96 122 86 122.5 Q72 121 64 111 Q60.5 105 62 100 Q66 90 77 79.5 Z', 'PM', [83, 102]],
+      ['obliques',  AC.rose,   'M65.5 117 Q70 121 74.5 119.5 L73 125.5 Q68.5 126 66 122 Z'],
+      ['obliques',  AC.rose,   'M66.5 127 Q71 130 75 128 L74 134 Q69.5 134.5 67 131 Z'],
+      ['obliques',  AC.lav,    'M67 136 Q74 134 82 129 L85 133 Q81 160 83 190 Q77 197 71 197 Q73 178 71 160 Q68.5 146 67 136 Z', 'EO', [76, 165]],
+      ['abs',       AC.rose,   'M86.5 124 Q93 122.5 99.4 124 L99.4 142 Q93 143.5 86.5 142 Z', 'RA', [93, 134.5]],
+      ['abs',       AC.rose,   'M86.5 145.5 Q93 144.5 99.4 145.5 L99.4 162 Q93 163.5 86.5 162 Z', 'RA', [93, 155]],
+      ['abs',       AC.rose,   'M86.8 165.5 Q93 164.5 99.4 165.5 L99.4 182 Q93 183.5 87 182 Z', 'RA', [93, 175]],
+      ['abs',       AC.rose,   'M87 185.5 Q93 184.5 99.4 185.5 L99.4 217 Q96 216 93 212 Q88 202 87 185.5 Z', 'RA', [94, 199]],
+      ['biceps',    AC.purple, 'M56 108 Q50 112 46.5 130 Q44.5 150 48 166 Q52 168.5 54.5 164 Q58 146 60 128 Q61 116 56 108 Z', 'BB', [52.5, 138]],
+      ['biceps',    AC.green,  'M46 140 Q42.5 152 42 166 L46 168.5 Q45 152 47.8 138 Z'],
+      ['triceps',   AC.blue,   'M60.5 128 Q58.5 146 55 164 L57 166 Q61.5 148 62.5 130 Z'],
+      ['forearms',  AC.green,  'M42 167 Q36.5 180 34.5 200 Q32.5 214 32 228 L35.5 228 Q38 206 42 190 Q46 178 48 170 Z', 'Br', [38.5, 196]],
+      ['forearms',  AC.mauve,  'M48.5 170.5 Q44.5 190 40.5 210 Q37.5 228 36.5 246 L40 246 Q42.5 226 46.5 206 Q50.5 188 53.5 172.5 Z'],
+      ['forearms',  AC.pink,   'M54 173 Q50.5 192 45.5 214 Q42.5 232 41 246 L44 246 Q47.5 226 50.5 208 Q54 190 55.5 177 Z', 'FCR', [48.5, 205]],
+      ['glutes',    AC.pink,   'M70 202 Q66 212 64.5 228 L70 231 Q72 214 74.5 205 Z'],
+      ['quads',     AC.green,  'M65.5 230 Q62 252 64 276 Q66 294 72 305 L75.5 297 Q70 284 70 262 Q70 242 71 230 Z', 'VL', [67, 262]],
+      ['quads',     AC.pink,   'M72 226 Q68.5 250 70.5 272 Q73 288 78 296 Q83 286 82.5 266 Q82 244 77 224 Z', 'RF', [76, 258]],
+      ['quads',     AC.lav,    'M86 262 Q92 271 92.5 287 Q90.5 298 84 300.5 Q80 293 82 281 Q82.5 270 86 262 Z', 'VM', [87, 285]],
+      ['quads',     AC.green,  'M91 226 Q97.5 228 98.8 236 Q96 256 92 268 Q88 250 84.5 236 Q86 228 91 226 Z', 'AL', [92, 240]],
+      ['quads',     AC.purple, 'M96 238 Q99 252 97.8 272 Q96 286 93.5 296 L91.5 294 Q94 270 94.8 252 Z'],
+      ['quads',     AC.sage,   'M73 203 Q77 206 79.5 214 Q86 248 92.5 297 L89 299.5 Q82 254 76 217 Q72 207 71.5 204 Z'],
+      [null,        AC.cream,  'M80 295 Q86 297 86 303.5 Q85 310 80 310.5 Q75 310 74.5 303.5 Q75 297 80 295 Z'],
+      ['shins',     AC.pink,   'M77 313 Q73 330 73 350 Q74.5 372 80.5 392 L83.5 392 Q80.5 368 80.5 348 Q80.5 328 82.5 314 Z', 'TA', [78, 340]],
+      ['shins',     AC.green,  'M71 315 Q67 336 69 358 Q71 376 77 394 L78.8 392 Q74 372 73 352 Q71 332 75 316 Z'],
+      ['calves',    AC.purple, 'M86.5 312 Q93.5 324 92.5 344 Q90.5 358 86.5 366 Q84.5 344 84.5 326 Z', 'Gas', [89, 336]],
+      ['calves',    AC.mint,   'M86.5 367 Q90.5 373 89.5 385 L86.5 393 Q85.5 381 85.5 371 Z'],
+    ],
+    back: [
+      ['lats',      AC.lav,    'M62 121 Q70 131 84 131 Q92 139 100.4 151 L100.4 186 Q92 192 82 196.5 Q72 194.5 70 186 Q70 160 66 140 Q64 130 62 121 Z', 'LD', [77, 165]],
+      ['traps',     AC.pink,   'M100.4 44 L100.4 150 Q94 140 88 120 Q80 100 74 88 Q68 80 62 76 Q76 72 88 64 Q94 56 96 46 Z', 'Tr', [91, 92]],
+      ['reardelts', AC.mauve,  'M62 76 Q50 80 47 96 Q46 108 49.5 116 Q56 108 62 100 Q68 92 74 88 Q70 80 62 76 Z', 'Del', [55, 96]],
+      ['reardelts', AC.purple, 'M74.5 91 Q86 101 89.5 118 Q84 126 74 124.5 Q66 118.5 64.5 108 Q66 98.5 74.5 91 Z', 'IS', [76, 109]],
+      ['lats',      AC.green,  'M64 112.5 Q70 122 78.5 126 L74.5 132 Q66 128 62.5 120 Z', 'TM', [69, 124]],
+      ['lowerback', AC.rose,   'M90.5 168 Q88.5 190 89.5 206 L96.5 206 Q96.5 186 97.5 168 Z', 'ES', [93, 188]],
+      ['obliques',  AC.lav,    'M70.5 187 Q73 196 82 198.5 L78 206 Q72 204 68.5 198 Z'],
+      ['glutes',    AC.green,  'M70 201 Q80 198.5 90 204 Q84 212 74.5 214 Q68.5 210 68 204.5 Z', 'Gm', [77, 206.5]],
+      ['glutes',    AC.pink,   'M74.5 212.5 Q86 206 99.4 214 L99.4 236 Q94 248 82 250 Q70 246 66.5 234 Q66.5 220 74.5 212.5 Z', 'GM', [84, 230]],
+      ['triceps',   AC.purple, 'M50 116 Q46 130 44.5 148 Q44.5 160 48 166 L50 150 Q50.5 132 54 116.5 Z'],
+      ['triceps',   AC.blue,   'M60.5 112 Q58.5 132 56.5 150 Q55.5 162 52.5 168 Q48.5 164 48.5 150 Q50.5 130 54.5 114 Z', 'Tri', [53.5, 140]],
+      ['forearms',  AC.green,  'M36.5 172 Q32.5 196 30.5 222 Q29.5 236 30.5 248 L34 248 Q36 226 40 204 Q44 186 46 172.5 Z', 'ECR', [37, 205]],
+      ['forearms',  AC.mauve,  'M46.5 172.5 Q42.5 196 38.5 220 Q36.5 236 36.5 248 L40 248 Q42 228 46 208 Q50 190 52.5 174 Z'],
+      ['hamstrings',AC.pink,   'M70 249 Q66 268 68 288 Q70 300 74 306 L80 302 Q76 286 78 266 Q80 254 80.5 250.5 Z', 'BF', [74, 275]],
+      ['hamstrings',AC.purple, 'M82.5 251 Q80.5 270 80.5 288 Q82.5 300 86 306 L90 302 Q88 284 90 266 Q92 254 94 248.5 Z', 'ST', [86, 275]],
+      ['hamstrings',AC.blue,   'M94.5 248.5 Q97.5 260 96.5 280 Q94.5 296 91.5 304 L89.5 300 Q92.5 280 92.5 262 Z'],
+      ['calves',    AC.mauve,  'M72.5 312 Q66.5 326 68.5 344 Q72 360 80 362.5 Q82 344 82 326 Q80 314 76.5 310.5 Z', 'Gas', [75, 336]],
+      ['calves',    AC.purple, 'M82.5 312 Q92 316 94 334 Q94 352 86.5 364 Q82.5 360 82.5 344 Q82.5 326 84.5 312 Z'],
+      ['calves',    AC.green,  'M70 350 Q72 372 78 390 L86 390 Q90 372 92 352 Q88 366 82 366.5 Q74 364.5 70 350 Z', 'Sol', [80, 380]],
+    ],
+  };
+  const ANAT_LINES = {   // jemné vlákna svalov (len dekorácia)
+    front: `<path d="M64 103 Q80 96 99 86 M64 106 Q82 102 99 94 M65 109 Q84 108 99 102 M68 113 Q86 114 99 110 M72 117 Q88 119 98 117"/>
+            <path d="M58 82 Q56 96 54 110 M64 80 Q60 94 57 108"/><path d="M72 140 Q76 160 76 185 M77 136 Q80 160 80 188"/>`,
+    back:  `<path d="M100 60 Q90 70 72 80 M100 76 Q90 84 76 90 M100 96 Q92 100 84 108"/><path d="M70 220 Q84 226 98 222 M68 230 Q84 238 98 232"/>
+            <path d="M72 150 Q82 168 98 176 M70 166 Q80 180 96 186"/>`,
+  };
+
+  // zrkadlenie cesty cez stred (x → 200 − x); transformácia scale(-1) by rozbila svetelný filter
+  const mirrorD = d => d.replace(/(-?\d*\.?\d+)[ ,]+(-?\d*\.?\d+)/g, (m, x, y) => `${+(200 - x).toFixed(2)} ${y}`);
+
+  function anatomySVG(side, uid) {
+    const list = ANAT[side];
+    const one = (g, c, d) => `<path class="am${g ? '' : ' an'}" ${g ? `data-m="${g}" data-action="pickMuscle" data-arg="${g}"` : ''} data-c="${c}" fill="${c}" filter="url(#clay${uid})" d="${d}"/>`;
+    const muscles = list.map(([g, c, d]) => one(g, c, d) + one(g, c, mirrorD(d))).join('');
+    const labels = list.filter(x => x[3]).map(([g, c, d, lab, [x, y]]) =>
+      `<text x="${x}" y="${y}" data-m="${g}">${lab}</text><text x="${200 - x}" y="${y}" data-m="${g}">${lab}</text>`).join('');
+    return `<svg class="anat" viewBox="10 4 180 426" aria-label="Svalová postava ${side === 'front' ? 'spredu' : 'zozadu'}">
+      <defs>
+        <filter id="clay${uid}" x="-5%" y="-5%" width="110%" height="110%">
+          <feGaussianBlur in="SourceAlpha" stdDeviation="1.4" result="b"/>
+          <feDiffuseLighting in="b" surfaceScale="2.6" diffuseConstant="1.18" lighting-color="#fff" result="d"><feDistantLight azimuth="235" elevation="52"/></feDiffuseLighting>
+          <feSpecularLighting in="b" surfaceScale="2.6" specularConstant=".45" specularExponent="18" lighting-color="#fff" result="s"><feDistantLight azimuth="235" elevation="52"/></feSpecularLighting>
+          <feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/>
+          <feBlend in="SourceGraphic" in2="d" mode="multiply" result="m"/>
+          <feComposite in="m" in2="SourceAlpha" operator="in" result="m2"/>
+          <feComposite in="m2" in2="s2" operator="arithmetic" k2="1" k3=".55"/>
+        </filter>
+      </defs>
+      <g filter="url(#clay${uid})">
+        <path class="askin" d="${SIL}"/><path class="askin" d="${mirrorD(SIL)}"/>
+        <path class="ahead" d="${HEAD}"/><path class="ahead" d="${mirrorD(HEAD)}"/>
+        <ellipse class="ahead" cx="83.5" cy="34" rx="2.6" ry="5.5"/><ellipse class="ahead" cx="116.5" cy="34" rx="2.6" ry="5.5"/>
+      </g>
+      <g class="amus">
+        ${muscles}
+      </g>
+      <g class="afib">${ANAT_LINES[side]}${mirrorD(ANAT_LINES[side])}</g>
+      <g class="alab">${labels}</g>
+    </svg>`;
+  }
+
+  /* =====================================================================
+     POHĽAD ZHORA (bench press) – postava ležiaca na lavici, kamera nad ňou
+     ===================================================================== */
+  const TOP_AT = ZOOM_AT + 2;         // 2 s po zazoomovaní sa kamera presunie nad lavicu
+  // obrys tela bez rúk (ruky sa kreslia zvlášť, lebo sa hýbu)
+  const SIL_TOP = `M101 60 L90 60 Q88 66 84 68 Q72 70 62 74 Q52 78 49 90 Q48 104 54 114 Q60 119 63 116
+    Q65 130 67 146 Q70 166 72 180 Q72 192 69 202 Q65 214 64 232 Q63 256 65 276 Q67 294 70 306 Q66 320 66 336
+    Q67 356 72 374 Q75 388 76 398 Q72 406 70 416 Q70 424 76 426 L92 426 Q94 418 90 410 Q88 402 88 396
+    Q90 378 92 360 Q93 340 91 322 Q91 312 92 304 Q95 286 97 264 Q99 244 99 226 L101 222 Z`;
+  const TOP_SKIP = ['biceps', 'forearms', 'triceps'];
+  const groupOf = name => /prsný/.test(name) ? 'pecs' : /delt/i.test(name) ? 'delts' : /Triceps/.test(name) ? 'triceps'
+    : /Biceps/.test(name) ? 'biceps' : /brušn|Brucho/.test(name) ? 'abs' : null;
+
+  function topSceneSVG() {
+    const one = (g, c, d) => `<path class="tm" data-g="${g || ''}" data-c="${c}" fill="${c}" filter="url(#clayT)" d="${d}"/>`;
+    const muscles = ANAT.front.filter(m => !TOP_SKIP.includes(m[0])).map(([g, c, d]) => one(g, c, d) + one(g, c, mirrorD(d))).join('');
+    const labels = ANAT.front.filter(m => m[3] && !TOP_SKIP.includes(m[0])).map(([g, c, d, lab, [x, y]]) =>
+      `<text x="${x}" y="${y}">${lab}</text><text x="${200 - x}" y="${y}">${lab}</text>`).join('');
+    return `
+      <rect x="64" y="40" width="72" height="300" rx="8" class="t-bench"/>
+      <rect x="70" y="46" width="60" height="288" rx="6" class="t-pad"/>
+      <rect x="22" y="70" width="10" height="10" rx="2" class="t-rack"/><rect x="168" y="70" width="10" height="10" rx="2" class="t-rack"/>
+      <g filter="url(#clayT)">
+        <path class="t-skin" d="${SIL_TOP}"/><path class="t-skin" d="${mirrorD(SIL_TOP)}"/>
+        <path class="t-head" d="${HEAD}"/><path class="t-head" d="${mirrorD(HEAD)}"/>
+        <ellipse class="t-head" cx="83.5" cy="34" rx="2.6" ry="5.5"/><ellipse class="t-head" cx="116.5" cy="34" rx="2.6" ry="5.5"/>
+      </g>
+      ${muscles}
+      <g class="t-fib">${ANAT_LINES.front}${mirrorD(ANAT_LINES.front)}</g>
+      <g class="t-lab">${labels}</g>
+      <g id="plTopArms"></g>
+      <g id="plTopBadges"></g>`;
+  }
+
+  // ruky + osa pri pohľade zhora; p: 0 = činka na hrudi, 1 = vystreté ruky (bližšie ku kamere)
+  function topArms(p, triA) {
+    const k = 1 + .16 * p, cx = 100, cy = 96;
+    const persp = (pt, kk) => [cx + (pt[0] - cx) * kk, cy + (pt[1] - cy) * kk];
+    let s = '';
+    const handY = lerp(104, 90, p);
+    // tieň osi na hrudi
+    s += `<ellipse cx="100" cy="${(handY + 10).toFixed(1)}" rx="${(64 - 10 * p).toFixed(1)}" ry="${(5 + 3 * p).toFixed(1)}" fill="#000" opacity="${(.32 - .14 * p).toFixed(2)}" filter="url(#mglow)"/>`;
+    const arms = [-1, 1].map(sg => {
+      const sh = [cx + sg * 39, 86];
+      const el = persp([cx + sg * lerp(70, 45, p), lerp(108, 92, p)], 1 + .08 * p);
+      const hd = persp([cx + sg * lerp(63, 47, p), handY], k);
+      return { sg, sh, el, hd };
+    });
+    arms.forEach(({ sg, sh, el, hd }) => {
+      const triFill = triA ? tint(AC.blue, heatRGB(triA), .3 + .65 * triA) : AC.blue;
+      s += limb(sh, el, 14, 11, AC.purple);
+      s += `<path class="mu" fill="${triFill}" d="${toWorld(sh, el, [14, 11], 'M.12 .35 Q.5 1.08 .92 .5 Q.55 .45 .12 .35 Z', -sg).d}"/>`;
+      s += `<path class="mu-sh" d="${toWorld(sh, el, [14, 11], 'M.12 .35 Q.5 1.08 .92 .5 Q.55 .45 .12 .35 Z', -sg).d}"/>`;
+      s += limb(el, hd, 11 * k, 9 * k, AC.green);
+      s += `<path class="mu" fill="${AC.pink}" d="${toWorld(el, hd, [11 * k, 9 * k], 'M.1 -.2 Q.5 -.6 .9 -.1 Q.5 .2 .1 -.2 Z', sg).d}"/>`;
+    });
+    // os s kotúčmi (bližšie = väčšie)
+    const bx = 92 * k, y = handY;
+    s += `<line x1="${100 - bx}" y1="${y}" x2="${100 + bx}" y2="${y}" stroke="#9b9b9b" stroke-width="${(2.6 * k).toFixed(2)}" stroke-linecap="round"/>`;
+    [-1, 1].forEach(sg => {
+      [74, 81].forEach((x, i) => {
+        const w = 6 * k, h = (i ? 30 : 38) * k;
+        s += `<rect x="${(100 + sg * x * k - w / 2).toFixed(2)}" y="${(y - h / 2).toFixed(2)}" width="${w.toFixed(2)}" height="${h.toFixed(2)}" rx="1.5" fill="#1a1415" stroke="#B5652E" stroke-width="${(1.4 * k).toFixed(2)}"/>`;
+      });
+    });
+    arms.forEach(({ hd }) => { s += `<circle cx="${hd[0].toFixed(2)}" cy="${hd[1].toFixed(2)}" r="${(5.2 * k).toFixed(2)}" fill="${AC.skin}" filter="url(#clayV)"/>`; });
+    return { svg: s, arms };
+  }
+
+  // zafarbenie svalov v pohľade zhora podľa aktuálnych percent
+  function paintTop(groupPct) {
+    const root = $('#plTopCam'); if (!root) return;
+    root.querySelectorAll('.tm').forEach(el => {
+      const g = el.dataset.g, a = groupPct[g];
+      const key = a == null ? 'dim' : Math.round(a * 50);
+      if (el._k === key) return;            // prekresliť len pri zmene (šetrí výkon)
+      el._k = key;
+      el.style.fill = a == null ? mixHex(el.dataset.c, '#5a5152', .45) : tint(el.dataset.c, heatRGB(a), .3 + .65 * a);
+    });
+  }
+
+  function buildPlayer() {
+    const el = document.createElement('div');
+    el.id = 'player';
+    el.innerHTML = `
+      <div class="pl-head">
+        <button class="pl-x" data-pl="close" aria-label="Zavrieť">✕</button>
+        <div class="pl-titles"><div class="pl-part"></div><div class="pl-title"></div></div>
+        <span class="pill pl-sets"></span>
+      </div>
+      <div class="pl-stage" data-pl="zoom">
+        <div class="pl-bg">${BG_PHOTO ? '' : GYM_ROOM}</div>
+        <div class="pl-vignette"></div>
+        <svg class="pl-svg" viewBox="0 0 200 200">
+          <defs><radialGradient id="mshade" cx=".32" cy=".28" r=".85">
+              <stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/>
+              <stop offset="1" stop-color="#2a1a1a" stop-opacity=".38"/></radialGradient><filter id="mglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2"/></filter>
+            <filter id="clayV" x="-10%" y="-10%" width="120%" height="120%">
+              <feGaussianBlur in="SourceAlpha" stdDeviation="1.1" result="b"/>
+              <feDiffuseLighting in="b" surfaceScale="2.4" diffuseConstant="1.15" lighting-color="#fff" result="d"><feDistantLight azimuth="235" elevation="50"/></feDiffuseLighting>
+              <feSpecularLighting in="b" surfaceScale="2.4" specularConstant=".5" specularExponent="16" lighting-color="#fff" result="s"><feDistantLight azimuth="235" elevation="50"/></feSpecularLighting>
+              <feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/>
+              <feBlend in="SourceGraphic" in2="d" mode="multiply" result="m"/>
+              <feComposite in="m" in2="SourceAlpha" operator="in" result="m2"/>
+              <feComposite in="m2" in2="s2" operator="arithmetic" k2="1" k3=".5"/>
+            </filter>
+            <filter id="clayT" x="-5%" y="-5%" width="110%" height="110%">
+              <feGaussianBlur in="SourceAlpha" stdDeviation="1.4" result="b"/>
+              <feDiffuseLighting in="b" surfaceScale="2.6" diffuseConstant="1.18" lighting-color="#fff" result="d"><feDistantLight azimuth="235" elevation="52"/></feDiffuseLighting>
+              <feSpecularLighting in="b" surfaceScale="2.6" specularConstant=".45" specularExponent="18" lighting-color="#fff" result="s"><feDistantLight azimuth="235" elevation="52"/></feSpecularLighting>
+              <feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/>
+              <feBlend in="SourceGraphic" in2="d" mode="multiply" result="m"/>
+              <feComposite in="m" in2="SourceAlpha" operator="in" result="m2"/>
+              <feComposite in="m2" in2="s2" operator="arithmetic" k2="1" k3=".55"/>
+            </filter></defs>
+          <g id="plSide"><g id="plCam"><g id="plFloor"></g><g id="plShift"><g id="plEq"></g><g id="plRig"></g><g id="plSpots"></g><g id="plBadges"></g></g></g></g>
+          <g id="plTop" opacity="0" style="display:none"><g id="plTopCam"></g></g>
+        </svg>
+        <div class="pl-phase"><span class="pl-arrow">↑</span><span class="pl-phase-t"></span></div>
+        <div class="pl-tag">● Detail svalov</div>
+        <div class="pl-progress"><i></i></div>
+      </div>
+      <div class="pl-controls">
+        <button class="pl-btn" data-pl="toggle" aria-label="Pauza"><svg viewBox="0 0 24 24"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg></button>
+        <button class="pl-btn" data-pl="replay" aria-label="Od začiatku"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="pl-btn pl-view" data-pl="view" aria-label="Zmeniť pohľad" style="display:none;width:auto;padding:0 14px;border-radius:99px;font:700 12px 'Barlow Semi Condensed',sans-serif;letter-spacing:1.5px;text-transform:uppercase">Zhora</button>
+        <span class="pl-time">0:00</span>
+        <span class="pl-hint">Ťukni na video pre zoom</span>
+      </div>
+      <div class="pl-panel">
+        <div class="h-section" style="margin:0 0 4px">Zapojené svaly</div>
+        <div class="pl-muscles"></div>
+        <div class="muted pl-note">Percentá sú orientačné (podľa EMG meraní) a líšia sa podľa techniky, váhy a rozsahu pohybu.</div>
+      </div>`;
+    if (BG_PHOTO) el.querySelector('.pl-bg').style.backgroundImage = `url("${BG_PHOTO}")`;
+    document.body.appendChild(el);
+
+    el.addEventListener('click', e => {
+      const b = e.target.closest('[data-pl]'); if (!b) return;
+      const act = b.dataset.pl;
+      if (act === 'close') closeEx();
+      if (act === 'toggle') { pl.paused = !pl.paused; b.innerHTML = pl.paused ? '<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg>'; }
+      if (act === 'replay') { pl.t = 0; pl.zoomed = false; pl.manual = null; pl.focus = null; pl.view = null; }
+      if (act === 'view') { pl.view = (pl.m > .5) ? 'side' : 'top'; }
+      if (act === 'zoom') {
+        if (pl.m > .5) { pl.view = 'side'; return; }          // z pohľadu zhora späť na bok
+        pl.manual = !(pl.manual ?? pl.t >= ZOOM_AT); pl.zoomStart = pl.t;
+      }
+    });
+    return el;
+  }
+
+  function openEx(id) {
+    const ex = EX[id]; if (!ex) return;
+    const part = PARTS.find(p => p.ex.includes(id));
+    const el = $('#player') || buildPlayer();
+    el.querySelector('.pl-part').textContent = part ? part.name : '';
+    el.querySelector('.pl-title').textContent = ex.name;
+    el.querySelector('.pl-sets').textContent = ex.sets;
+    el.querySelector('.pl-muscles').innerHTML = ex.m.map((m, i) => `
+      <div class="pl-row">
+        <span class="pl-num">${i + 1}</span>
+        <div class="pl-mid"><div class="pl-name">${m.n}</div><div class="pl-bar"><i></i></div></div>
+        <b class="pl-pct">0%</b>
+      </div>`).join('');
+    el.querySelector('[data-pl="toggle"]').innerHTML = '<svg viewBox="0 0 24 24"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg>';
+    pl = { id, ex, t: 0, last: performance.now(), paused: false, manual: null, focus: null, el,
+           rows: [...el.querySelectorAll('.pl-row')], view: null, m: 0 };
+    // pohľad zhora (zatiaľ bench press)
+    const top = el.querySelector('#plTop');
+    top.style.display = ex.top ? '' : 'none';
+    el.querySelector('#plTopCam').innerHTML = ex.top ? topSceneSVG() : '';
+    el.querySelector('.pl-view').style.display = ex.top ? '' : 'none';
+    el.classList.add('show');
+    cancelAnimationFrame(openEx.raf);
+    const loop = now => {
+      if (!pl) return;
+      const dt = Math.min(.05, (now - pl.last) / 1000); pl.last = now;
+      if (!pl.paused) pl.t += dt;
+      frame();
+      openEx.raf = requestAnimationFrame(loop);
+    };
+    openEx.raf = requestAnimationFrame(loop);
+  }
+
+  function closeEx() {
+    const el = $('#player'); if (el) el.classList.remove('show');
+    cancelAnimationFrame(openEx.raf); pl = null;
+  }
+
+  const ease = x => x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+
+  function frame() {
+    const { ex, t, el } = pl, tpl = T[ex.t];
+    const ph = tpl.hold ? { p: (1 - Math.cos((t % REP) / REP * Math.PI * 2)) / 2, up: true, stage: 'hold', cyc: (t % REP) / REP } : repPhase(t);
+    const cyc = ph.cyc, p = ph.p;
+    pl.k = pl.k ?? 0;
+    pl.k += ((ph.up ? 1 : 0) - pl.k) * .12;                       // plynulý prechod zaťaženia medzi fázami
+    const f = rig(ex.t, p);
+
+    // zoom (automaticky po 2 s, alebo ručne ťuknutím)
+    const want = pl.manual ?? (t >= ZOOM_AT);
+    pl.z = pl.z ?? 0;
+    const target = want ? 1 : 0;
+    pl.z += (target - pl.z) * .07;                                 // plynulé priblíženie
+    const z = ease(Math.max(0, Math.min(1, pl.z)));
+    if (!pl.focus) {
+      // stred zoomu = priemer hlavných svalov
+      const act0 = {};
+      ex.m.forEach((m, i) => { if (m.up >= 60 || i === 0) shapesFor(m.n).forEach(id => act0[id] = { a: 1, i }); });
+      const c = Object.values(drawRig(rig(ex.t, .5), act0).centers);
+      const pts = c.length ? c : [[100, 100]];
+      pl.focus = [pts.reduce((s, q) => s + q[0], 0) / pts.length, pts.reduce((s, q) => s + q[1], 0) / pts.length + (tpl.dy || 0)];
+    }
+    const sc = 1.12 + .9 * z;
+    const fx = lerp(100, pl.focus[0], z), fy = lerp(112, pl.focus[1], z);
+    $('#plCam').setAttribute('transform', `translate(100 100) scale(${sc}) translate(${-fx} ${-fy})`);
+    const bg = el.querySelector('.pl-bg');
+    bg.style.filter = `blur(${(2.5 + 6 * z).toFixed(1)}px) brightness(${(.75 - .2 * z).toFixed(2)})`;
+    bg.style.transform = `scale(${(1.08 + .14 * z).toFixed(3)})`;
+    el.classList.toggle('zoomed', z > .5);
+
+    // kostra + vybavenie
+    $('#plFloor').innerHTML = floor();
+    $('#plShift').setAttribute('transform', `translate(0 ${tpl.dy || 0})`);
+    $('#plEq').innerHTML = tpl.eq(f);
+
+    // svaly + percentá
+    const k = tpl.hold ? 1 : pl.k;
+    // zaťaženie jednotlivých svalov → farba priamo na anatomických svaloch
+    const act = {}, pcts = [];
+    ex.m.forEach((m, i) => {
+      const pct = Math.round(lerp(m.dn, m.up, k) * (tpl.hold ? 1 : (.9 + .1 * p)));
+      pcts.push(pct);
+      shapesFor(m.n).forEach(id => { if (!act[id] || act[id].a < pct / 100) act[id] = { a: pct / 100, i }; });
+    });
+    const vis = .45 + .55 * z;
+    const R = drawRig(f, act, vis);
+    $('#plRig').innerHTML = R.svg;
+    let badges = '';
+    ex.m.forEach((m, i) => {
+      const pct = pcts[i], a = pct / 100;
+      const c = R.centers[i];
+      if (c && z > .3) {
+        // číslo svalu s krátkou čiarkou smerom von od tela
+        const r = 4.2 / sc, dir = [c[0] - f.hip[0], c[1] - f.hip[1]], dl = Math.hypot(...dir) || 1;
+        const off = 9 / sc;
+        const bx = c[0] + dir[0] / dl * off, by = c[1] + dir[1] / dl * off;
+        badges += `<g opacity="${((z - .3) / .7).toFixed(2)}">
+          <line x1="${c[0].toFixed(2)}" y1="${c[1].toFixed(2)}" x2="${bx.toFixed(2)}" y2="${by.toFixed(2)}" class="badge-ln" stroke-width="${(.8 / sc).toFixed(2)}"/>
+          <circle cx="${c[0].toFixed(2)}" cy="${c[1].toFixed(2)}" r="${(1.2 / sc).toFixed(2)}" class="badge"/>
+          <circle cx="${bx.toFixed(2)}" cy="${by.toFixed(2)}" r="${r}" class="badge"/>
+          <text x="${bx.toFixed(2)}" y="${(by + r * .38).toFixed(2)}" font-size="${(r * 1.1).toFixed(2)}" text-anchor="middle" class="badge-t">${i + 1}</text></g>`;
+      }
+      const row = pl.rows[i];
+      row.querySelector('.pl-pct').textContent = pct + '%';
+      row.querySelector('.pl-bar i').style.cssText = `width:${pct}%;background:${heat(a)}`;
+      row.querySelector('.pl-num').style.background = heat(a);
+    });
+    const spots = R.glow;
+    $('#plSpots').innerHTML = spots;
+    $('#plBadges').innerHTML = badges;
+
+    // pohľad zhora: 2 s po zazoomovaní sa kamera presunie nad lavicu
+    const tag = el.querySelector('.pl-tag');
+    if (ex.top) {
+      const wantTop = (pl.view ?? (t >= TOP_AT ? 'top' : 'side')) === 'top';
+      pl.m += ((wantTop ? 1 : 0) - pl.m) * .055;
+      const m = ease(Math.max(0, Math.min(1, pl.m)));
+      $('#plSide').setAttribute('opacity', (1 - m).toFixed(3));
+      $('#plSide').setAttribute('transform', `translate(100 100) scale(${(1 + .45 * m).toFixed(3)}) translate(-100 -100)`);
+      const top = $('#plTop');
+      top.setAttribute('opacity', m.toFixed(3));
+      // kamera "prelieta" nad lavicu: mierne natočenie a priblíženie, ktoré sa ustáli
+      const S = .74 * (1.3 - .3 * m);
+      $('#plTopCam').setAttribute('transform', `translate(100 ${(100 + 30 * (1 - m)).toFixed(2)}) rotate(${(-18 * (1 - m)).toFixed(2)}) scale(${S.toFixed(3)}) translate(-100 -132)`);
+      if (m > .01) {
+        const gp = {}; let triA = 0;
+        ex.m.forEach((mm, i) => { const g = groupOf(mm.n); if (g) gp[g] = Math.max(gp[g] || 0, pcts[i] / 100); if (g === 'triceps') triA = pcts[i] / 100; });
+        paintTop(gp);
+        const A = topArms(p, triA);
+        $('#plTopArms').innerHTML = A.svg;
+        // čísla svalov v pohľade zhora
+        const L0 = A.arms[0];
+        const spot = mm => /dolná/.test(mm.n) ? [86, 113] : /horná/.test(mm.n) ? [86, 92] : /delt/i.test(mm.n) ? [60, 84]
+          : /Triceps/.test(mm.n) ? [lerp(L0.sh[0], L0.el[0], .55), lerp(L0.sh[1], L0.el[1], .55) + 3] : null;
+        let tb = '';
+        ex.m.forEach((mm, i) => {
+          const c = spot(mm); if (!c) return;
+          const bx = c[0] - 16 - (i % 2) * 6, by = c[1] + (i === 3 ? 14 : -6);
+          tb += `<line x1="${c[0]}" y1="${c[1]}" x2="${bx}" y2="${by}" class="badge-ln" stroke-width=".9"/>
+                 <circle cx="${c[0]}" cy="${c[1]}" r="1.4" class="badge"/><circle cx="${bx}" cy="${by}" r="5" class="badge"/>
+                 <text x="${bx}" y="${by + 1.9}" font-size="5.6" text-anchor="middle" class="badge-t">${i + 1}</text>`;
+        });
+        $('#plTopBadges').innerHTML = `<g opacity="${m.toFixed(2)}">${tb}</g>`;
+      }
+      tag.textContent = m > .5 ? '● Pohľad zhora' : '● Detail svalov';
+      el.classList.toggle('topview', m > .5);
+      el.querySelector('.pl-view').textContent = m > .5 ? 'Zboku' : 'Zhora';
+    } else {
+      $('#plSide').removeAttribute('opacity'); $('#plSide').removeAttribute('transform');
+      tag.textContent = '● Detail svalov';
+    }
+
+    // fáza pohybu
+    const up = tpl.hold || ph.up;
+    el.querySelector('.pl-phase-t').textContent = tpl.hold ? 'Statická výdrž'
+      : ph.stage === 'top' ? 'Výdrž · stiahni sval' : ph.stage === 'bottom' ? 'Krátka pauza'
+      : (up ? tpl.lab[0] + ' · koncentrická' : tpl.lab[1] + ' · excentrická');
+    el.querySelector('.pl-arrow').textContent = tpl.hold ? '■' : (up ? '↑' : '↓');
+    el.querySelector('.pl-phase').classList.toggle('down', !up);
+    el.querySelector('.pl-progress i').style.width = (cyc * 100) + '%';
+    const sec = Math.floor(t);
+    el.querySelector('.pl-time').textContent = `${Math.floor(sec / 60)}:${pad(sec % 60)} · ${Math.floor(t / REP) + 1}. opakovanie`;
+  }
+
+  function renderHistory() {
+    // posledných 7 dní – stĺpčeky
+    const days = [];
+    for (let i = 6; i >= 0; i--) {
+      const d0 = startOfDay(Date.now() - i * DAY);
+      const ms = state.visits.filter(v => v.in >= d0 && v.in < d0 + DAY).reduce((s, v) => s + (v.out - v.in), 0);
+      days.push({ label: DAY_NAMES[new Date(d0).getDay()].slice(0, 2), ms });
+    }
+    const max = Math.max(...days.map(d => d.ms), 3600e3);
+    const list = state.visits.map((v, i) => ({ ...v, i })).sort((a, b) => b.in - a.in);
+
+    $('[data-tab="history"]').innerHTML = `
+      <div class="h-name">Tréningy</div>
+      <div class="card">
+        <div class="card-row"><span class="muted">Posledných 7 dní</span><b class="copper">${days.filter(d => d.ms).length}× v gyme</b></div>
+        <div class="week">${days.map(d => `<div><i class="${d.ms ? 'on' : ''}" style="height:${Math.max(8, d.ms / max * 100)}%"></i><span>${d.label}</span></div>`).join('')}</div>
+      </div>
+      ${bodyCardHTML()}
+      <div class="h-section">História vstupov</div>
+      <div class="card list">
+        ${list.length ? list.slice(0, 20).map(v => `
+          <div class="list-item">
+            <div>
+              <b>${DAY_NAMES[new Date(v.in).getDay()]}</b> <span class="muted">${fmtDate(v.in)}</span>
+              <div class="muted">${fmtTime(v.in)} – ${fmtTime(v.out)}</div>
+              ${v.parts && v.parts.length
+                ? `<div class="tags">${v.parts.map(p => `<span>${partById(p).name}</span>`).join('')}</div>`
+                : `<a href="#" class="link small" data-action="editParts" data-arg="${v.i}">+ pridať partie</a>`}
+            </div>
+            <span class="pill">${fmtDur(v.out - v.in)}</span>
+          </div>`).join('') : '<div class="muted">Zatiaľ žiadne tréningy. Prvý vstup ťa čaká! 💪</div>'}
+      </div>`;
+    updateBody();
+  }
+
+  function renderProfile() {
+    const u = state.user;
+    const row = (k, v) => `<div class="list-item"><span class="muted">${k}</span><b>${v}</b></div>`;
+    $('[data-tab="profile"]').innerHTML = `
+      <div style="display:flex;align-items:center;gap:16px">
+        <div class="avatar" style="width:64px;height:64px;font-size:28px">${esc((u.first[0] || '?').toUpperCase())}</div>
+        <div><div class="h-name" style="font-size:28px">${esc(u.first + ' ' + u.last)}</div><div class="muted">Člen od ${fmtDate(u.since)}</div></div>
+      </div>
+      <div class="card list">
+        ${row('E-mail', esc(u.email))}
+        ${u.phone ? row('Telefón', esc(u.phone)) : ''}
+        ${row('Členské ID', u.id)}
+      </div>
+      <div class="h-section">Otváracie hodiny</div>
+      <div class="card list">
+        ${[1, 2, 3, 4, 5, 6, 0].map(d => `<div class="list-item" ${d === new Date().getDay() ? 'style="color:var(--copper-light)"' : ''}><span>${DAY_NAMES[d]}</span><b>${pad(HOURS[d][0])}:00 – ${HOURS[d][1]}:00</b></div>`).join('')}
+      </div>
+      <div class="h-section">Kontakt</div>
+      <div class="card list">
+        <div class="list-item"><span class="muted">Adresa</span><b style="text-align:right">Budova ELEKTROMAX<br>Veterná 7410/18G, Trnava</b></div>
+        <div class="list-item"><span class="muted">Telefón</span><a class="link" href="tel:+421948418567">0948 418 567</a></div>
+        <div class="list-item"><span class="muted">Parkovanie</span><b>Zdarma pri fitku</b></div>
+      </div>
+      <button class="btn btn-outline" data-action="logout">Odhlásiť sa</button>
+      <button class="back" style="align-self:center;font-size:12px" data-action="reset">Vymazať demo dáta</button>`;
+  }
+
+  /* ---------- QR kódy ----------
+     permanentka: kód sa mení každých 30 s (nedá sa odfotiť a poslať)
+     vstupenka:   pevný kód, platí 10 minút od kúpy                     */
+  let qrSlot = -1;
+  function drawQR(box, payload) {
+    if (box.dataset.payload === payload) return;
+    box.dataset.payload = payload;
+    if (typeof qrcode === 'function') {
+      const q = qrcode(0, 'M'); q.addData(payload); q.make();
+      box.innerHTML = q.createSvgTag({ cellSize: 6, margin: 0, scalable: true });
+    } else {
+      box.innerHTML = `<div class="qr-fallback">${payload}</div>`;
+    }
+  }
+  function refreshQR(force) {
+    const slot = Math.floor(Date.now() / 30000);
+    if (!force && slot === qrSlot) return;
+    qrSlot = slot;
+    document.querySelectorAll('.qr[data-qr="membership"]').forEach(b => drawQR(b, `VIPGYM|M|${memberId()}|${slot}`));
+    if (state.ticket) document.querySelectorAll('.qr[data-qr="ticket"]').forEach(b => drawQR(b, `VIPGYM|T|${state.ticket.code}`));
+  }
+
+  function updateTimers() {
+    if (!state) return;
+    const sec = 30 - Math.floor((Date.now() % 30000) / 1000);
+    document.querySelectorAll('[data-qrcount]').forEach(el => el.textContent = `Obnoví sa o ${sec} s`);
+    refreshQR(false);
+
+    // vstupenka – odpočet 10 minút
+    if (state.ticket) {
+      const left = state.ticket.expires - Date.now();
+      if (left <= 0) {
+        state.ticket = null; save(); renderAll();
+        toast('QR kód vstupenky vypršal');
+      } else {
+        document.querySelectorAll('[data-ticket-left]').forEach(el => el.textContent = mmss(left));
+        document.querySelectorAll('[data-ticket-bar]').forEach(el => el.style.width = (left / TICKET_MS * 100) + '%');
+      }
+    }
+
+    // prebiehajúci tréning – limit 3 hodiny
+    if (state.session) {
+      const left = MAX_SESSION - (Date.now() - state.session.in);
+      const el = $('#sessionLeft');
+      if (left <= 0) { actions.checkout(true); return; }
+      if (el) { const s = Math.floor(left / 1000); el.textContent = `${Math.floor(s / 3600)}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}`; }
+    }
+  }
+  setInterval(() => { if (document.body.classList.contains('in-app')) updateTimers(); }, 1000);
+
+  /* ---------- akcie ---------- */
+  function gymOpenNow() {
+    const now = new Date(), [o, c] = HOURS[now.getDay()];
+    return { open: now.getHours() >= o && now.getHours() < c, o, c };
+  }
+
+  const DAY_SHORT = ['Ne', 'Po', 'Ut', 'St', 'Št', 'Pi', 'So'];
+  const occColor = v => v < 30 ? '#5FBF7F' : v < 60 ? '#E09A5F' : '#E5604F';
+
+  function renderOccSheet() {
+    const wk = lastWeek();
+    const now = new Date();
+    if (!occSel) {
+      const di = (now.getDay() + 6) % 7;
+      const hrs = wk[di].hours;
+      const h = Math.min(Math.max(now.getHours(), hrs[0].h), hrs[hrs.length - 1].h);
+      occSel = { di, h };
+    }
+    const D = wk[occSel.di];
+    if (!D.hours.find(x => x.h === occSel.h)) occSel.h = D.hours[Math.floor(D.hours.length / 2)].h;
+    const sel = D.hours.find(x => x.h === occSel.h);
+    const avg = Math.round(D.hours.reduce((s, x) => s + x.v, 0) / D.hours.length);
+    const peak = D.hours.reduce((a, b) => b.v > a.v ? b : a);
+    // najpokojnejšie 2 hodiny za sebou
+    let best = null;
+    for (let i = 0; i < D.hours.length - 1; i++) {
+      const m = (D.hours[i].v + D.hours[i + 1].v) / 2;
+      if (!best || m < best.m) best = { m, h: D.hours[i].h };
+    }
+    const isTodayWd = D.day === now.getDay();
+    const nowH = now.getHours();
+    const fmtD = d => `${d.getDate()}. ${d.getMonth() + 1}.`;
+    const [lab, cls] = occLabel(sel.v);
+    const allHours = [...new Set(wk.flatMap(x => x.hours.map(y => y.h)))].sort((a, b) => a - b);
+    const nowOcc = occupancy();
+
+    $('#sheet').innerHTML = `
+      <div class="grabber"></div>
+      <div class="card-row">
+        <div><div class="plan-name" style="font-size:24px">Obsadenosť</div>
+        <div class="muted">Minulý týždeň · ${fmtD(wk[0].date)} – ${fmtD(wk[6].date)}</div></div>
+        <button class="pl-x" data-action="closeSheet" aria-label="Zavrieť">✕</button>
+      </div>
+
+      <div class="occ-days">${wk.map((x, i) => `
+        <button class="occ-day ${i === occSel.di ? 'active' : ''}" data-action="occDay" data-arg="${i}">
+          <b>${DAY_SHORT[x.day]}</b><span>${x.date.getDate()}.</span>
+        </button>`).join('')}
+      </div>
+
+      <div class="card occ-sel">
+        <div class="card-row">
+          <div><div class="muted">${DAY_NAMES[D.day]} ${fmtD(D.date)} o ${pad(sel.h)}:00</div>
+          <div class="big" style="font-size:34px">${sel.v}%</div></div>
+          <span class="pill ${cls}"><span class="dot"></span>${lab}</span>
+        </div>
+        <div class="occ-chart">
+          ${D.hours.map(x => `
+            <button class="occ-bar ${x.h === sel.h ? 'sel' : ''} ${isTodayWd && x.h === nowH ? 'now' : ''}" data-action="occHour" data-arg="${x.h}" aria-label="${pad(x.h)}:00 ${x.v} %">
+              <i style="height:${x.v}%;background:${occColor(x.v)}"></i>
+            </button>`).join('')}
+        </div>
+        <div class="occ-axis">${D.hours.map(x => `<span>${x.h % 3 === 0 ? x.h : ''}</span>`).join('')}</div>
+        ${isTodayWd ? `<div class="muted" style="font-size:13px;margin-top:6px">▲ zvýraznená hodina = teraz${nowOcc != null ? ` · dnes je to ${nowOcc} %` : ''}</div>` : ''}
+      </div>
+
+      <div class="stats">
+        <div class="card stat"><b>${avg}%</b><span>Priemer</span></div>
+        <div class="card stat"><b style="color:#E5604F">${pad(peak.h)}:00</b><span>Špička ${peak.v}%</span></div>
+        <div class="card stat"><b style="color:#5FBF7F">${pad(best.h)}–${pad(best.h + 2)}</b><span>Najviac voľno</span></div>
+      </div>
+
+      <div class="h-section" style="margin:4px 0 -4px">Celý týždeň</div>
+      <div class="occ-heat" style="grid-template-columns: 22px repeat(${allHours.length}, 1fr)">
+        <span></span>${allHours.map(h => `<span class="hx">${h % 3 === 0 ? h : ''}</span>`).join('')}
+        ${wk.map((x, i) => `<span class="hy ${i === occSel.di ? 'on' : ''}">${DAY_SHORT[x.day]}</span>` + allHours.map(h => {
+          const c = x.hours.find(y => y.h === h);
+          return c ? `<button class="hc ${i === occSel.di && h === sel.h ? 'sel' : ''}" data-action="occCell" data-arg="${i}-${h}" style="background:${occColor(c.v)};opacity:${(.25 + .75 * c.v / 100).toFixed(2)}" aria-label="${DAY_SHORT[x.day]} ${h}:00 ${c.v} %"></button>`
+                   : `<span class="hc off"></span>`;
+        }).join('')).join('')}
+      </div>
+      <div class="occ-legend"><span><i style="background:#5FBF7F"></i>do 30 %</span><span><i style="background:#E09A5F"></i>30–60 %</span><span><i style="background:#E5604F"></i>nad 60 %</span></div>
+      <div class="muted" style="font-size:12px;text-align:center">Ukážkové dáta. V ostrej verzii sa počítajú z pípnutí pri turnikete.</div>`;
+  }
+
+  const actions = {
+    occWeek() { occSel = null; renderOccSheet(); $('#sheet').classList.add('tall'); $('#sheetBg').classList.add('show'); },
+    occDay(i) { occSel.di = +i; renderOccSheet(); },
+    occHour(h) { occSel.h = +h; renderOccSheet(); },
+    occCell(v) { const [i, h] = v.split('-').map(Number); occSel = { di: i, h }; renderOccSheet(); },
+    flip(_, el) { flipCard(el); },
+    checkin() {
+      const g = gymOpenNow();
+      if (!g.open) { toast(`Gym je zatvorený (dnes ${pad(g.o)}:00 – ${g.c}:00)`); return; }
+
+      if (ticketValid()) {                      // najprv sa použije vstupenka
+        state.ticket = null;
+      } else {
+        const m = state.membership;
+        if (!isActive(m)) { toast('Nemáš platný vstup – kúp si ho v appke'); actions.buy('single'); return; }
+        const plan = planById(m.plan), h = new Date().getHours();
+        if (plan.window && (h < plan.window[0] || h >= plan.window[1])) {
+          toast(`${plan.name} platí len ${plan.window[0]}:00 – ${plan.window[1]}:00`); return;
+        }
+        if (m.entriesLeft != null) m.entriesLeft--;
+      }
+      state.session = { in: Date.now() };
+      save(); renderAll(); showTab('home');
+      toast('Vstup povolený ✓ Dobrý tréning!');
+    },
+    checkout(auto) {
+      if (!state.session) return;
+      const out = Math.min(Date.now(), state.session.in + MAX_SESSION);
+      const dur = out - state.session.in;
+      state.visits.push({ in: state.session.in, out });
+      state.session = null;
+      save(); renderAll();
+      if (auto === true) toast('Limit 3 hodín vypršal – tréning ukončený');
+      else askParts(state.visits.length - 1);   // toast až po uložení partií
+    },
+    buy(id) {
+      const p = planById(id), m = state.membership;
+      let rows;
+      if (p.days) {                              // jednorázový vstup → vstupenka s QR na 10 min
+        if (ticketValid()) { toast('Už máš platnú vstupenku'); showTab('pass'); return; }
+        rows = `<div class="list-item"><span class="muted">Platnosť QR</span><b>10 minút od zaplatenia</b></div>
+                <div class="list-item"><span class="muted">Tréning</span><b>max. 3 hodiny</b></div>`;
+      } else {
+        const start = isActive(m) ? m.end : Date.now();
+        rows = `<div class="list-item"><span class="muted">Platnosť</span><b>${fmtDate(start)} – ${fmtDate(computeEnd(p, start))}</b></div>
+          ${p.entries ? `<div class="list-item"><span class="muted">Počet vstupov</span><b>${p.entries}</b></div>` : ''}
+          ${p.window ? `<div class="list-item"><span class="muted">Čas</span><b>${p.window[0]}:00 – ${p.window[1]}:00</b></div>` : ''}`;
+      }
+      $('#sheet').innerHTML = `
+        <div class="grabber"></div>
+        <div class="plan-name" style="font-size:26px">${p.name}</div>
+        <div class="muted">${p.desc}</div>
+        <div class="card list">
+          ${rows}
+          <div class="list-item"><span class="muted">Spolu</span><b class="big copper">${p.price} €</b></div>
+        </div>
+        ${p.days ? '<div class="muted" style="font-size:14px">💡 Kúp si vstup až keď si pri gyme – QR kód platí len 10 minút.</div>' : ''}
+        <button class="btn btn-primary" data-action="pay" data-arg="${p.id}">Zaplatiť ${p.price} €</button>
+        <button class="btn btn-outline" data-action="closeSheet">Zrušiť</button>
+        <div class="muted" style="text-align:center;font-size:13px">Demo – platba nie je skutočná</div>`;
+      $('#sheetBg').classList.add('show');
+    },
+    pay(id) {
+      const p = planById(id), m = state.membership;
+      if (p.days) {
+        const g = gymOpenNow();
+        if (!g.open) { toast(`Gym je teraz zatvorený (dnes ${pad(g.o)}:00 – ${g.c}:00)`); return; }
+        const now = Date.now();
+        state.ticket = { plan: p.id, bought: now, expires: now + TICKET_MS,
+                         code: Math.random().toString(36).slice(2, 10).toUpperCase() };
+        save(); actions.closeSheet(); renderAll(); showTab('pass');
+        toast('Vstup zakúpený ✓ QR platí 10 minút');
+        return;
+      }
+      const start = isActive(m) ? m.end : Date.now();
+      state.membership = { plan: p.id, start, end: computeEnd(p, start), ...(p.entries ? { entriesLeft: p.entries } : {}) };
+      save(); actions.closeSheet(); renderAll(); showTab('pass');
+      toast(`${p.name} zakúpená ✓`);
+    },
+    selectPart(id) { selectedPart = id; bodyMode = 'demo'; updateBody(); },
+    bodyMode(mode) { bodyMode = mode; updateBody(); },
+    pickMuscle(m) {
+      const p = partOfMuscle(m);
+      if (p) { selectedPart = p.id; bodyMode = 'demo'; updateBody(); }
+    },
+    togglePart(id, el) { el.classList.toggle('active'); },
+    editParts(i) { askParts(+i); },
+    saveParts(i) {
+      const picked = [...document.querySelectorAll('#pickParts .chip.active')].map(c => c.dataset.arg);
+      if (state.visits[i]) state.visits[i].parts = picked;
+      save(); actions.closeSheet(); renderHistory(); renderHome();
+      toast(picked.length ? `Tréning uložený ✓ ${picked.map(p => partById(p).name).join(', ')}` : 'Tréning uložený ✓');
+    },
+    openEx(id) { openEx(id); },
+    closeSheet() {
+      $('#sheet').classList.remove('tall'); $('#sheetBg').classList.remove('show'); },
+    logout,
+    reset() {
+      try { localStorage.removeItem(STORE_KEY); } catch {}
+      state = null;
+      document.body.classList.remove('in-app');
+      auth.classList.add('show'); go('choice');
+      toast('Demo dáta vymazané');
+    },
+  };
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && pl) closeEx(); });
+  $('#sheetBg').addEventListener('click', e => { if (e.target.id === 'sheetBg') actions.closeSheet(); });
+</script>
+</body>
+</html>
