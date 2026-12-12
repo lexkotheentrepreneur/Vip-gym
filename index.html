@@ -32,6 +32,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   #app, .app-main, #player, .sheet { overflow-x: hidden; }
   .app-main, #player, .sheet { overscroll-behavior: contain; touch-action: pan-y; }
   .scroll-x { touch-action: pan-x; }
+  button, a, [data-action], [data-tab-go] { touch-action: manipulation; }
   .tab { overflow-x: clip; }   /* žiara karty nesmie roztiahnuť stránku do strán */
   body {
     background: var(--bg);
@@ -1121,8 +1122,16 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
   // iPhone: zakáž zväčšovanie dvoma prstami a dvojťukom (Safari ignoruje user-scalable)
   ['gesturestart', 'gesturechange', 'gestureend'].forEach(ev => document.addEventListener(ev, e => e.preventDefault(), { passive: false }));
-  let lastTouch = 0;
-  document.addEventListener('touchend', e => { const n = Date.now(); if (n - lastTouch < 300) e.preventDefault(); lastTouch = n; }, { passive: false });
+
+  // iPhone: po zatvorení klávesnice ostane okno posunuté a ťuknutia potom "sedia" vyššie ako tlačidlá.
+  // Celá appka je v pevných vrstvách, takže okno sa nikdy nemá posúvať – vždy ho vrátime na 0.
+  const resetScroll = () => { if (window.scrollX || window.scrollY) window.scrollTo(0, 0); };
+  window.addEventListener('scroll', resetScroll, { passive: true });
+  document.addEventListener('focusout', () => setTimeout(resetScroll, 60));
+  if (window.visualViewport) {
+    visualViewport.addEventListener('resize', () => setTimeout(resetScroll, 60));
+    visualViewport.addEventListener('scroll', () => setTimeout(resetScroll, 60));
+  }
   document.addEventListener('touchmove', e => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
 
   /* =====================================================================
@@ -1235,6 +1244,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   /* ---------- prepnutie z prihlásenia do appky ---------- */
   const app = $('#app');
   function enterApp() {
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();   // zavrie klávesnicu
+    setTimeout(() => window.scrollTo(0, 0), 80);
     document.body.classList.add('in-app');
     app.setAttribute('aria-hidden', 'false');
     auth.setAttribute('aria-hidden', 'true');
