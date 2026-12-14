@@ -404,6 +404,26 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   .sheet.tall::-webkit-scrollbar { display: none; }
 
   /* ---------- obsadenosť ---------- */
+  .menu { padding-top: 6px; padding-bottom: 6px; }
+  .menu-item {
+    display: flex; align-items: center; gap: 14px; width: 100%; text-align: left;
+    background: none; border: 0; border-bottom: 1px solid rgba(240,228,214,.06);
+    padding: 14px 0; color: var(--text); cursor: pointer;
+    font: 500 17px "Barlow Semi Condensed", sans-serif;
+  }
+  .menu-item:last-child { border-bottom: 0; }
+  .menu-item > span { flex: 1; }
+  .menu-item em { font-style: normal; font-weight: 700; font-size: 13px; color: rgba(240,228,214,.5); }
+  .mi-ic { width: 24px; height: 24px; fill: none; stroke: var(--copper-light); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+  .mi-ch { width: 18px; height: 18px; fill: none; stroke: rgba(240,228,214,.35); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .pay-row { justify-content: space-between; }
+  .pay-l, .pay-r { display: flex; flex-direction: column; gap: 3px; }
+  .pay-l b { font-size: 16px; }
+  .pay-l .muted { font-size: 13px; }
+  .pay-r { align-items: flex-end; }
+  .pay-r b { font-style: italic; font-weight: 900; font-size: 18px; color: var(--copper-light); }
+  .info-empty { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 40px 18px; }
+  .info-empty .mi-ic { width: 40px; height: 40px; opacity: .6; }
   .occ-card { cursor: pointer; transition: border-color .2s; }
   .occ-card:hover, .occ-card:active { border-color: rgba(181,101,46,.45); }
   .occ-more { margin-top: 12px; font-weight: 700; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--copper-light); }
@@ -568,6 +588,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   svg.body .m:hover { fill: rgba(240,228,214,.18); }
   svg.body .m.on {
     fill: rgba(224,122,58, var(--i, 1)); stroke: rgba(255,200,160,.6);
+    transition: fill .35s, fill-opacity .35s;
     filter: drop-shadow(0 0 3px rgba(224,122,58,.75));
   }
 
@@ -596,6 +617,28 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     display: grid; place-items: center; font-weight: 700; font-size: 12px;
     background: rgba(181,101,46,.18); color: var(--copper-light);
   }
+  .wk-nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .wk-btn { width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(240,228,214,.15); background: rgba(240,228,214,.05);
+            color: var(--text); font-size: 22px; line-height: 1; cursor: pointer; }
+  .wk-btn:disabled { opacity: .25; cursor: default; }
+  .wk-title { display: flex; flex-direction: column; align-items: center; }
+  .wk-title b { font-style: italic; font-weight: 900; font-size: 20px; text-transform: uppercase; }
+  .wk-title span { font-size: 14px; color: rgba(240,228,214,.55); }
+  .part-legend { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: 12px; font-size: 14px; }
+  .part-legend i { display: inline-block; width: 11px; height: 11px; border-radius: 4px; margin-right: 6px; vertical-align: -1px; }
+  .part-legend b { color: rgba(240,228,214,.6); font-weight: 700; }
+  .wk-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; text-align: left; cursor: pointer;
+            background: none; border: 0; border-bottom: 1px solid rgba(240,228,214,.06); padding: 12px 8px; color: var(--text); border-radius: 12px;
+            font-family: "Barlow Semi Condensed", sans-serif; }
+  .wk-row.sel { background: rgba(181,101,46,.14); }
+  .wk-l { display: flex; flex-direction: column; gap: 2px; }
+  .wk-l b { font-size: 15px; }
+  .wk-l span { font-size: 13px; color: rgba(240,228,214,.55); }
+  .wk-dots { display: grid; grid-template-columns: repeat(9, 9px); gap: 4px; }
+  .wk-dots i { width: 9px; height: 9px; border-radius: 3px; }
+  .chip.pc.active { background: color-mix(in srgb, var(--pc) 22%, transparent); border-color: var(--pc); color: var(--pc); }
+  .tags[data-action] { cursor: pointer; }
+  .tag-edit { background: none !important; color: rgba(240,228,214,.4) !important; text-transform: none !important; letter-spacing: 0 !important; }
   .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
   .tags span { font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 3px 8px; border-radius: 99px; background: rgba(240,228,214,.07); color: rgba(240,228,214,.6); }
 
@@ -1162,6 +1205,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function load() { try { return JSON.parse(localStorage.getItem(STORE_KEY)); } catch { return null; } }
   function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch {} }
   state = load();
+  if (state && !state.payments) state.payments = [];   // staršie uložené účty
 
   /* ---------- pomocné ---------- */
   const $ = (sel, root = document) => root.querySelector(sel);
@@ -1186,7 +1230,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function newUser({ first, last, email, phone }) {
     return {
       user: { first, last, email, phone, id: 'VIP' + Math.floor(100000 + Math.random() * 900000), since: Date.now() },
-      membership: null, visits: [], session: null, loggedIn: true,
+      membership: null, visits: [], session: null, loggedIn: true, payments: [],
     };
   }
   function demoState(email) {
@@ -1196,8 +1240,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     s.user.since = Date.now() - 120 * DAY;
     const start = startOfDay(Date.now() - 12 * DAY) + 8 * 3600e3;
     s.membership = { plan: 'month', start, end: computeEnd(planById('month'), start) };
+    // ukážková história platieb
+    const pay = (plan, t) => s.payments.push(makePayment(plan, t, s.payments.length + 1));
+    pay('month', addMonths(start, -2)); pay('single', addMonths(start, -2) - 5 * DAY); pay('month', addMonths(start, -1)); pay('month', start - 60000);
     // pár ukážkových tréningov za posledný mesiac
-    for (let d = 28; d >= 1; d--) {
+    for (let d = 56; d >= 0; d--) {
       if (Math.random() < .38) {
         const tin = startOfDay(Date.now() - d * DAY) + (16 + Math.random() * 3) * 3600e3;
         const splits = [['chest', 'shoulders', 'triceps'], ['back', 'biceps'], ['legs', 'glutes', 'calves'], ['abs', 'chest'], ['back', 'abs']];
@@ -1205,6 +1252,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       }
     }
     return s;
+  }
+
+  // záznam o platbe (demo – karta je vymyslená, platba nie je skutočná)
+  function makePayment(planId, t, n) {
+    const p = planById(planId);
+    return { no: `VG-${new Date(t).getFullYear()}-${String(n).padStart(4, '0')}`, t, plan: planId, name: p.name, price: p.price, card: '•••• 4242' };
   }
 
   /* ---------- obsadenosť (simulácia podľa hodiny) ---------- */
@@ -1468,6 +1521,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     { id: 'calves',    name: 'Lýtka',   muscles: ['calves', 'shins'],            ex: ['calfStand', 'calfSeat'] },
   ];
   const partById = id => PARTS.find(p => p.id === id);
+  // každá partia má na "Mojej mape" vlastnú farbu
+  const PART_COLOR = { chest: '#E5604F', back: '#5B8DEF', shoulders: '#B07CE8', biceps: '#F2A541', triceps: '#E8D04B',
+                       abs: '#3FC1A5', legs: '#5FBF6F', glutes: '#EC6FA8', calves: '#7FD3EC' };
   const partOfMuscle = m => PARTS.find(p => p.muscles.includes(m));
 
   // farby pre postavu vo videách cvikov
@@ -1537,25 +1593,52 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   // zafarbí svaly: map { muscleId: intenzita 0..1 }
   function paintBody(root, map) {
     root.querySelectorAll('.m').forEach(el => {
-      const i = map[el.dataset.m] || 0;
-      el.classList.toggle('on', i > 0);
-      el.style.setProperty('--i', (0.35 + 0.65 * i).toFixed(2));
+      const v = map[el.dataset.m];
+      if (v && typeof v === 'object') {          // Moja mapa: farba partie, sýtosť podľa počtu
+        el.classList.add('on', 'col');
+        el.style.fill = v.c; el.style.fillOpacity = (0.4 + 0.6 * v.a).toFixed(2);
+        el.style.filter = `drop-shadow(0 0 3px ${v.c})`;
+      } else {
+        const i = v || 0;
+        el.classList.remove('col');
+        el.style.fill = ''; el.style.fillOpacity = ''; el.style.filter = '';
+        el.classList.toggle('on', i > 0);
+        el.style.setProperty('--i', (0.35 + 0.65 * i).toFixed(2));
+      }
     });
   }
 
-  let bodyMode = 'demo';     // 'demo' = ukážky cvikov, 'map' = čo si trénoval za 7 dní
+  let bodyMode = 'demo';     // 'demo' = ukážky cvikov, 'map' = čo si trénoval v danom týždni
   let selectedPart = 'chest';
+  let mapWeek = 0;           // 0 = tento týždeň, 1 = minulý, ...
 
-  function weekPartCounts() {
+  // týždeň = pondelok 00:00 až nedeľa 23:59 – mapa sa každý pondelok vynuluje
+  function weekStart(t = Date.now()) {
+    const d = new Date(t); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d.getTime();
+  }
+  function weekInfo(offset) {
+    const start = new Date(weekStart()); start.setDate(start.getDate() - 7 * offset);
+    const end = new Date(start); end.setDate(start.getDate() + 7);
+    const visits = state.visits.filter(v => v.in >= start.getTime() && v.in < end.getTime());
     const counts = {};
-    state.visits.filter(v => v.in >= Date.now() - 7 * DAY).forEach(v => (v.parts || []).forEach(p => counts[p] = (counts[p] || 0) + 1));
-    return counts;
+    visits.forEach(v => (v.parts || []).forEach(p => counts[p] = (counts[p] || 0) + 1));
+    const ms = visits.reduce((s, v) => s + (v.out - v.in), 0);
+    return { start: start.getTime(), end: end.getTime() - 1, visits, counts, ms };
+  }
+  const fmtRange = w => { const a = new Date(w.start), b = new Date(w.end);
+    return a.getMonth() === b.getMonth() ? `${a.getDate()}.–${b.getDate()}. ${b.getMonth() + 1}.` : `${a.getDate()}. ${a.getMonth() + 1}. – ${b.getDate()}. ${b.getMonth() + 1}.`; };
+  const weekLabel = o => o === 0 ? 'Tento týždeň' : o === 1 ? 'Minulý týždeň' : `Pred ${o} týždňami`;
+  function weeksAvailable() {
+    if (!state.visits.length) return 1;
+    const first = Math.min(...state.visits.map(v => v.in));
+    return Math.min(26, Math.round((weekStart() - weekStart(first)) / (7 * DAY)) + 1);   // max pol roka dozadu
   }
 
   function updateBody() {
     const box = $('#bodyBox'); if (!box) return;
     box.querySelectorAll('.seg button').forEach(b => b.classList.toggle('active', b.dataset.arg === bodyMode));
     box.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', bodyMode === 'demo' && c.dataset.arg === selectedPart));
+    box.querySelector('.part-chips').style.display = bodyMode === 'demo' ? '' : 'none';
     const map = {};
     const info = $('#bodyInfo');
 
@@ -1572,16 +1655,40 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         </div>
         <div class="muted" style="font-size:13px;margin-top:8px">Ťukni na cvik pre ukážku s detailom svalov.</div>`;
     } else {
-      const counts = weekPartCounts();
-      const max = Math.max(1, ...Object.values(counts));
-      PARTS.forEach(p => { if (counts[p.id]) p.muscles.forEach(m => map[m] = counts[p.id] / max); });
-      const trained = PARTS.filter(p => counts[p.id]);
-      const missing = PARTS.filter(p => !counts[p.id]);
-      info.innerHTML = trained.length ? `
-        <div class="muted" style="margin-bottom:10px">Čím tmavšia farba, tým viackrát za posledných 7 dní.</div>
-        <div class="chips">${trained.map(p => `<span class="pill">${p.name} · ${counts[p.id]}×</span>`).join('')}</div>
-        ${missing.length ? `<div class="muted" style="margin-top:12px">Tento týždeň si vynechal: <b style="color:var(--text)">${missing.map(p => p.name).join(', ')}</b></div>` : ''}`
-        : `<div class="muted">Za posledných 7 dní nemáš zapísané žiadne partie. Po ukončení tréningu si ich vyberieš.</div>`;
+      const total = weeksAvailable();
+      mapWeek = Math.min(mapWeek, total - 1);
+      const w = weekInfo(mapWeek);
+      const max = Math.max(1, ...Object.values(w.counts));
+      PARTS.forEach(p => { if (w.counts[p.id]) p.muscles.forEach(m => map[m] = { c: PART_COLOR[p.id], a: w.counts[p.id] / max }); });
+      const trained = PARTS.filter(p => w.counts[p.id]);
+      const missing = PARTS.filter(p => !w.counts[p.id]);
+      const hist = [...Array(total)].map((_, o) => ({ o, w: weekInfo(o) }));
+
+      info.innerHTML = `
+        <div class="wk-nav">
+          <button class="wk-btn" data-action="mapWeek" data-arg="${mapWeek + 1}" ${mapWeek >= total - 1 ? 'disabled' : ''} aria-label="Starší týždeň">‹</button>
+          <div class="wk-title"><b>${weekLabel(mapWeek)}</b><span>${fmtRange(w)}</span></div>
+          <button class="wk-btn" data-action="mapWeek" data-arg="${mapWeek - 1}" ${mapWeek === 0 ? 'disabled' : ''} aria-label="Novší týždeň">›</button>
+        </div>
+        <div class="stats" style="margin-top:12px">
+          <div class="card stat"><b>${w.visits.length}</b><span>Tréningov</span></div>
+          <div class="card stat"><b>${(w.ms / 3600e3).toFixed(1).replace('.', ',')}</b><span>Hodín</span></div>
+          <div class="card stat"><b>${trained.length}/${PARTS.length}</b><span>Partií</span></div>
+        </div>
+        ${trained.length ? `
+          <div class="part-legend">${trained.map(p => `<span><i style="background:${PART_COLOR[p.id]}"></i>${p.name} <b>${w.counts[p.id]}×</b></span>`).join('')}</div>
+          ${missing.length ? `<div class="muted" style="margin-top:10px;font-size:14px">${mapWeek === 0 ? 'Zatiaľ si tento týždeň necvičil' : 'Vynechal si'}: <b style="color:var(--text)">${missing.map(p => p.name).join(', ')}</b></div>`
+                           : `<div class="muted" style="margin-top:10px;font-size:14px">💪 Všetky partie odcvičené!</div>`}`
+          : `<div class="muted" style="margin-top:12px">${mapWeek === 0 ? 'Tento týždeň zatiaľ nemáš zapísané partie. Po ukončení tréningu si ich vyberieš, alebo ich pridaj pri tréningu v histórii nižšie.' : 'V tomto týždni nemáš zapísané partie.'}</div>`}
+        ${mapWeek === 0 ? `<div class="muted" style="font-size:12px;margin-top:8px">Mapa sa vynuluje v pondelok ráno.</div>` : ''}
+
+        <div class="h-section" style="margin:18px 0 6px">História týždňov</div>
+        <div class="list">${hist.map(({ o, w }) => `
+          <button class="wk-row ${o === mapWeek ? 'sel' : ''}" data-action="mapWeek" data-arg="${o}">
+            <div class="wk-l"><b>${weekLabel(o)}</b><span>${fmtRange(w)} · ${w.visits.length} ${w.visits.length === 1 ? 'tréning' : w.visits.length >= 2 && w.visits.length <= 4 ? 'tréningy' : 'tréningov'}</span></div>
+            <div class="wk-dots">${PARTS.map(p => `<i title="${p.name}" style="background:${w.counts[p.id] ? PART_COLOR[p.id] : 'rgba(240,228,214,.1)'}"></i>`).join('')}</div>
+          </button>`).join('')}
+        </div>`;
     }
     box.querySelectorAll('svg.body').forEach(svg => paintBody(svg, map));
   }
@@ -1596,7 +1703,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         <div><div class="body-wrap">${bodySVG('front')}</div><span>Spredu</span></div>
         <div><div class="body-wrap">${bodySVG('back')}</div><span>Zozadu</span></div>
       </div>
-      <div class="chips scroll-x">${PARTS.map(p => `<button class="chip" data-action="selectPart" data-arg="${p.id}">${p.name}</button>`).join('')}</div>
+      <div class="chips scroll-x part-chips">${PARTS.map(p => `<button class="chip" data-action="selectPart" data-arg="${p.id}">${p.name}</button>`).join('')}</div>
       <div id="bodyInfo" style="margin-top:14px"></div>
     </div>`;
   }
@@ -1605,9 +1712,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function askParts(visitIndex) {
     $('#sheet').innerHTML = `
       <div class="grabber"></div>
-      <div class="plan-name" style="font-size:26px">Čo si dnes trénoval?</div>
+      <div class="plan-name" style="font-size:26px">${(state.visits[visitIndex]?.in || 0) >= startOfDay(Date.now()) ? 'Čo si dnes trénoval?' : `Čo si trénoval ${fmtDate(state.visits[visitIndex].in)}?`}</div>
       <div class="muted">Vyber partie – uvidíš ich potom v mape svalov.</div>
-      <div class="chips" id="pickParts">${PARTS.map(p => `<button class="chip" data-action="togglePart" data-arg="${p.id}">${p.name}</button>`).join('')}</div>
+      <div class="chips" id="pickParts">${PARTS.map(p => `<button class="chip pc ${(state.visits[visitIndex]?.parts || []).includes(p.id) ? 'active' : ''}" style="--pc:${PART_COLOR[p.id]}" data-action="togglePart" data-arg="${p.id}">${p.name}</button>`).join('')}</div>
       <button class="btn btn-primary" data-action="saveParts" data-arg="${visitIndex}">Uložiť</button>
       <button class="btn btn-outline" data-action="closeSheet">Preskočiť</button>`;
     $('#sheetBg').classList.add('show');
@@ -2563,13 +2670,74 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
               <b>${DAY_NAMES[new Date(v.in).getDay()]}</b> <span class="muted">${fmtDate(v.in)}</span>
               <div class="muted">${fmtTime(v.in)} – ${fmtTime(v.out)}</div>
               ${v.parts && v.parts.length
-                ? `<div class="tags">${v.parts.map(p => `<span>${partById(p).name}</span>`).join('')}</div>`
+                ? `<div class="tags" data-action="editParts" data-arg="${v.i}">${v.parts.map(p => `<span style="background:${PART_COLOR[p]}26;color:${PART_COLOR[p]}">${partById(p).name}</span>`).join('')}<span class="tag-edit">upraviť</span></div>`
                 : `<a href="#" class="link small" data-action="editParts" data-arg="${v.i}">+ pridať partie</a>`}
             </div>
             <span class="pill">${fmtDur(v.out - v.in)}</span>
           </div>`).join('') : '<div class="muted">Zatiaľ žiadne tréningy. Prvý vstup ťa čaká! 💪</div>'}
       </div>`;
     updateBody();
+  }
+
+  const INFO_PAGES = ['Obchodné podmienky', 'Ochrana osobných údajov', 'Prevádzkový poriadok'];
+  const ICON = {
+    card: '<svg class="mi-ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18M7 15h4"/></svg>',
+    doc:  '<svg class="mi-ic" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M8 9.5l1.2 1.2L11.5 8.4M8 14.5l1.2 1.2 2.3-2.3M14 10h3M14 15h3"/></svg>',
+    chev: '<svg class="mi-ch" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>',
+  };
+
+  function openSheet(html) {
+    $('#sheet').innerHTML = `<div class="grabber"></div>${html}`;
+    $('#sheet').classList.add('tall');
+    $('#sheetBg').classList.add('show');
+  }
+  const sheetHead = (title, sub = '') => `
+    <div class="card-row">
+      <div><div class="plan-name" style="font-size:24px">${title}</div>${sub ? `<div class="muted">${sub}</div>` : ''}</div>
+      <button class="pl-x" data-action="closeSheet" aria-label="Zavrieť">✕</button>
+    </div>`;
+
+  function renderPayHistory() {
+    const list = [...state.payments].sort((a, b) => b.t - a.t);
+    const year = new Date().getFullYear();
+    const total = list.filter(x => new Date(x.t).getFullYear() === year).reduce((s, x) => s + x.price, 0);
+    openSheet(`${sheetHead('História platieb', 'Všetky platby v aplikácii')}
+      <div class="stats" style="grid-template-columns:1fr 1fr">
+        <div class="card stat"><b>${list.length}</b><span>Platieb</span></div>
+        <div class="card stat"><b>${total} €</b><span>Spolu ${year}</span></div>
+      </div>
+      <div class="card list">
+        ${list.length ? list.map(x => `
+          <button class="menu-item pay-row" data-action="payDetail" data-arg="${x.no}">
+            <div class="pay-l"><b>${x.name}</b><span class="muted">${fmtDate(x.t)} · ${fmtTime(x.t)}</span></div>
+            <div class="pay-r"><b>${x.price} €</b><span class="pill green" style="font-size:10px;padding:3px 8px">Zaplatené</span></div>
+          </button>`).join('') : '<div class="muted" style="padding:10px 0">Zatiaľ žiadne platby.</div>'}
+      </div>
+      <div class="muted" style="font-size:12px;text-align:center">Ukážka – platby nie sú skutočné.</div>`);
+  }
+
+  function renderPayDetail(no) {
+    const x = state.payments.find(p => p.no === no); if (!x) return;
+    const row = (k, v) => `<div class="list-item"><span class="muted">${k}</span><b style="text-align:right">${v}</b></div>`;
+    openSheet(`${sheetHead('Doklad o platbe', x.no)}
+      <div class="card" style="text-align:center">
+        <div class="muted">Suma</div>
+        <div class="big copper" style="font-size:40px">${x.price} €</div>
+        <span class="pill green"><span class="dot"></span>Zaplatené</span>
+      </div>
+      <div class="card list">
+        ${row('Položka', x.name)}
+        ${row('Dátum', `${fmtDate(x.t)} o ${fmtTime(x.t)}`)}
+        ${row('Spôsob platby', `Karta ${x.card}`)}
+        ${row('Číslo dokladu', x.no)}
+        ${row('Predajca', 'VIP GYM, Veterná 7410/18G, Trnava')}
+      </div>
+      <button class="btn btn-outline" data-action="payHistory">‹ Späť na históriu</button>`);
+  }
+
+  function renderInfoPage(i) {
+    openSheet(`${sheetHead(INFO_PAGES[i])}
+      <div class="card info-empty">${ICON.doc}<div class="muted">Text sa pripravuje.</div></div>`);
   }
 
   function renderProfile() {
@@ -2585,6 +2753,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         ${u.phone ? row('Telefón', esc(u.phone)) : ''}
         ${row('Členské ID', u.id)}
       </div>
+      <div class="h-section">Platby</div>
+      <div class="card list menu">
+        <button class="menu-item" data-action="payHistory">${ICON.card}<span>História platieb</span><em>${state.payments.length}</em>${ICON.chev}</button>
+      </div>
       <div class="h-section">Otváracie hodiny</div>
       <div class="card list">
         ${[1, 2, 3, 4, 5, 6, 0].map(d => `<div class="list-item" ${d === new Date().getDay() ? 'style="color:var(--copper-light)"' : ''}><span>${DAY_NAMES[d]}</span><b>${pad(HOURS[d][0])}:00 – ${HOURS[d][1]}:00</b></div>`).join('')}
@@ -2594,6 +2766,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         <div class="list-item"><span class="muted">Adresa</span><b style="text-align:right">Budova ELEKTROMAX<br>Veterná 7410/18G, Trnava</b></div>
         <div class="list-item"><span class="muted">Telefón</span><a class="link" href="tel:+421948418567">0948 418 567</a></div>
         <div class="list-item"><span class="muted">Parkovanie</span><b>Zdarma pri fitku</b></div>
+      </div>
+      <div class="h-section">Informácie</div>
+      <div class="card list menu">
+        ${INFO_PAGES.map((x, i) => `<button class="menu-item" data-action="infoPage" data-arg="${i}">${ICON.doc}<span>${x}</span>${ICON.chev}</button>`).join('')}
       </div>
       <button class="btn btn-outline" data-action="logout">Odhlásiť sa</button>
       <button class="back" style="align-self:center;font-size:12px" data-action="reset">Vymazať demo dáta</button>`;
@@ -2735,6 +2911,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
 
   const actions = {
+    payHistory() { renderPayHistory(); },
+    payDetail(no) { renderPayDetail(no); },
+    infoPage(i) { renderInfoPage(+i); },
     occWeek() { occSel = null; renderOccSheet(); $('#sheet').classList.add('tall'); $('#sheetBg').classList.add('show'); },
     occDay(i) { occSel.di = +i; renderOccSheet(); },
     occHour(h) { occSel.h = +h; renderOccSheet(); },
@@ -2802,6 +2981,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         const g = gymOpenNow();
         if (!g.open) { toast(`Gym je teraz zatvorený (dnes ${pad(g.o)}:00 – ${g.c}:00)`); return; }
         const now = Date.now();
+        state.payments.push(makePayment(p.id, now, state.payments.length + 1));
         state.ticket = { plan: p.id, bought: now, expires: now + TICKET_MS,
                          code: Math.random().toString(36).slice(2, 10).toUpperCase() };
         save(); actions.closeSheet(); renderAll(); showTab('pass');
@@ -2809,12 +2989,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         return;
       }
       const start = isActive(m) ? m.end : Date.now();
+      state.payments.push(makePayment(p.id, Date.now(), state.payments.length + 1));
       state.membership = { plan: p.id, start, end: computeEnd(p, start), ...(p.entries ? { entriesLeft: p.entries } : {}) };
       save(); actions.closeSheet(); renderAll(); showTab('pass');
       toast(`${p.name} zakúpená ✓`);
     },
     selectPart(id) { selectedPart = id; bodyMode = 'demo'; updateBody(); },
-    bodyMode(mode) { bodyMode = mode; updateBody(); },
+    bodyMode(mode) { bodyMode = mode; if (mode === 'map') mapWeek = 0; updateBody(); },
+    mapWeek(o) { mapWeek = Math.max(0, +o); updateBody(); },
     pickMuscle(m) {
       const p = partOfMuscle(m);
       if (p) { selectedPart = p.id; bodyMode = 'demo'; updateBody(); }
