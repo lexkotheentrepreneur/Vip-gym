@@ -27,6 +27,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { height: 100%; background: #100C0D; }
+  /* iOS appka na ploche: bez tohto ostane pod spodnou lištou prázdny pás
+     (iOS ráta výšku okna bez stavového riadku) */
+  html { min-height: calc(100% + env(safe-area-inset-top)); }
   /* appka sa nedá posúvať do strán, zväčšovať ani "pružiť" */
   html, body { overflow: hidden; overscroll-behavior: none; touch-action: pan-y; -webkit-text-size-adjust: 100%; }
   #app, .app-main, #player, .sheet { overflow-x: hidden; }
@@ -456,10 +459,6 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   .grabber { width: 42px; height: 5px; border-radius: 9px; background: rgba(240,228,214,.2); align-self: center; }
 
   /* spodná lišta */
-  /* iOS appka na ploche (black-translucent) hlási výšku okna bez stavového riadku,
-     takže prvky so "bottom: 0" visia nad spodkom displeja – posunieme ich o rozdiel */
-  #app .tabbar, body #auth { bottom: calc(-1 * var(--ios-gap, 0px)); }
-  #app, .sheet-bg, #player { bottom: calc(-1 * var(--ios-gap, 0px)) !important; }
   .tabbar {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
     display: grid; grid-template-columns: repeat(5, 1fr);
@@ -901,22 +900,6 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 <div class="toast" id="toast"></div>
 
 <script>
-  // oprava spodnej medzery v iOS appke pridanej na plochu
-  function fixIosGap() {
-    const standalone = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
-    let gap = 0;
-    if (standalone && /iPhone|iPad|iPod/.test(navigator.userAgent)) {
-      const portrait = matchMedia('(orientation: portrait)').matches;
-      const full = portrait ? Math.max(screen.height, screen.width) : Math.min(screen.height, screen.width);
-      gap = Math.max(0, full - window.innerHeight);
-      if (gap > 120) gap = 0;                       // nereálna hodnota = nič neopravujeme
-    }
-    document.documentElement.style.setProperty('--ios-gap', gap + 'px');
-  }
-  fixIosGap();
-  addEventListener('resize', fixIosGap);
-  addEventListener('orientationchange', () => setTimeout(fixIosGap, 300));
-
   const stage   = document.getElementById('stage');
   const glow    = document.getElementById('glow');
   const tagline = document.getElementById('tagline');
