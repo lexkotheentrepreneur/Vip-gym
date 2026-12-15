@@ -456,6 +456,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   .grabber { width: 42px; height: 5px; border-radius: 9px; background: rgba(240,228,214,.2); align-self: center; }
 
   /* spodná lišta */
+  /* iOS appka na ploche (black-translucent) hlási výšku okna bez stavového riadku,
+     takže prvky so "bottom: 0" visia nad spodkom displeja – posunieme ich o rozdiel */
+  #app .tabbar, body #auth { bottom: calc(-1 * var(--ios-gap, 0px)); }
+  #app, .sheet-bg, #player { bottom: calc(-1 * var(--ios-gap, 0px)) !important; }
   .tabbar {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
     display: grid; grid-template-columns: repeat(5, 1fr);
@@ -897,6 +901,22 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 <div class="toast" id="toast"></div>
 
 <script>
+  // oprava spodnej medzery v iOS appke pridanej na plochu
+  function fixIosGap() {
+    const standalone = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+    let gap = 0;
+    if (standalone && /iPhone|iPad|iPod/.test(navigator.userAgent)) {
+      const portrait = matchMedia('(orientation: portrait)').matches;
+      const full = portrait ? Math.max(screen.height, screen.width) : Math.min(screen.height, screen.width);
+      gap = Math.max(0, full - window.innerHeight);
+      if (gap > 120) gap = 0;                       // nereálna hodnota = nič neopravujeme
+    }
+    document.documentElement.style.setProperty('--ios-gap', gap + 'px');
+  }
+  fixIosGap();
+  addEventListener('resize', fixIosGap);
+  addEventListener('orientationchange', () => setTimeout(fixIosGap, 300));
+
   const stage   = document.getElementById('stage');
   const glow    = document.getElementById('glow');
   const tagline = document.getElementById('tagline');
@@ -1771,44 +1791,46 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       dy: 14, pose: p => ({ hip: [88, 138], torso: -95, arm: { hand: [lerp(100, 128, p), 99], bend: 1 }, legs: [{ th: 4, sh: 92 }] }),
       eq: f => seatUpright() + handle(f.hand) + line([f.hand[0], f.hand[1]], [f.hand[0] + 6, 70], 2) + line([150, 40], [150, 168], 3) },
     fly: { lab: ['Spájanie rúk', 'Otváranie'],
-      dy: 14, pose: p => ({ hip: [88, 138], torso: -95, arm: { hand: [lerp(78, 124, p), 93], bend: 1 }, legs: [{ th: 4, sh: 92 }] }),
+      dy: 14, pose: p => ({ hip: [88, 138], torso: -95, arm: { reach: 4, k: lerp(.38, 1, Math.sin(p * Math.PI / 2)), flex: 7 }, legs: [{ th: 4, sh: 92 }] }),
       eq: f => seatUpright() + handle(f.hand) + line([f.elbow[0], f.elbow[1] - 4], [f.elbow[0], f.elbow[1] + 4], 4) },
     incline: { lab: ['Tlak hore', 'Spúšťanie dole'],
-      pose: p => ({ hip: [126, 138], torso: -148, arm: { hand: [lerp(98, 112, p), lerp(98, 70, p)], bend: 1 }, legs: [{ foot: [150, 180], bend: -1 }] }),
+      pose: p => ({ hip: [126, 138], torso: -148, arm: { hand: [93, lerp(106, 72.5, p)], bend: 1 }, legs: [{ foot: [150, 180], bend: -1 }] }),   // činky idú kolmo hore a dole
       eq: f => line([132, 144], [80, 112], 6) + line([120, 148], [120, 182], 3) + line([92, 122], [92, 182], 3) + db(f.hand) },
     pulldown: { lab: ['Ťah dole', 'Návrat hore'],
-      dy: 14, pose: p => ({ hip: [92, 138], torso: lerp(-96, -104, p), arm: { hand: [lerp(94, 102, p), lerp(54, 92, p)], bend: -1 }, legs: [{ th: 4, sh: 92 }] }),
+      dy: 14, pose: p => ({ hip: [92, 138], torso: lerp(-96, -104, p), arm: { fn: sh => { const hand = [sh[0] + 9, lerp(sh[1] - 41, sh[1] - 2, p)]; const el = [lerp(sh[0] + 6, sh[0] - 4, p), lerp(sh[1] - 21, sh[1] + 16, p)]; return [el, hand]; } }, legs: [{ th: 4, sh: 92 }] }),
       eq: f => rect(78, 141, 30, 6) + line([92, 147], [92, 168], 3) + rect(110, 128, 14, 6, 3) + cable([100, -6], f.hand) + `<circle class="handle" cx="100" cy="-6" r="4"/>` + line([f.hand[0] - 14, f.hand[1]], [f.hand[0] + 14, f.hand[1]], 2.5) },
     row: { lab: ['Príťah k telu', 'Uvoľnenie'],
-      pose: p => ({ hip: [80, 140], torso: lerp(-82, -94, p), arm: { hand: [lerp(126, 102, p), 104], bend: 1 }, legs: [{ foot: [128, 166], bend: -1 }] }),
+      pose: p => ({ hip: [80, 140], torso: lerp(-82, -94, p), arm: { fn: sh => { const hand = [lerp(124, sh[0] + 7, p), lerp(104, 112, p)]; const el = [lerp((sh[0] + hand[0]) / 2 + 2, sh[0] - 16, p), lerp((sh[1] + hand[1]) / 2 + 4, sh[1] + 14, p)]; return [el, hand]; } }, legs: [{ foot: [128, 166], bend: -1 }] }),
       eq: f => rect(64, 143, 32, 6) + line([80, 149], [80, 182], 3) + rect(110, 108, 8, 22, 3) + cable(f.hand, [182, 104]) + handle(f.hand) + line([132, 150], [132, 182], 3) + rect(126, 150, 8, 20, 2) },
     dbRow: { lab: ['Príťah hore', 'Spúšťanie dole'],
-      pose: p => ({ hip: [78, 112], torso: -18, arm: { hand: [lerp(122, 110, p), lerp(146, 112, p)], bend: -1 }, legs: [{ foot: [86, 180], bend: -1 }] }),
+      dy: 14, pose: p => ({ hip: [78, 112], torso: -18, arm: { hand: [lerp(120, 111, p), lerp(141, 114, p)], bend: 1 }, legs: [{ foot: [86, 180], bend: -1 }] }),
       eq: f => db(f.hand) },
     hyper: { lab: ['Vzpriamenie', 'Predklon'],
       pose: p => ({ hip: [100, 118], torso: lerp(72, -6, p), arm: { toTorso: .82, fwd: 7, bend: 1 }, legs: [{ th: 172, sh: 174 }] }),
       eq: f => line([86, 126], [112, 120], 7) + line([96, 124], [70, 182], 3) + rect(42, 118, 8, 10, 3) + line([46, 128], [52, 182], 3) },
     ohp: { lab: ['Tlak hore', 'Spúšťanie dole'],
-      dy: 14, pose: p => ({ hip: [90, 138], torso: -92, arm: { hand: [97, lerp(92, 52, p)], bend: 1 }, legs: [{ th: 4, sh: 92 }] }),
+      dy: 14, pose: p => ({ hip: [90, 138], torso: -92, arm: { fn: sh => { const hand = [sh[0] + 8, lerp(sh[1] - 6, sh[1] - 43, p)]; return [[hand[0] - 1, hand[1] + lerp(20, 21, p)], hand]; } }, legs: [{ th: 4, sh: 92 }] }),
       eq: f => seatUpright(90) + handle(f.hand) + line([f.hand[0], f.hand[1]], [f.hand[0] + 18, f.hand[1]], 2) + line([118, 20], [118, 168], 3) },
-    lateral: { lab: ['Upaženie hore', 'Spúšťanie dole'],
-      pose: p => ({ hip: [95, 104], torso: -90, arm: { ua: lerp(84, 4, p), fa: lerp(86, 0, p) }, legs: [{ foot: [99, 180], bend: -1 }] }),
-      eq: f => db(f.hand) },
-    revfly: { lab: ['Roztiahnutie', 'Návrat'],
-      dy: 14, pose: p => ({ hip: [86, 138], torso: -78, arm: { hand: [lerp(134, 100, p), lerp(96, 90, p)], bend: 1 }, legs: [{ th: 4, sh: 92 }] }),
-      eq: f => seatUpright(86) + rect(108, 96, 7, 26, 3) + handle(f.hand) },
+    lateral: { lab: ['Upaženie hore', 'Spúšťanie dole'], view: 'front',
+      flat: p => ({ phi: lerp(10, 86, p), k: 1 }),
+      hand: (h, sg) => `<rect x="${(h[0] - 7).toFixed(1)}" y="${(h[1] - 16).toFixed(1)}" width="14" height="32" rx="4" fill="#1a1415" stroke="#B5652E" stroke-width="3"/>`,
+      eq: () => '' },
+    revfly: { lab: ['Roztiahnutie', 'Návrat'], view: 'back', seated: true,
+      flat: p => ({ phi: 86, k: lerp(.3, 1, Math.sin(p * Math.PI / 2)) }),
+      hand: (h, sg) => `<rect x="${(h[0] - 6).toFixed(1)}" y="${(h[1] - 22).toFixed(1)}" width="12" height="44" rx="5" fill="#2a2223" stroke="#B5652E" stroke-width="3"/>`,
+      eq: () => line([100, 6], [100, 60], 7) + rect(62, 107, 76, 9, 4) + line([100, 116], [100, 182], 4) + line([84, 182], [116, 182], 4) },
     facepull: { lab: ['Ťah k tvári', 'Uvoľnenie'],
-      pose: p => ({ hip: [92, 104], torso: -96, arm: { hand: [lerp(138, 104, p), lerp(68, 56, p)], bend: -1 }, legs: [{ foot: [100, 180], bend: -1 }] }),
-      eq: f => cable(f.hand, [186, 62]) + line([186, 30], [186, 182], 3) + handle(f.hand) },
+      dy: 22, pose: p => ({ hip: [92, 104], torso: -96, arm: { fn: sh => { const hand = [lerp(sh[0] + 42, sh[0] + 13, p), lerp(sh[1] - 2, sh[1] - 12, p)]; const el = [lerp(sh[0] + 21, sh[0] - 7, p), lerp(sh[1] + 1, sh[1] - 9, p)]; return [el, hand]; } }, legs: [{ foot: [100, 180], bend: -1 }] }),
+      eq: f => cable(f.hand, [186, 62]) + line([186, 30], [186, 160], 3) + handle(f.hand) },
     curl: { lab: ['Zdvih hore', 'Spúšťanie dole'],
-      pose: p => ({ hip: [95, 104], torso: -90, arm: { ua: 93, fa: lerp(88, -58, p) }, legs: [{ foot: [99, 180], bend: -1 }] }),
+      dy: 22, pose: p => ({ hip: [95, 104], torso: -90, arm: { ua: 93, fa: lerp(88, -58, p) }, legs: [{ foot: [99, 180], bend: -1 }] }),
       eq: f => db(f.hand) },
     scott: { lab: ['Zdvih hore', 'Spúšťanie dole'],
       dy: 14, pose: p => ({ hip: [90, 138], torso: -84, arm: { ua: 52, fa: lerp(46, -76, p) }, legs: [{ th: 4, sh: 92 }] }),
       eq: f => rect(76, 141, 28, 6) + line([90, 147], [90, 168], 3) + line([f.shoulder[0] + 5, f.shoulder[1] + 10], [f.elbow[0] + 4, f.elbow[1] + 6], 5) + line([124, 112], [124, 168], 3) + plate(f.hand, 6) },
     pushdown: { lab: ['Tlak dole', 'Návrat hore'],
-      pose: p => ({ hip: [90, 104], torso: -84, arm: { ua: 97, fa: lerp(-48, 86, p) }, legs: [{ foot: [100, 180], bend: -1 }] }),
-      eq: f => cable([124, 10], f.hand) + `<circle class="handle" cx="124" cy="10" r="4"/>` + line([f.hand[0] - 5, f.hand[1]], [f.hand[0] + 7, f.hand[1]], 3) },
+      dy: 22, pose: p => ({ hip: [90, 104], torso: -84, arm: { ua: 97, fa: lerp(-48, 86, p) }, legs: [{ foot: [100, 180], bend: -1 }] }),
+      eq: f => cable([124, -6], f.hand) + `<circle class="handle" cx="124" cy="-6" r="4"/>` + line([f.hand[0] - 5, f.hand[1]], [f.hand[0] + 7, f.hand[1]], 3) },
     french: { lab: ['Vystretie hore', 'Spúšťanie za hlavu'],
       pose: p => ({ hip: [124, 130], torso: 180, arm: { ua: -100, fa: lerp(-215, -96, p) }, legs: [{ foot: [144, 178], bend: -1 }] }),
       eq: f => benchFlat(60, 142, 135) + plate(f.hand, 7) },
@@ -1816,8 +1838,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       dy: 14, pose: p => ({ hip: [92, 138], torso: -90, arm: { hand: [102, lerp(106, 136, p)], bend: 1 }, legs: [{ th: 4, sh: 92 }] }),
       eq: f => seatUpright(92) + handle(f.hand) + line([f.hand[0], f.hand[1]], [f.hand[0] + 14, f.hand[1] - 2], 2) },
     crunch: { lab: ['Skrčenie', 'Návrat'],
-      dy: 12, pose: p => ({ hip: [90, 140], torso: lerp(-96, -56, p), arm: { toTorso: .86, fwd: 8, bend: 1 }, legs: [{ th: 4, sh: 92 }] }),
-      eq: f => rect(74, 143, 30, 6) + line([88, 149], [88, 170], 3) + rect(f.shoulder[0] + 4, f.shoulder[1] - 2, 6, 12, 3) },
+      dy: 12, pose: p => ({ hip: [90, 140], torso: lerp(-96, -56, p), arm: { fn: (sh, f) => {
+        const d = fromAng([0, 0], f.torsoAng, 1), n = fromAng([0, 0], f.torsoAng + 90, 1);
+        return [[sh[0] - d[0] * 14 + n[0] * 14, sh[1] - d[1] * 14 + n[1] * 14], [sh[0] + d[0] * 4 + n[0] * 8, sh[1] + d[1] * 4 + n[1] * 8]]; } }, legs: [{ th: 4, sh: 92 }] }),
+      eq: f => rect(74, 143, 30, 6) + line([88, 149], [88, 170], 3) + line(f.hand, [f.hand[0] + (f.hand[0] - f.elbow[0]) * .5, f.hand[1] + (f.hand[1] - f.elbow[1]) * .5], 3) + handle(f.hand) },
     decline: { lab: ['Sed hore', 'Spúšťanie dole'],
       pose: p => ({ hip: [118, 110], torso: lerp(161, 258, p), arm: { toTorso: .86, fwd: -9, bend: -1 }, legs: [{ th: -24, sh: 66 }] }),
       eq: f => line([148, 110], [38, 147], 7) + line([136, 114], [138, 182], 3) + line([60, 140], [58, 182], 3)
@@ -1826,11 +1850,34 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       pose: p => ({ hip: [96, 108], torso: -90, arm: { ua: -90, fa: -90 }, legs: [{ th: lerp(94, -2, p), sh: lerp(94, 8, p) }] }),
       eq: () => line([70, 22], [130, 22], 3) + line([70, 22], [70, 182], 2) + line([130, 22], [130, 182], 2) },
     plank: { lab: ['Drž', 'Drž'], hold: true,
-      pose: p => ({ flip: true, hip: [116, 148 + Math.sin(p * Math.PI * 2)], torso: 184, arm: { ua: 92, fa: 178 }, legs: [{ th: 4, sh: 3 }] }),
+      dy: 11, pose: p => ({ flip: true, hip: [116, 148 + Math.sin(p * Math.PI * 2)], torso: 184, arm: { ua: 92, fa: 178 }, legs: [{ th: 11, sh: 14 }] }),
       eq: () => '' },
-    twist: { lab: ['Rotácia', 'Rotácia späť'],
-      pose: p => ({ hip: [92, 168], torso: -58, arm: { hand: [lerp(112, 128, p), lerp(130, 124, p)], bend: 1 }, legs: [{ th: -32, sh: 22 }] }),
-      eq: f => plate(f.hand, 7) },
+    twist: { lab: ['Rotácia doprava', 'Rotácia doľava'], view: 'front', seated: true, dy: 70,
+      flat: p => {
+        const th = lerp(-40, 40, p) * Math.PI / 180, c = Math.cos(th), sh = Math.sin(th) * 24;
+        // otočenie trupu: zúženie (pohľad z boku na plecia) + posun hornej časti do strany
+        const tn = -sh / 142;                                // posun pliec do strany, boky ostávajú na mieste
+        const tf = ([x, y]) => [100 + c * (x - 100) + tn * (y - 232), y];
+        return { th, tf, body: `translate(100 232) skewX(${(Math.atan(tn) * 180 / Math.PI).toFixed(2)}) scale(${c.toFixed(3)} 1) translate(-100 -232)` };
+      },
+      arms: (st, tf) => {
+        const s = Math.sin(st.th);
+        const hand = tf([100 + s * 52, 150]);
+        let out = '';
+        [-1, 1].forEach(sg => {
+          const sh = tf([sg < 0 ? 59 : 141, 90]);
+          const el = [sh[0] + sg * 6 + s * 10, 150];
+          out += limb(sh, el, 25, 18, AC.purple)
+              + `<path class="mu" fill="${AC.green}" d="${toWorld(sh, el, [25, 18], 'M.35 .55 Q.65 1.0 .95 .55 Q.7 .4 .35 .55 Z', sg).d}"/>`
+              + limb(el, [hand[0] - sg * 10, hand[1]], 19, 15, AC.green)
+              + `<path class="mu" fill="${AC.mauve}" d="${toWorld(sh, el, [30, 22], 'M-.18 -.9 Q-.3 0 -.18 .9 Q.2 1.1 .48 .5 Q.55 0 .48 -.5 Q.2 -1.1 -.18 -.9 Z', sg).d}"/>`;
+        });
+        out += `<circle cx="${hand[0].toFixed(1)}" cy="${hand[1].toFixed(1)}" r="20" fill="#1a1415" stroke="#B5652E" stroke-width="4"/>
+                <circle cx="${hand[0].toFixed(1)}" cy="${hand[1].toFixed(1)}" r="6" fill="#B5652E"/>`;
+        [-1, 1].forEach(sg => { out += `<ellipse cx="${(hand[0] - sg * 13).toFixed(1)}" cy="${(hand[1] + 2).toFixed(1)}" rx="8" ry="10" fill="${AC.skin}" filter="url(#clayV)"/>`; });
+        return out;
+      },
+      eq: () => rect(48, 106, 104, 6, 3) },
     legpress: { lab: ['Tlak nohami', 'Návrat'],
       pose: p => ({ hip: [80, 140], torso: -142, arm: { hand: [90, 138], bend: 1 }, legs: [{ foot: [lerp(104, 134, p), lerp(118, 92, p)], bend: -1 }] }),
       eq: f => line([86, 146], [44, 112], 6) + line([70, 148], [70, 182], 3) + line([f.foot[0] - 8, f.foot[1] - 12], [f.foot[0] + 8, f.foot[1] + 12], 5) + line([96, 156], [170, 70], 2) },
@@ -1841,26 +1888,27 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       pose: p => ({ flip: true, hip: [112, 126], torso: 180, arm: { hand: [52, 134], bend: -1 }, legs: [{ th: 0, sh: lerp(0, -96, p) }] }),
       eq: f => benchFlat(46, 140, 132) + rect(f.ankle[0] - 4, f.ankle[1] - 3, 8, 7, 3) },
     squat: { lab: ['Vstávanie hore', 'Drep dole'],
-      pose: p => ({ hip: [lerp(76, 104, p), lerp(150, 128, p)], torso: lerp(-50, -86, p), arm: { toShoulder: [-6, -2], bend: 1 }, legs: [{ foot: [108, 180], bend: -1 }] }),
+      pose: p => { const K = [114.5, 155], a = lerp(181, 262, p) * Math.PI / 180;
+        return { hip: [K[0] + Math.cos(a) * 27, K[1] + Math.sin(a) * 27], torso: lerp(-48, -86, p), arm: { toShoulder: [-5, -3], bend: -1 }, legs: [{ knee: K, ankle: [108, 179.5] }] }; },
       eq: f => plate([f.shoulder[0] - 3, f.shoulder[1] - 2], 12) },
     hipthrust: { lab: ['Zdvih bokov', 'Spúšťanie'],
-      pose: p => { const hip = [lerp(96, 104, p), lerp(152, 124, p)], sho = [62, 128]; return { hip, torso: angOf(hip, sho), arm: { hand: [hip[0] - 4, hip[1] - 6], bend: 1 }, legs: [{ foot: [128, 180], bend: -1 }] }; },
-      eq: f => rect(34, 128, 30, 8) + line([40, 136], [40, 182], 3) + plate([f.hip[0], f.hip[1] - 8], 11) },
+      pose: p => { const hip = [lerp(95, 102, p), lerp(171, 151, p)], sho = [60, 149]; return { hip, torso: angOf(hip, sho), arm: { hand: [hip[0] - 3, hip[1] - 7], bend: 1 }, legs: [{ foot: [130, 179], bend: -1 }] }; },
+      eq: f => rect(26, 151, 40, 8, 3) + line([36, 159], [36, 182], 3) + line([58, 159], [58, 182], 3) + plate([f.hip[0], f.hip[1] - 8], 11) },
     kickback: { lab: ['Kop vzad', 'Návrat'],
-      pose: p => ({ hip: [96, 108], torso: -32, arm: { hand: [140, 94], bend: 1 }, legs: [{ foot: [102, 180], bend: -1 }, { th: lerp(100, 168, p), sh: lerp(130, 175, p) }] }),
-      eq: f => handle([140, 94]) + line([140, 94], [146, 182], 3) },
+      dy: 18, pose: p => ({ hip: [96, 108], torso: -32, arm: { hand: [140, 94], bend: 1 }, legs: [{ foot: [102, 180], bend: -1 }, { th: lerp(100, 168, p), sh: lerp(130, 175, p) }] }),
+      eq: f => handle([140, 94]) + line([140, 94], [146, 164], 3) },
     bulgarian: { lab: ['Vstávanie', 'Drep dole'],
-      pose: p => ({ hip: [lerp(84, 98, p), lerp(148, 128, p)], torso: -82, arm: { ua: 92, fa: 92 }, legs: [{ foot: [112, 180], bend: -1 }, { foot: [50, 142], bend: 1 }] }),
+      pose: p => ({ hip: [92, lerp(150, 128, p)], torso: lerp(-80, -86, p), arm: { ua: 92, fa: 92 }, legs: [{ foot: [118, 179], bend: -1 }, { foot: [50, 141], toe: [42, 141], bend: 1 }] }),
       eq: f => rect(30, 143, 30, 7) + line([45, 150], [45, 182], 3) + db(f.hand) },
     rdl: { lab: ['Vzpriamenie', 'Predklon'],
-      pose: p => ({ hip: [lerp(80, 95, p), lerp(110, 104, p)], torso: lerp(-16, -88, p), arm: { down: 40, bend: 1 }, legs: [{ foot: [100, 180], bend: -1 }] }),
+      dy: 18, pose: p => ({ hip: [lerp(80, 95, p), lerp(110, 104, p)], torso: lerp(-16, -88, p), arm: { hand: [lerp(104, 99, p), lerp(137, 103, p)], bend: 1 }, legs: [{ foot: [100, 180], bend: -1 }] }),
       eq: f => plate(f.hand) },
     calfStand: { lab: ['Výpon hore', 'Spúšťanie'],
-      pose: p => ({ hip: [96, lerp(104, 96, p)], torso: -90, arm: { toShoulder: [4, -4], bend: 1 }, legs: [{ foot: [98, lerp(174, 166, p)], toe: [112, 178], bend: -1 }] }),
-      eq: f => rect(104, 178, 30, 6) + rect(f.shoulder[0] - 2, f.shoulder[1] - 6, 18, 5, 2) + line([132, 10], [132, 182], 3) },
+      pose: p => ({ hip: [97, lerp(124.5, 116.5, p)], torso: -90, arm: { toShoulder: [4, -4], bend: 1 }, legs: [{ foot: [99, lerp(176.5, 168.5, p)], toe: [111, 176.5], bend: -1 }] }),
+      eq: f => rect(104, 176.5, 34, 5.5, 1.5) + rect(f.shoulder[0] - 2, f.shoulder[1] - 6, 18, 5, 2) + line([136, 10], [136, 182], 3) },
     calfSeat: { lab: ['Výpon hore', 'Spúšťanie'],
-      pose: p => ({ hip: [80, 140], torso: -94, arm: { hand: [104, 136], bend: 1 }, legs: [{ th: lerp(2, -10, p), sh: lerp(88, 80, p), toe: [118, 178] }] }),
-      eq: f => rect(64, 143, 30, 6) + line([78, 149], [78, 182], 3) + rect(f.knee[0] - 8, f.knee[1] - 8, 16, 5, 2) + rect(108, 178, 20, 5) },
+      pose: p => ({ hip: [80, 150], torso: -94, arm: { hand: [100, lerp(141, 136, p)], bend: 1 }, legs: [{ th: lerp(0, -12, p), sh: lerp(89, 92, p), toe: [119, 177] }] }),
+      eq: f => rect(62, 153, 32, 6) + line([76, 159], [76, 182], 3) + rect(f.knee[0] - 9, f.knee[1] - 9, 18, 5, 2) + rect(110, 177, 22, 5) },
   };
 
   /* ---------- cviky: šablóna + svaly s % zaťaženia [hore, dole] ----------
@@ -1913,7 +1961,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     f.flip = pose.flip ? -1 : 1;   // ležanie na bruchu: predná strana tela smeruje dole
 
     const a = pose.arm;
-    if (a.ua != null) { f.elbow = fromAng(f.shoulder, a.ua, L.ua); f.hand = fromAng(f.elbow, a.fa, L.fa); }
+    if (a.fn) { [f.elbow, f.hand] = a.fn(f.shoulder, f); }
+    else if (a.reach != null) {
+      // ruka takmer vystretá v jednej rovine; k = skrátenie pri pohľade zboku (ruka smeruje do strany),
+      // flex = mierne pokrčenie lakťa smerom dole (nikdy nie dozadu)
+      f.elbow = fromAng(f.shoulder, a.reach + a.flex, L.ua * a.k);
+      f.hand = fromAng(f.elbow, a.reach - a.flex, L.fa * a.k);
+    }
+    else if (a.ua != null) { f.elbow = fromAng(f.shoulder, a.ua, L.ua); f.hand = fromAng(f.elbow, a.fa, L.fa); }
     else {
       let target = a.hand;
       if (a.toTorso != null) { const pt = fromAng(pose.hip, pose.torso, L.torso * a.toTorso); const n = fromAng([0, 0], pose.torso + 90, 1); target = [pt[0] - n[0] * a.fwd, pt[1] - n[1] * a.fwd]; }
@@ -1924,7 +1979,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
     f.legs = pose.legs.map(lg => {
       const o = {};
-      if (lg.th != null) { o.knee = fromAng(pose.hip, lg.th, L.th); o.ankle = fromAng(o.knee, lg.sh, L.sh); }
+      if (lg.knee) { o.knee = lg.knee; o.ankle = lg.ankle; }                       // pevné koleno a členok
+      else if (lg.th != null) { o.knee = fromAng(pose.hip, lg.th, L.th); o.ankle = fromAng(o.knee, lg.sh, L.sh); }
       else [o.knee, o.ankle] = ik(pose.hip, lg.foot, L.th, L.sh, lg.bend);
       o.toe = lg.toe || [o.ankle[0] + 9, o.ankle[1] + 1];
       return o;
@@ -2341,6 +2397,97 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   const groupOf = name => /prsný/.test(name) ? 'pecs' : /delt/i.test(name) ? 'delts' : /Triceps/.test(name) ? 'triceps'
     : /Biceps/.test(name) ? 'biceps' : /brušn|Brucho/.test(name) ? 'abs' : null;
 
+
+
+  /* =====================================================================
+     POHĽAD SPREDU / ZOZADU (upažovanie, zadný delt)
+     postava z anatomickej kresby (ANAT), ruky sa hýbu v rovine obrazu
+     súradnice postavy: 0–200 × 0–430 → prevedené do pódia 200 × 200
+     ===================================================================== */
+  const FLAT = { s: .38, tx: 62, ty: 20.1 };
+  const A2S = ([x, y]) => [FLAT.tx + FLAT.s * x, FLAT.ty + FLAT.s * y];
+  const ARM_SKIP = ['biceps', 'forearms', 'triceps'];
+  const FL = { ua: 64, fa: 74, hand: 26, sh: [59, 90] };    // dĺžky ruky a rameno (ľavá strana)
+
+  function flatFigureSVG(side, seated) {
+    const one = (g, c, d) => `<path class="fm" data-g="${g || ''}" data-c="${c}" fill="${c}" filter="url(#clayT)" d="${d}"/>`;
+    const list = ANAT[side].filter(m => !ARM_SKIP.includes(m[0]));
+    const muscles = list.map(([g, c, d]) => one(g, c, d) + one(g, c, mirrorD(d))).join('');
+    const labels = list.filter(m => m[3]).map(([g, c, d, lab, [x, y]]) =>
+      `<text x="${x}" y="${y}">${lab}</text><text x="${200 - x}" y="${y}">${lab}</text>`).join('');
+    const ears = side === 'front' ? `<ellipse class="t-head" cx="83.5" cy="34" rx="2.6" ry="5.5"/><ellipse class="t-head" cx="116.5" cy="34" rx="2.6" ry="5.5"/>` : '';
+    const clip = seated ? `<clipPath id="flatClip"><rect x="-50" y="-20" width="300" height="252"/></clipPath>` : '';
+    return `${clip}<g id="plFlatBody"><g ${seated ? 'clip-path="url(#flatClip)"' : ''}>
+      <g filter="url(#clayT)">
+        <path class="t-skin" d="${SIL_TOP}"/><path class="t-skin" d="${mirrorD(SIL_TOP)}"/>
+        <path class="t-head" d="${HEAD}"/><path class="t-head" d="${mirrorD(HEAD)}"/>${ears}
+      </g>
+      ${muscles}
+      <g class="t-fib">${ANAT_LINES[side]}${mirrorD(ANAT_LINES[side])}</g>
+      <g class="t-lab">${labels}</g></g></g>
+      <g id="plFlatArms"></g>`;
+  }
+
+  // ruky: phi = upaženie od zvislej polohy (°), k = skrátenie (ruka smeruje od/ku kamere)
+  function flatArms(side, phi, k, deltA, eqHand) {
+    let s = '';
+    const rad = phi * Math.PI / 180;
+    [-1, 1].forEach(sg => {
+      const sh = sg < 0 ? FL.sh : [200 - FL.sh[0], FL.sh[1]];
+      const dir = [sg * Math.sin(rad), Math.cos(rad)];
+      const flex = 5 * Math.PI / 180;                        // lakeť mierne pokrčený, v rovine ruky
+      const dir2 = [sg * Math.sin(rad - flex), Math.cos(rad - flex)];
+      const el = [sh[0] + dir[0] * FL.ua * k, sh[1] + dir[1] * FL.ua * k];
+      const wr = [el[0] + dir2[0] * FL.fa * k, el[1] + dir2[1] * FL.fa * k];
+      const hd = [wr[0] + dir2[0] * FL.hand * .55 * k, wr[1] + dir2[1] * FL.hand * .55 * k];
+      const main = side === 'front' ? AC.purple : AC.blue;          // biceps spredu, triceps zozadu
+      s += limb(sh, el, 25, 18, main);
+      s += `<path class="mu" fill="${side === 'front' ? AC.green : AC.purple}" d="${toWorld(sh, el, [25, 18], 'M.35 .55 Q.65 1.0 .95 .55 Q.7 .4 .35 .55 Z', sg).d}"/>`;
+      s += limb(el, wr, 19, 12, side === 'front' ? AC.green : AC.mauve);
+      s += `<path class="mu" fill="${side === 'front' ? AC.pink : AC.blue}" d="${toWorld(el, wr, [19, 12], 'M.05 -.1 Q.4 -.75 .95 -.2 Q.5 .2 .05 -.1 Z', sg).d}"/>`;
+      // deltový sval na ramene (farbí sa podľa zaťaženia)
+      const dc = deltA ? tint(AC.mauve, heatRGB(deltA), .3 + .65 * deltA) : AC.mauve;
+      s += `<path class="mu" fill="${dc}" d="${toWorld(sh, el, [30, 22], 'M-.18 -.9 Q-.3 0 -.18 .9 Q.2 1.1 .48 .5 Q.55 0 .48 -.5 Q.2 -1.1 -.18 -.9 Z', sg).d}"/>`;
+      s += `<path class="mu-sh" d="${toWorld(sh, el, [30, 22], 'M-.18 -.9 Q-.3 0 -.18 .9 Q.2 1.1 .48 .5 Q.55 0 .48 -.5 Q.2 -1.1 -.18 -.9 Z', sg).d}"/>`;
+      s += `<ellipse cx="${hd[0].toFixed(1)}" cy="${hd[1].toFixed(1)}" rx="${(8 * Math.max(.6, k)).toFixed(1)}" ry="${(11 * Math.max(.6, k)).toFixed(1)}" fill="${AC.skin}" filter="url(#clayV)"/>`;
+      if (eqHand) s += eqHand(hd, sg, k);
+    });
+    return s;
+  }
+
+  // zafarbenie svalov postavy podľa percent (prekreslí len pri zmene)
+  function paintFlat(groupPct) {
+    document.querySelectorAll('#plFlat .fm').forEach(el => {
+      const g = el.dataset.g, a = groupPct[g];
+      const key = a == null ? 'dim' : Math.round(a * 50);
+      if (el._k === key) return;
+      el._k = key;
+      el.style.fill = a == null ? mixHex(el.dataset.c, '#5a5152', .45) : tint(el.dataset.c, heatRGB(a), .3 + .65 * a);
+    });
+  }
+  const flatGroup = (name, side) => /Šikmé/.test(name) ? 'obliques' : /Priamy brušný|Priečny/.test(name) ? 'abs' : /Stredný delt|Predný delt/.test(name) ? 'delts' : /Zadný delt|Rotátorová/.test(name) ? (side === 'back' ? 'reardelts' : 'delts')
+    : /Trapéz|Romboidy/.test(name) ? 'traps' : null;
+  const FLAT_SPOT = {
+    front: [[/Stredný delt/, [47, 94]], [/Predný delt/, [62, 84]], [/Trapéz/, [80, 68]], [/Šikmé/, [74, 168]], [/Priamy brušný/, [93, 178]], [/iliopsoas/, [82, 214]]],
+    back:  [[/Zadný delt/, [52, 98]], [/Romboidy/, [90, 112]], [/Trapéz/, [91, 84]], [/Rotátorová/, [76, 110]]],
+  };
+
+  // jeden snímok pre pohľad spredu/zozadu – vracia ťažiská svalov (pre čísla) v súradniciach pódia
+  function drawFlatFrame(tpl, p, pcts, ex) {
+    const st = tpl.flat(p);
+    const gp = {};
+    ex.m.forEach((mm, i) => { const g = flatGroup(mm.n, tpl.view); if (g) gp[g] = Math.max(gp[g] || 0, pcts[i] / 100); });
+    paintFlat(gp);
+    const deltA = tpl.view === 'front' ? gp.delts : gp.reardelts;
+    const T2 = st.tf || (pt => pt);                         // pohyb tela (otočenie do strán)
+    const body = $('#plFlatBody');
+    if (st.body) body.setAttribute('transform', st.body); else body.removeAttribute('transform');
+    $('#plFlatArms').innerHTML = tpl.arms ? tpl.arms(st, T2) : flatArms(tpl.view, st.phi, st.k, deltA, tpl.hand);
+    const centers = {};
+    ex.m.forEach((mm, i) => { const sp = FLAT_SPOT[tpl.view].find(([re]) => re.test(mm.n)); if (sp) centers[i] = A2S(T2(sp[1])); });
+    return centers;
+  }
+
   function topSceneSVG() {
     const one = (g, c, d) => `<path class="tm" data-g="${g || ''}" data-c="${c}" fill="${c}" filter="url(#clayT)" d="${d}"/>`;
     const muscles = ANAT.front.filter(m => !TOP_SKIP.includes(m[0])).map(([g, c, d]) => one(g, c, d) + one(g, c, mirrorD(d))).join('');
@@ -2443,7 +2590,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
               <feComposite in="m" in2="SourceAlpha" operator="in" result="m2"/>
               <feComposite in="m2" in2="s2" operator="arithmetic" k2="1" k3=".55"/>
             </filter></defs>
-          <g id="plSide"><g id="plCam"><g id="plFloor"></g><g id="plShift"><g id="plEq"></g><g id="plRig"></g><g id="plSpots"></g><g id="plBadges"></g></g></g></g>
+          <g id="plSide"><g id="plCam"><g id="plFloor"></g><g id="plShift"><g id="plEq"></g><g id="plFlat" transform="translate(62 20.1) scale(.38)"></g><g id="plRig"></g><g id="plSpots"></g><g id="plBadges"></g></g></g></g>
           <g id="plTop" opacity="0" style="display:none"><g id="plTopCam"></g></g>
         </svg>
         <div class="pl-phase"><span class="pl-arrow">↑</span><span class="pl-phase-t"></span></div>
@@ -2471,7 +2618,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if (act === 'close') closeEx();
       if (act === 'toggle') { pl.paused = !pl.paused; b.innerHTML = pl.paused ? '<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg>'; }
       if (act === 'replay') { pl.t = 0; pl.zoomed = false; pl.manual = null; pl.focus = null; pl.view = null; }
-      if (act === 'view') { pl.view = (pl.m > .5) ? 'side' : 'top'; }
+      if (act === 'view') { pl.view = (pl.m > .5) ? 'side' : 'top'; }   // 'top' = druhý pohľad (zhora / spredu)
       if (act === 'zoom') {
         if (pl.m > .5) { pl.view = 'side'; return; }          // z pohľadu zhora späť na bok
         pl.manual = !(pl.manual ?? pl.t >= ZOOM_AT); pl.zoomStart = pl.t;
@@ -2500,6 +2647,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     const top = el.querySelector('#plTop');
     top.style.display = ex.top ? '' : 'none';
     el.querySelector('#plTopCam').innerHTML = ex.top ? topSceneSVG() : '';
+    el.querySelector('#plFlat').innerHTML = T[ex.t].view ? flatFigureSVG(T[ex.t].view, T[ex.t].seated) : '';
     el.querySelector('.pl-view').style.display = ex.top ? '' : 'none';
     el.classList.add('show');
     cancelAnimationFrame(openEx.raf);
@@ -2526,7 +2674,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     const cyc = ph.cyc, p = ph.p;
     pl.k = pl.k ?? 0;
     pl.k += ((ph.up ? 1 : 0) - pl.k) * .12;                       // plynulý prechod zaťaženia medzi fázami
-    const f = rig(ex.t, p);
+    const f = tpl.view ? { hip: [100, 120] } : rig(ex.t, p);
 
     // zoom (automaticky po 2 s, alebo ručne ťuknutím)
     const want = pl.manual ?? (t >= ZOOM_AT);
@@ -2538,7 +2686,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       // stred zoomu = priemer hlavných svalov
       const act0 = {};
       ex.m.forEach((m, i) => { if (m.up >= 60 || i === 0) shapesFor(m.n).forEach(id => act0[id] = { a: 1, i }); });
-      const c = Object.values(drawRig(rig(ex.t, .5), act0).centers);
+      const c = tpl.view ? ex.m.filter(m => m.up >= 60).map(m => (FLAT_SPOT[tpl.view].find(([re]) => re.test(m.n)) || [, [60, 100]])[1]).map(A2S)
+                         : Object.values(drawRig(rig(ex.t, .5), act0).centers);
       const pts = c.length ? c : [[100, 100]];
       pl.focus = [pts.reduce((s, q) => s + q[0], 0) / pts.length, pts.reduce((s, q) => s + q[1], 0) / pts.length + (tpl.dy || 0)];
     }
@@ -2565,7 +2714,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       shapesFor(m.n).forEach(id => { if (!act[id] || act[id].a < pct / 100) act[id] = { a: pct / 100, i }; });
     });
     const vis = .45 + .55 * z;
-    const R = drawRig(f, act, vis);
+    const R = tpl.view ? { svg: '', glow: '', centers: drawFlatFrame(tpl, p, pcts, ex) } : drawRig(f, act, vis);
     $('#plRig').innerHTML = R.svg;
     let badges = '';
     ex.m.forEach((m, i) => {
